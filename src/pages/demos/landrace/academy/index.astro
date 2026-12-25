@@ -1,0 +1,50 @@
+---
+import '../../../../demos/landrace/styles/report.css';
+import { AbridgedNote } from '../../../../demos/landrace/academy/AbridgedNote';
+import { AcademyDemo } from '../../../../demos/landrace/academy/AcademyDemo';
+import DemoBar from '../../../../demos/landrace/app/DemoBar.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Landrace Ops Operations Academy demo</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <DemoBar current="academy">
+      <div class="note"><AbridgedNote /></div>
+    </DemoBar>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. With it on, you open one of three courses, watch a short video, read the key
+        takeaways, fill in the workbook, and take a quiz.
+      </p>
+    </noscript>
+    <AcademyDemo client:load />
+  </body>
+</html>
+
+<style>
+  html {
+    scroll-padding-block: 3.5rem 4.75rem;
+  }
+  .note {
+    padding: 0.375rem 1rem;
+    text-align: center;
+  }
+  @media (width < 40rem) {
+    .note {
+      width: 100%;
+    }
+  }
+  .no-script {
+    margin: 0 auto;
+    max-width: 72rem;
+    padding: 1.5rem 1.5rem 0;
+    line-height: 1.6;
+  }
+</style>

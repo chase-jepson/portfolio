@@ -1,0 +1,472 @@
+---
+import { POINTS } from '../../demos/catalog-rollout/data';
+import { YEAR_FIRST_DAY, YEAR_LAST_DAY } from '../../demos/catalog-rollout/run';
+import { dayOf } from '../../demos/catalog-rollout/story';
+
+const ROLLOUT_DAYS = 77;
+const MOVED = 6;
+
+const place = (from: number, to: number) => (day: number) => Math.round(((day - from) / (to - from)) * 1000) / 10;
+const year = place(YEAR_FIRST_DAY, YEAR_LAST_DAY);
+
+const step = (number: number) => 7 + number * 8.4;
+const phases = Array.from({ length: 10 }, (_, i) => {
+  const number = i + 1;
+  const planned = step(number);
+  return { number, look: planned - 15, planned, live: number === MOVED ? step(number + 1) : planned };
+});
+const outage = step(MOVED) - 1.5;
+const inYear = (index: number) => year((ROLLOUT_DAYS * index) / (phases.length - 1));
+
+const spots = POINTS.map(({ date, stores, basis }) => ({ x: year(dayOf(date)), y: 100 - stores, isOpen: basis !== 'measured' }));
+const line = spots.map(({ x, y }) => `${x} ${y}`).join('L');
+const first = POINTS[0]!;
+const last = POINTS.at(-1)!;
+---
+
+<div class="rollout" style={`--from:${first.stores};--to:${last.stores};--outage:${outage}%`}>
+  <div class="year">
+    <p class="what">Active stores on Catalog</p>
+    <p class="share start"><span class="long">April 2025</span><span class="short">Apr ’25</span>{first.stores}%</p>
+    <p class="share end"><span class="long">March 2026</span><span class="short">Mar ’26</span><b></b></p>
+    <div class="plot">
+      <i class="band" style={`left:${year(0)}%;right:${100 - year(ROLLOUT_DAYS)}%`}></i>
+      <div class="drawn">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path class="area" d={`M${line}V100H0Z`}></path>
+          <path class="line" d={`M${line}`}></path>
+        </svg>
+        {spots.map(({ x, y, isOpen }) => <i class:list={['spot', { open: isOpen }]} style={`left:${x}%;top:${y}%`} />)}
+      </div>
+      <div class="bars">
+        {phases.map((_, i) => <i style={`margin-left:${inYear(i)}%`} />)}
+      </div>
+    </div>
+    <p class="mine" style={`left:calc(20px + (100% - 40px) * ${year(0) / 100})`}>my rollout</p>
+  </div>
+
+  <div class="run">
+    <p class="says">
+      <span class="go">Ten phases, eleven weeks</span>
+      <span class="stop">A cloud outage stops us</span>
+      <span class="wait">We wait a week, then go on</span>
+    </p>
+    <div class="track">
+      {phases.map(({ number }, i) => <span class="number" style={`--row:${i}`}>{number}</span>)}
+      <div class="lit">
+        {
+          phases.map(({ look, live }, i) => (
+            <div class="phase" style={`--row:${i}`}>
+              <i class="look" style={`left:${look}%;right:${100 - live}%`} />
+              <i class="live" style={`left:${live}%`} />
+            </div>
+          ))
+        }
+      </div>
+      {
+        phases.map(({ planned, live }, i) => (
+          <i
+            class:list={['due', { moved: planned !== live }]}
+            style={`--row:${i};--planned:${planned}%;--actual:${live}%`}
+          />
+        ))
+      }
+      <i class="needle"></i>
+    </div>
+  </div>
+</div>
+
+<style>
+  @property --rollout-x {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 100%;
+  }
+  @property --rollout-share {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .rollout {
+    position: relative;
+    height: 100%;
+    background: var(--paper-2);
+    color: var(--ink);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+  }
+  i {
+    display: block;
+    position: absolute;
+  }
+
+  .what {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 14px;
+  }
+  .share {
+    position: absolute;
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    font-family: var(--title);
+    letter-spacing: -0.02em;
+  }
+  .share span {
+    color: var(--muted);
+    font: 11px var(--mono);
+    letter-spacing: 0;
+  }
+  .share .short {
+    display: none;
+  }
+  .start {
+    top: 68px;
+    left: 20px;
+    display: grid;
+    gap: 1px;
+    font-size: 30px;
+  }
+  .end {
+    --rollout-share: var(--to);
+
+    top: 6px;
+    right: 20px;
+    counter-reset: share var(--rollout-share);
+    font-size: 42px;
+    line-height: 1;
+  }
+  .end span {
+    --fade: 1;
+
+    opacity: var(--fade);
+  }
+  .end b {
+    font-weight: 400;
+  }
+  .end b::before {
+    content: counter(share) '%';
+  }
+  .plot {
+    position: absolute;
+    inset: 44px 20px 58px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .band {
+    top: 0;
+    bottom: -45px;
+    background: #f0e4d1;
+  }
+  .drawn {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(-10px calc(var(--wipe) - 10px) 0 -10px);
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .area {
+    fill: var(--accent);
+    fill-opacity: 0.09;
+  }
+  .line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .spot {
+    width: 9px;
+    height: 9px;
+    margin: -4.5px;
+    border: 2px solid var(--paper-2);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .spot.open {
+    border-color: var(--accent);
+    background: var(--paper-2);
+  }
+  .bars {
+    position: absolute;
+    inset: calc(100% + 5px) 0 auto;
+    display: grid;
+    gap: 1px;
+    grid-auto-rows: 3px;
+    height: 39px;
+  }
+  .bars i {
+    position: relative;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+  .mine {
+    position: absolute;
+    bottom: 15px;
+    color: var(--muted);
+    font: 11px var(--mono);
+    transform: translateX(calc(-100% - 8px));
+  }
+
+  .run {
+    --fade: 0;
+
+    position: absolute;
+    inset: 0;
+    background: var(--paper-2);
+    opacity: var(--fade);
+  }
+  .says {
+    display: grid;
+    padding: 11px 20px 0;
+    font-family: var(--title);
+    font-size: 20px;
+  }
+  .says span {
+    grid-area: 1 / 1;
+  }
+  .stop,
+  .wait {
+    visibility: hidden;
+  }
+  .stop {
+    color: var(--accent);
+  }
+  .track {
+    position: absolute;
+    inset: 50px 0 22px 44px;
+    border-bottom: 1px solid var(--muted);
+  }
+  .number,
+  .phase,
+  .due {
+    position: absolute;
+    top: calc(var(--row) * 14px);
+    height: 11px;
+  }
+  .number {
+    left: -24px;
+    color: var(--muted);
+    font: 11px/11px var(--mono);
+  }
+  .lit {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--rollout-x)) 0 0);
+  }
+  .phase {
+    inset-inline: 0;
+  }
+  .phase i {
+    top: 0;
+    bottom: 0;
+  }
+  .look {
+    background: repeating-linear-gradient(135deg, #b9ad9b 0 1.5px, transparent 1.5px 5px);
+  }
+  .live {
+    right: 0;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+  .due {
+    --pose: translateX(var(--actual));
+
+    inset-inline: 0;
+    transform: var(--pose);
+  }
+  .due::before {
+    display: block;
+    width: 7px;
+    height: 100%;
+    border: 1px solid var(--ink);
+    background: var(--paper-2);
+    content: '';
+  }
+  .needle {
+    top: -6px;
+    bottom: 0;
+    inset-inline: 0;
+    border-left: 1px solid var(--ink);
+    transform: translateX(var(--rollout-x));
+  }
+  .needle::after {
+    position: absolute;
+    bottom: -5px;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ink);
+    content: '';
+  }
+
+  @container (max-width: 359.98px) {
+    .says {
+      font-size: 18px;
+    }
+    .what {
+      max-width: 90px;
+      white-space: normal;
+    }
+    .share .long {
+      display: none;
+    }
+    .share .short {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .run {
+      animation: rollout-run var(--loop) var(--loops);
+    }
+    .track {
+      animation: rollout-needle var(--loop) linear var(--loops);
+    }
+    .live {
+      animation: rollout-frozen var(--loop) step-end var(--loops);
+    }
+    .moved {
+      animation: rollout-moved var(--loop) ease-in-out var(--loops);
+    }
+    .go {
+      animation: rollout-go var(--loop) step-end var(--loops);
+    }
+    .stop {
+      animation: rollout-stop var(--loop) step-end var(--loops);
+    }
+    .wait {
+      animation: rollout-wait var(--loop) step-end var(--loops);
+    }
+    .drawn {
+      animation: rollout-draw var(--loop) var(--loops);
+    }
+    .end span {
+      animation: rollout-date var(--loop) step-end var(--loops);
+    }
+    .end {
+      animation: rollout-share var(--loop) linear var(--loops);
+    }
+  }
+  @keyframes rollout-run {
+    0%,
+    41% {
+      --fade: 1;
+    }
+    44%,
+    100% {
+      --fade: 0;
+    }
+  }
+  @keyframes rollout-needle {
+    0%,
+    2% {
+      --rollout-x: 0%;
+    }
+    18%,
+    29% {
+      --rollout-x: var(--outage);
+    }
+    40%,
+    100% {
+      --rollout-x: 100%;
+    }
+  }
+  @keyframes rollout-frozen {
+    0% {
+      background: var(--accent);
+    }
+    18% {
+      background: #857c70;
+    }
+    29%,
+    100% {
+      background: var(--accent);
+    }
+  }
+  @keyframes rollout-moved {
+    0%,
+    24% {
+      --pose: translateX(var(--planned));
+    }
+    28%,
+    100% {
+      --pose: translateX(var(--actual));
+    }
+  }
+  @keyframes rollout-go {
+    0% {
+      visibility: visible;
+    }
+    18%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes rollout-stop {
+    0% {
+      visibility: hidden;
+    }
+    18% {
+      visibility: visible;
+    }
+    24%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes rollout-wait {
+    0% {
+      visibility: hidden;
+    }
+    24%,
+    45% {
+      visibility: visible;
+    }
+    45.1%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes rollout-draw {
+    0%,
+    42% {
+      --wipe: 100%;
+    }
+    51%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+  @keyframes rollout-date {
+    0% {
+      --fade: 0;
+    }
+    51%,
+    100% {
+      --fade: 1;
+    }
+  }
+  @keyframes rollout-share {
+    0%,
+    42% {
+      --rollout-share: var(--from);
+    }
+    51%,
+    100% {
+      --rollout-share: var(--to);
+    }
+  }
+</style>

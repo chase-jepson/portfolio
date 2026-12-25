@@ -1,0 +1,71 @@
+{
+  "topics": [
+    {
+      "slug": "cdmx-slang",
+      "title": "CDMX Slang",
+      "itemCount": 22
+    },
+    {
+      "slug": "survival-basics",
+      "title": "Survival Basics",
+      "itemCount": 24
+    },
+    {
+      "slug": "food-and-drink",
+      "title": "Food & Drink",
+      "itemCount": 24
+    },
+    {
+      "slug": "getting-around",
+      "title": "Getting Around",
+      "itemCount": 24
+    },
+    {
+      "slug": "social-and-nightlife",
+      "title": "Social & Nightlife",
+      "itemCount": 22
+    }
+  ],
+  "fallback": [
+    {
+      "es": "chido",
+      "en": "cool / awesome"
+    },
+    {
+      "es": "chamba",
+      "en": "job / work / gig"
+    },
+    {
+      "es": "güey",
+      "en": "dude / buddy / man"
+    },
+    {
+      "es": "chambear",
+      "en": "to work (informal)"
+    },
+    {
+      "es": "órale",
+      "en": "okay / right on / let's go / wow"
+    },
+    {
+      "es": "bronca",
+      "en": "problem / fight / drama"
+    },
+    {
+      "es": "neta",
+      "en": "truth / for real / seriously"
+    },
+    {
+      "es": "cuate",
+      "en": "buddy / twin / close friend"
+    },
+    {
+      "es": "chela",
+      "en": "beer"
+    },
+    {
+      "es": "lana",
+      "en": "money"
+    }
+  ]
+}

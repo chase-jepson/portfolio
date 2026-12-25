@@ -1,0 +1,595 @@
+{
+ "testShoppers": [
+  {
+   "id": "casey",
+   "name": "Casey",
+   "story": "Test only. Bought many things on the same days, so every tie-breaker has to do its job.",
+   "medical": false,
+   "limitGramsLeft": 14,
+   "history": [
+    {
+     "productId": "flo-apricot-static-3g5",
+     "date": "2026-06-01",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "edi-sea-salt-chocolate",
+     "date": "2026-06-01",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "edi-plum-gummies",
+     "date": "2026-06-01",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "edi-peach-gummies",
+     "date": "2026-06-01",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "pre-tin-whistle-1g",
+     "date": "2026-06-01",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "bev-ginger-fizz",
+     "date": "2026-06-01",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "pre-copper-fuse-1g",
+     "date": "2026-02-20",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "top-cedar-balm",
+     "date": "2026-03-10",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "top-cedar-balm",
+     "date": "2026-04-09",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "top-cedar-balm",
+     "date": "2026-05-09",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "tin-mint-drops",
+     "date": "2026-03-10",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "tin-mint-drops",
+     "date": "2026-04-09",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "tin-mint-drops",
+     "date": "2026-05-09",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "tin-ginger-drops",
+     "date": "2026-03-10",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "tin-ginger-drops",
+     "date": "2026-03-30",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "tin-ginger-drops",
+     "date": "2026-05-09",
+     "quantity": 1,
+     "returned": 0
+    }
+   ]
+  },
+  {
+   "id": "drew",
+   "name": "Drew",
+   "story": "Test only. A medical shopper who owns two kinds of battery and once bought a 500 mg edible.",
+   "medical": true,
+   "limitGramsLeft": 14,
+   "history": [
+    {
+     "productId": "flo-night-orchard-3g5",
+     "date": "2026-05-30",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "edi-big-batch-gummies",
+     "date": "2026-05-30",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "top-cedar-balm",
+     "date": "2026-05-30",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "car-dusk-pod",
+     "date": "2026-05-30",
+     "quantity": 1,
+     "returned": 0
+    },
+    {
+     "productId": "acc-battery-510",
+     "date": "2025-08-01",
+     "quantity": 1,
+     "returned": 0
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "sam-flower",
+   "customerId": "sam",
+   "cart": [
+    "flo-harbor-fog-3g5"
+   ],
+   "showInDemo": true,
+   "shows": "All six lanes at once",
+   "expectedBoard": {
+    "Buy Again": "flo-night-orchard-3g5",
+    "On Sale": "flo-apricot-static-3g5",
+    "Common Pair": "pre-quarry-1g",
+    "Similar": "flo-slow-thunder-3g5",
+    "Accessory Attach": "acc-grinder",
+    "Replenishment Due": "edi-plum-gummies"
+   },
+   "expectedLanes": {
+    "Buy Again": [
+     "flo-night-orchard-3g5",
+     "pre-tin-whistle-1g",
+     "edi-plum-gummies",
+     "bev-ginger-fizz",
+     "flo-lemon-parade-3g5",
+     "car-blue-hour-pod",
+     "flo-glass-canyon-7g"
+    ],
+    "On Sale": [
+     "flo-apricot-static-3g5",
+     "pil-evening-caps",
+     "edi-sea-salt-chocolate",
+     "flo-glass-canyon-7g"
+    ],
+    "Common Pair": [
+     "pre-quarry-1g"
+    ],
+    "Similar": [
+     "flo-slow-thunder-3g5",
+     "flo-apricot-static-3g5",
+     "flo-night-orchard-3g5",
+     "flo-glass-canyon-7g",
+     "flo-lemon-parade-3g5"
+    ],
+    "Accessory Attach": [
+     "acc-grinder",
+     "acc-lighter",
+     "acc-rolling-papers"
+    ],
+    "Replenishment Due": [
+     "edi-plum-gummies",
+     "bev-ginger-fizz",
+     "pre-tin-whistle-1g"
+    ]
+   }
+  },
+  {
+   "id": "alex-pod",
+   "customerId": "alex",
+   "cart": [
+    "car-blue-hour-pod"
+   ],
+   "showInDemo": true,
+   "shows": "Hardware matching: the biggest discount loses because it needs a battery Alex does not own",
+   "expectedBoard": {
+    "Buy Again": "car-fig-pod",
+    "On Sale": "car-pocket-all-in-one",
+    "Common Pair": null,
+    "Similar": "car-dusk-pod",
+    "Accessory Attach": "acc-battery-podloc",
+    "Replenishment Due": null
+   },
+   "expectedLanes": {
+    "Buy Again": [
+     "car-fig-pod"
+    ],
+    "On Sale": [
+     "car-fig-pod",
+     "car-pocket-all-in-one",
+     "ext-live-badder",
+     "car-citrus-510"
+    ],
+    "Common Pair": [],
+    "Similar": [
+     "car-dusk-pod",
+     "car-fig-pod",
+     "car-lime-click-pod",
+     "car-pocket-all-in-one",
+     "car-citrus-510"
+    ],
+    "Accessory Attach": [
+     "acc-battery-podloc"
+    ],
+    "Replenishment Due": []
+   }
+  },
+  {
+   "id": "jordan-drops",
+   "customerId": "jordan",
+   "cart": [
+    "tin-mint-drops"
+   ],
+   "showInDemo": true,
+   "shows": "Guardrails: two cards, and four lanes left empty on purpose",
+   "expectedBoard": {
+    "Buy Again": null,
+    "On Sale": "tin-ginger-drops",
+    "Common Pair": null,
+    "Similar": null,
+    "Accessory Attach": null,
+    "Replenishment Due": "top-cedar-balm"
+   },
+   "expectedLanes": {
+    "Buy Again": [
+     "top-cedar-balm"
+    ],
+    "On Sale": [
+     "tin-ginger-drops"
+    ],
+    "Common Pair": [],
+    "Similar": [],
+    "Accessory Attach": [],
+    "Replenishment Due": [
+     "top-cedar-balm"
+    ]
+   }
+  },
+  {
+   "id": "riley-tonic",
+   "customerId": "riley",
+   "cart": [
+    "bev-cloudberry-tonic",
+    "edi-sea-salt-chocolate"
+   ],
+   "showInDemo": true,
+   "shows": "Two-factor pairing: a weaker pair wins because Riley loves the brand",
+   "expectedBoard": {
+    "Buy Again": "top-cedar-balm",
+    "On Sale": "pil-evening-caps",
+    "Common Pair": "edi-oat-cookie",
+    "Similar": "edi-peach-gummies",
+    "Accessory Attach": null,
+    "Replenishment Due": null
+   },
+   "expectedLanes": {
+    "Buy Again": [
+     "top-cedar-balm",
+     "bev-ginger-fizz"
+    ],
+    "On Sale": [
+     "pil-evening-caps"
+    ],
+    "Common Pair": [
+     "edi-oat-cookie",
+     "edi-peach-gummies"
+    ],
+    "Similar": [
+     "edi-peach-gummies",
+     "edi-oat-cookie",
+     "edi-plum-gummies"
+    ],
+    "Accessory Attach": [],
+    "Replenishment Due": []
+   }
+  },
+  {
+   "id": "morgan-first-visit",
+   "customerId": "morgan",
+   "cart": [
+    "flo-harbor-fog-3g5"
+   ],
+   "showInDemo": true,
+   "shows": "First visit: the cart alone has to be enough",
+   "expectedBoard": {
+    "Buy Again": null,
+    "On Sale": "flo-apricot-static-3g5",
+    "Common Pair": null,
+    "Similar": "flo-slow-thunder-3g5",
+    "Accessory Attach": "acc-grinder",
+    "Replenishment Due": null
+   },
+   "expectedLanes": {
+    "Buy Again": [],
+    "On Sale": [
+     "flo-apricot-static-3g5",
+     "flo-glass-canyon-7g"
+    ],
+    "Common Pair": [],
+    "Similar": [
+     "flo-slow-thunder-3g5",
+     "flo-apricot-static-3g5",
+     "flo-night-orchard-3g5",
+     "flo-glass-canyon-7g",
+     "flo-lemon-parade-3g5"
+    ],
+    "Accessory Attach": [
+     "acc-grinder",
+     "acc-lighter",
+     "acc-rolling-papers"
+    ],
+    "Replenishment Due": []
+   }
+  },
+  {
+   "id": "casey-ties",
+   "customerId": "casey",
+   "cart": [
+    "flo-harbor-fog-3g5",
+    "pre-paper-boat-1g"
+   ],
+   "showInDemo": false,
+   "shows": "Test case for every tie-breaker",
+   "expectedBoard": {
+    "Buy Again": "top-cedar-balm",
+    "On Sale": "pre-ember-dust-1g",
+    "Common Pair": "pre-quarry-1g",
+    "Similar": "pre-star-ferry-1g",
+    "Accessory Attach": "acc-lighter",
+    "Replenishment Due": "tin-mint-drops"
+   },
+   "expectedLanes": {
+    "Buy Again": [
+     "top-cedar-balm",
+     "tin-mint-drops",
+     "tin-ginger-drops",
+     "flo-apricot-static-3g5",
+     "edi-sea-salt-chocolate",
+     "bev-ginger-fizz",
+     "pre-tin-whistle-1g",
+     "edi-peach-gummies",
+     "edi-plum-gummies",
+     "pre-copper-fuse-1g"
+    ],
+    "On Sale": [
+     "pre-ember-dust-1g",
+     "flo-apricot-static-3g5",
+     "pil-evening-caps",
+     "edi-sea-salt-chocolate",
+     "tin-ginger-drops",
+     "flo-glass-canyon-7g"
+    ],
+    "Common Pair": [
+     "pre-quarry-1g"
+    ],
+    "Similar": [
+     "pre-star-ferry-1g",
+     "pre-quarry-1g",
+     "pre-tin-whistle-1g",
+     "pre-copper-fuse-1g",
+     "pre-ember-dust-1g",
+     "pre-bell-tower-3pk"
+    ],
+    "Accessory Attach": [
+     "acc-lighter",
+     "acc-grinder",
+     "acc-rolling-papers"
+    ],
+    "Replenishment Due": [
+     "tin-mint-drops",
+     "top-cedar-balm",
+     "tin-ginger-drops"
+    ]
+   }
+  },
+  {
+   "id": "casey-flower",
+   "customerId": "casey",
+   "cart": [
+    "flo-harbor-fog-3g5"
+   ],
+   "showInDemo": false,
+   "shows": "Test case where only the id separates two equal pairs",
+   "expectedBoard": {
+    "Buy Again": "top-cedar-balm",
+    "On Sale": "pre-ember-dust-1g",
+    "Common Pair": "pre-paper-boat-1g",
+    "Similar": "flo-slow-thunder-3g5",
+    "Accessory Attach": "acc-grinder",
+    "Replenishment Due": "tin-mint-drops"
+   },
+   "expectedLanes": {
+    "Buy Again": [
+     "top-cedar-balm",
+     "tin-mint-drops",
+     "tin-ginger-drops",
+     "flo-apricot-static-3g5",
+     "edi-sea-salt-chocolate",
+     "bev-ginger-fizz",
+     "pre-tin-whistle-1g",
+     "edi-peach-gummies",
+     "edi-plum-gummies",
+     "pre-copper-fuse-1g"
+    ],
+    "On Sale": [
+     "pre-ember-dust-1g",
+     "flo-apricot-static-3g5",
+     "pil-evening-caps",
+     "edi-sea-salt-chocolate",
+     "tin-ginger-drops",
+     "flo-glass-canyon-7g"
+    ],
+    "Common Pair": [
+     "pre-paper-boat-1g"
+    ],
+    "Similar": [
+     "flo-slow-thunder-3g5",
+     "flo-apricot-static-3g5",
+     "flo-night-orchard-3g5",
+     "flo-glass-canyon-7g",
+     "flo-lemon-parade-3g5"
+    ],
+    "Accessory Attach": [
+     "acc-grinder",
+     "acc-lighter",
+     "acc-rolling-papers"
+    ],
+    "Replenishment Due": [
+     "tin-mint-drops",
+     "top-cedar-balm",
+     "tin-ginger-drops"
+    ]
+   }
+  },
+  {
+   "id": "drew-mixed",
+   "customerId": "drew",
+   "cart": [
+    "flo-harbor-fog-3g5",
+    "car-pocket-all-in-one",
+    "car-lime-click-pod"
+   ],
+   "showInDemo": false,
+   "shows": "Test case for medical access, battery ownership, and strength limits",
+   "expectedBoard": {
+    "Buy Again": "edi-big-batch-gummies",
+    "On Sale": "car-citrus-510",
+    "Common Pair": null,
+    "Similar": "car-blue-hour-pod",
+    "Accessory Attach": "acc-grinder",
+    "Replenishment Due": null
+   },
+   "expectedLanes": {
+    "Buy Again": [
+     "edi-big-batch-gummies",
+     "top-cedar-balm",
+     "flo-night-orchard-3g5",
+     "car-dusk-pod",
+     "acc-battery-510"
+    ],
+    "On Sale": [
+     "car-citrus-510",
+     "edi-big-batch-gummies",
+     "top-clove-rub",
+     "flo-apricot-static-3g5",
+     "pil-evening-caps",
+     "edi-sea-salt-chocolate",
+     "car-fig-pod",
+     "ext-live-badder",
+     "flo-glass-canyon-7g"
+    ],
+    "Common Pair": [],
+    "Similar": [
+     "car-blue-hour-pod",
+     "car-dusk-pod",
+     "car-fig-pod",
+     "car-citrus-510"
+    ],
+    "Accessory Attach": [
+     "acc-grinder",
+     "acc-lighter",
+     "acc-rolling-papers"
+    ],
+    "Replenishment Due": []
+   }
+  }
+ ],
+ "demoSwitches": [
+  {
+   "label": "Guardrails off",
+   "setting": "useFamiliarity",
+   "value": false,
+   "scenarioId": "jordan-drops",
+   "expectedBoard": {
+    "Buy Again": null,
+    "On Sale": "car-citrus-510",
+    "Common Pair": "edi-oat-cookie",
+    "Similar": "tin-ginger-drops",
+    "Accessory Attach": null,
+    "Replenishment Due": "top-cedar-balm"
+   }
+  },
+  {
+   "label": "Hardware check off",
+   "setting": "useHardwareFit",
+   "value": false,
+   "scenarioId": "alex-pod",
+   "expectedBoard": {
+    "Buy Again": "car-fig-pod",
+    "On Sale": "car-citrus-510",
+    "Common Pair": null,
+    "Similar": "car-dusk-pod",
+    "Accessory Attach": "acc-battery-podloc",
+    "Replenishment Due": null
+   }
+  },
+  {
+   "label": "Brand taste off",
+   "setting": "useBrandFit",
+   "value": false,
+   "scenarioId": "riley-tonic",
+   "expectedBoard": {
+    "Buy Again": "top-cedar-balm",
+    "On Sale": "pil-evening-caps",
+    "Common Pair": "edi-plum-gummies",
+    "Similar": "edi-peach-gummies",
+    "Accessory Attach": null,
+    "Replenishment Due": null
+   }
+  },
+  {
+   "label": "Loosen the edible limit",
+   "setting": "edibleMgThreshold",
+   "value": 600,
+   "scenarioId": "sam-flower",
+   "expectedBoard": {
+    "Buy Again": "flo-night-orchard-3g5",
+    "On Sale": "edi-big-batch-gummies",
+    "Common Pair": "pre-quarry-1g",
+    "Similar": "flo-slow-thunder-3g5",
+    "Accessory Attach": "acc-grinder",
+    "Replenishment Due": "edi-plum-gummies"
+   }
+  },
+  {
+   "label": "Trust any rhythm",
+   "setting": "replenishmentMinRegularity",
+   "value": 0.05,
+   "scenarioId": "sam-flower",
+   "expectedBoard": {
+    "Buy Again": "flo-night-orchard-3g5",
+    "On Sale": "flo-apricot-static-3g5",
+    "Common Pair": "pre-quarry-1g",
+    "Similar": "flo-slow-thunder-3g5",
+    "Accessory Attach": "acc-grinder",
+    "Replenishment Due": "flo-lemon-parade-3g5"
+   }
+  }
+ ]
+}

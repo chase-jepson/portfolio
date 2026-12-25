@@ -1,0 +1,162 @@
+---
+import { HOURS, clockLabel } from './day';
+---
+
+<nav class="day-nav light-7" aria-label="The day" data-day-nav>
+  <span class="sky" aria-hidden="true"><span class="orb"></span></span>
+  <ol role="list">
+    {
+      HOURS.map(({ id, hour, label, short }, index) => (
+        <li>
+          <a href={`#${id}`} data-part={id} aria-current={index === 0 ? 'true' : undefined}>
+            <i aria-hidden="true" />
+            <span class="clock">{clockLabel(hour)}</span>
+            <span class="name">{label}</span>
+            <span class="short">{short}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .day-nav {
+    z-index: 5;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font: 12px var(--mono);
+    text-decoration: none;
+  }
+  a:hover,
+  a[aria-current] {
+    color: var(--ink);
+  }
+  i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    transition: transform 0.4s;
+  }
+  a[aria-current] i {
+    border-color: var(--accent);
+    background: var(--accent);
+    transform: scale(1.4);
+  }
+  .orb {
+    display: block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent);
+    transition:
+      background 1s,
+      box-shadow 1s,
+      transform 1s;
+  }
+  .day-nav[data-night] .orb {
+    background: #f4ecd8;
+    box-shadow:
+      inset -9px -3px 0 0 #b9b39f,
+      0 0 0 7px #f4ecd81a;
+  }
+
+  @media (min-width: 960px) and (min-height: 620px) {
+    .day-nav {
+      position: fixed;
+      top: 50%;
+      left: max(28px, calc(50% - 532px));
+      width: 158px;
+      padding: 14px 12px 12px;
+      border-radius: 12px;
+      box-shadow: 0 0 6px 0 var(--paper);
+      transform: translateY(-50%);
+    }
+    .sky {
+      display: block;
+      position: relative;
+      height: 66px;
+      margin: 0 0 8px -2px;
+    }
+    .orb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateY(calc(var(--sun, 0) * 6px));
+    }
+    a {
+      min-height: 34px;
+      white-space: nowrap;
+    }
+    .clock {
+      min-width: 4.6ch;
+    }
+    .short {
+      display: none;
+    }
+  }
+
+  @media not ((min-width: 960px) and (min-height: 620px)) {
+    .day-nav {
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sky {
+      display: none;
+    }
+    ol {
+      display: flex;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    li {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    a {
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-height: 52px;
+      font-size: 11px;
+      line-height: 1;
+    }
+    i {
+      display: none;
+    }
+    a[aria-current] .clock {
+      color: var(--accent);
+    }
+    .short {
+      font-size: 10px;
+      letter-spacing: 0.02em;
+    }
+    .name {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { initDay } from './day-light';
+  import './toys';
+
+  const nav = document.querySelector<HTMLElement>('[data-day-nav]');
+  if (nav) initDay(nav);
+  document.documentElement.setAttribute('data-ready', '');
+</script>

@@ -1,0 +1,230 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+import { CHIPS, HOLDS, REST, WALL, figure } from './climbing/route';
+import { story } from './story';
+
+const SHAPES = [
+  { outline: 'M-54-6C-52-24-30-31-4-29 24-32 50-26 55-8 59 10 46 27 20 29-2 35-30 31-46 20-54 13-56 4-54-6Z', lip: 'M-45-9C-38-19-20-22-2-20 20-23 39-18 45-7 34 3 16 0 0 2-18 0-36 3-45-9Z', bolt: [2, 17] },
+  { outline: 'M-15-36C-3-43 13-39 17-27 21-14 12-7 13 4 15 17 23 25 13 36 1 44-15 40-20 28-24 15-13 8-14-4-15-15-25-25-15-36Z', lip: 'M-9-30C-2-35 8-32 10-25 11-17 4-10 4-2 0-10-4-14-7-19-10-23-12-27-9-30Z', bolt: [-2, 17] },
+  { outline: 'M-43-7C-30-16-9-15 7-17 23-18 40-14 44-4 45 7 31 13 12 13-9 17-31 15-41 8-47 3-47-3-43-7Z', lip: 'M-37-6C-24-12-6-11 8-13 21-14 33-11 38-5 24-2 8-3-8-1-20 0-31 0-37-6Z', bolt: [4, 6] },
+  { outline: 'M-40 6C-41-18-22-35 2-35 27-35 43-16 41 7 39 25 20 31 0 31-21 32-39 25-40 6Z', lip: 'M-27-8C-22-22-9-28 3-27 15-27 24-20 28-9 16-15-14-15-27-8Z', bolt: [1, 12] },
+] as const;
+const OTHERS = [
+  [70, 300, '#c04a30'], [330, 470, '#3f73ad'], [350, 210, '#4f9a7f'], [80, 150, '#dba431'], [330, 80, '#c04a30'], [60, 470, '#dba431'],
+] as const;
+
+const TEXTS = [
+  { title: 'When I started', text: 'August 2021, when I moved back to Portland.' },
+  { title: 'Why I like it', text: 'It mixes puzzle solving with physical activity.' },
+  { title: 'Where I got stuck', text: 'V3, for a while.' },
+  { title: 'Where I am now', text: 'V4, and counting.' },
+];
+const { pastV3, gymPhoto } = story.climbing;
+const climber = figure(REST);
+const bolts = Array.from({ length: 84 }, (_, i) => [30 + (i % 7) * 60, 28 + Math.floor(i / 7) * 56]);
+---
+
+<section class="part light-18" id="climbing" aria-labelledby="climbing-title">
+  <div class="part-in climb">
+    <div class="words">
+      <span class="eyebrow">18:00 · Twice a week, the climbing gym</span>
+      <h2 id="climbing-title">Four holds</h2>
+      <p>My climbing so far, as a route. Start at the bottom.</p>
+      <ol class="route" role="list" aria-live="polite" data-route>
+        <li class="intro-step" data-step="-1" data-current>
+          <p>Tap the big green hold. Both hands on, then up.</p>
+        </li>
+        {
+          TEXTS.map(({ title, text }, i) => (
+            <li data-step={i}>
+              <span class="eyebrow">{HOLDS[i]!.grade}</span>
+              <strong>{title}</strong>
+              <p>{text}</p>
+              {i === 2 &&
+                (pastV3.status === 'final' ? (
+                  <p>{pastV3.text}</p>
+                ) : (
+                  <p class="to-come">What got me past it: still to write.</p>
+                ))}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="controls needs-js">
+        <button class="btn btn-strong" type="button" data-climb>Climb to the first hold</button>
+      </p>
+      <PhotoSlot photo={gymPhoto} sizes="(min-width: 960px) 360px, 100vw" />
+    </div>
+
+    <svg class="wall" viewBox={`0 0 ${WALL.width} ${WALL.height}`} role="img" aria-labelledby="wall-title" data-wall>
+      <title id="wall-title">A climbing wall with four holds: START, V2, V3 and V4, from the bottom up.</title>
+      <defs>
+        <radialGradient id="lit" cx=".4" cy=".15" r="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".5"></stop>
+          <stop offset=".5" stop-color="#fff" stop-opacity="0"></stop>
+          <stop offset="1" stop-color="#000" stop-opacity=".32"></stop>
+        </radialGradient>
+      </defs>
+      <g class="bolts">{bolts.map(([x, y]) => <circle cx={x} cy={y} r="2.4" />)}</g>
+      {OTHERS.map(([x, y, color]) => <ellipse cx={x} cy={y} rx="13" ry="8" fill={color} opacity=".45" />)}
+      {CHIPS.map(({ x, y }, i) => <ellipse cx={x} cy={y} rx="11" ry="6" fill={['#c04a30', '#3f73ad', '#dba431'][i % 3]} opacity=".7" />)}
+      {
+        HOLDS.map(({ grade, at, color }, i) => {
+          const shape = SHAPES[i]!;
+          return (
+            <g class="hold" data-hold={i} transform={`translate(${at.x} ${at.y})`} aria-hidden="true">
+              <ellipse class="hit" rx="62" ry="44" />
+              <path d={shape.outline} transform="translate(3 6)" fill="#000" opacity=".22" />
+              <path class="body" d={shape.outline} fill={color} />
+              <path d={shape.outline} fill="url(#lit)" />
+              <path d={shape.lip} fill="#000" opacity=".2" />
+              <circle cx={shape.bolt[0]} cy={shape.bolt[1]} r="5" fill="#0006" />
+              <circle cx={shape.bolt[0]} cy={shape.bolt[1]} r="2.4" fill="#d8d2c6" />
+              <g class="label" transform={`translate(${i === 0 ? 60 : 48} -22)`}>
+                <rect x="-3" y="-12" width={grade.length * 8 + 10} height="18" />
+                <text x="2" y="1">{grade}</text>
+              </g>
+            </g>
+          );
+        })
+      }
+      <g class="climber" aria-hidden="true">
+        <path class="torso" d={climber.torso} data-torso />
+        <path d={climber.limbs} data-limbs />
+        <circle cx={climber.head.x} cy={climber.head.y} r="15" data-head />
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .climb {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .route {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .route li {
+    margin: 0 0 12px;
+    padding: 16px 20px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper-2);
+  }
+  .route strong {
+    display: block;
+    font: 400 24px/1.25 var(--title);
+  }
+  .route p {
+    margin: 6px 0 0;
+  }
+  .intro-step {
+    display: none;
+  }
+  :global(html[data-js] .part:not([data-plain])) .route {
+    display: grid;
+  }
+  :global(html[data-js] .part:not([data-plain])) .route li {
+    grid-area: 1 / 1;
+    display: block;
+    min-height: 168px;
+    margin: 0;
+    visibility: hidden;
+  }
+  :global(html[data-js] .part:not([data-plain])) .route li[data-current] {
+    visibility: visible;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .words > :global(.photo) {
+    max-width: 360px;
+  }
+  .wall {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 420 / 640;
+    justify-self: end;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--paper-2) 75%, var(--accent) 8%);
+    touch-action: manipulation;
+  }
+  .bolts circle {
+    fill: var(--muted);
+    opacity: 0.35;
+  }
+  .hold {
+    cursor: pointer;
+  }
+  .hit {
+    fill: transparent;
+  }
+  .hold[data-next] .body {
+    stroke: var(--ink);
+    stroke-width: 3px;
+  }
+  .wall[data-seen] .hold[data-next] .body {
+    animation: next 1.5s 3;
+  }
+  @keyframes next {
+    50% {
+      filter: brightness(1.25);
+    }
+  }
+  .label rect {
+    fill: var(--paper-2);
+    stroke: var(--rule);
+  }
+  .label text {
+    fill: var(--ink);
+    font: 11px var(--mono);
+  }
+  .climber path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .climber circle,
+  .climber .torso {
+    fill: var(--ink);
+  }
+  @media (max-width: 760px) {
+    .climb {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .words {
+      display: contents;
+    }
+    .words > :global(*) {
+      grid-column: 1;
+    }
+    .wall {
+      grid-row: 4;
+      justify-self: center;
+      width: auto;
+      max-width: 100%;
+      height: min(54svh, 470px);
+      margin: 6px 0 16px;
+    }
+    .route {
+      grid-row: 5;
+      margin: 0;
+    }
+    .controls {
+      grid-row: 6;
+    }
+  }
+</style>

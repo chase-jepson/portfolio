@@ -1,0 +1,383 @@
+---
+import type { ServiceId } from '../../data/services';
+
+interface Props {
+  id: ServiceId;
+}
+
+const { id } = Astro.props;
+
+const CAPTIONS: Record<ServiceId, string> = {
+  'retail-operations': 'The best seller can still be the wrong thing to reorder.',
+  'internal-software-implementation': 'Change the date once. The other tools follow.',
+  'customer-implementation': 'Most of a launch happens before the first sale.',
+  'data-migration': 'The same word can mean two things. Ask before it goes live.',
+  'product-management': 'Someone who did the work every day knew a better way.',
+  development: 'A good tool stops before it guesses.',
+};
+
+const SHELF = [
+  { name: 'Lemon gummies', sold: '214', margin: '18%', days: '9', verdict: 'Check the price', tone: 'ask' },
+  { name: 'Night drops', sold: '31', margin: '52%', days: '12', verdict: 'Keep', tone: 'ok' },
+  { name: 'Mint pre-roll', sold: '4', margin: '41%', days: '94', verdict: 'Stop ordering', tone: 'stop' },
+];
+const TOOLS = [
+  { name: 'Rocketlane', text: 'Launch', value: 'Thu, Mar 25', was: 'Thu, Mar 18' },
+  { name: 'Salesforce', text: 'Migration', value: 'Wed, Mar 24', was: 'Wed, Mar 17' },
+  { name: 'Jira', text: 'Ticket due', value: 'Wed, Mar 24', was: 'Wed, Mar 17' },
+];
+const LAUNCH = [
+  { step: 'Planning call', asks: 'Who decides, and by when?' },
+  { step: 'Setup', asks: 'Which rules does your state have?' },
+  { step: 'Test', asks: 'Does a real sale ring up right?' },
+  { step: 'Training', asks: 'Can the team do it without help?' },
+  { step: 'Go live', asks: 'What does the first customer see?' },
+];
+const WORDS = [
+  { store: 'Store one', means: 'Jars', tone: 'ok' },
+  { store: 'Store two', means: 'Flower, by the gram', tone: 'ok' },
+  { store: 'Store three', means: 'Not sure. Ask the store', tone: 'ask' },
+];
+const STORES = [
+  { name: 'Store one', state: 'Done', tone: 'ok' },
+  { name: 'Store two', state: 'Done', tone: 'ok' },
+  { name: 'Store three', state: 'Stopped. Someone else edited it', tone: 'stop' },
+  { name: 'Store four', state: 'Done', tone: 'ok' },
+];
+---
+
+<figure class:list={['specimen', id]}>
+  <div class="card">
+    {
+      id === 'retail-operations' && (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Sold</th>
+              <th scope="col">Margin</th>
+              <th scope="col">Days on shelf</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SHELF.map(({ name, sold, margin, days, verdict, tone }) => (
+              <tr>
+                <th scope="row">
+                  {name}
+                  <span class={`tone ${tone}`}>{verdict}</span>
+                </th>
+                <td>{sold}</td>
+                <td class:list={{ mark: tone === 'ask' }}>{margin}</td>
+                <td class:list={{ mark: tone === 'stop' }}>{days}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+    {
+      id === 'internal-software-implementation' && (
+        <ol class="rows" role="list">
+          {TOOLS.map(({ name, text, value, was }) => (
+            <li>
+              <span class="key">{name}</span>
+              <span class="value">
+                {text} <s>{was}</s> <b>{value}</b>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+    {
+      id === 'customer-implementation' && (
+        <ol class="path" role="list">
+          {LAUNCH.map(({ step, asks }) => (
+            <li>
+              <span class="key">{step}</span>
+              <span class="value">{asks}</span>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+    {
+      id === 'data-migration' && (
+        <>
+          <p class="word">“Buds”</p>
+          <ul class="rows" role="list">
+            {WORDS.map(({ store, means, tone }) => (
+              <li>
+                <span class="key">{store}</span>
+                <span class={`value tone ${tone}`}>{means}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+    {
+      id === 'product-management' && (
+        <div class="versions">
+          <div class="version">
+            <p class="key">My first idea</p>
+            <p class="sketch table" aria-hidden="true"><i /><i /><i /><i /><i /><i /></p>
+            <p class="value"><s>Edit prices in a table</s></p>
+          </div>
+          <div class="version shipped">
+            <p class="key">What shipped</p>
+            <p class="sketch file" aria-hidden="true"><i /><i /><i /></p>
+            <p class="value">Send one spreadsheet, with an undo</p>
+          </div>
+        </div>
+      )
+    }
+    {
+      id === 'development' && (
+        <ul class="rows" role="list">
+          {STORES.map(({ name, state, tone }) => (
+            <li>
+              <span class="key">{name}</span>
+              <span class={`value tone ${tone}`}>{state}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+  <figcaption>
+    {CAPTIONS[id]}
+    {id !== 'product-management' && id !== 'customer-implementation' && <span class="invented">Invented example</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .specimen {
+    margin: 0;
+  }
+  .card {
+    display: grid;
+    align-content: center;
+    min-height: 212px;
+    padding: 18px 20px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .invented {
+    margin-left: 6px;
+    color: var(--muted);
+    font: 11px var(--mono);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  p,
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .key,
+  thead th {
+    color: var(--muted);
+    font: 11px/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .value {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  s {
+    color: var(--muted);
+  }
+  b {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .tone::before {
+    display: inline-block;
+    width: 1.1em;
+    content: '✓';
+    content: '✓' / '';
+    font-family: var(--mono);
+  }
+  .tone.ask::before {
+    content: '?';
+    content: '?' / '';
+  }
+  .tone.stop::before {
+    content: '×';
+    content: '×' / '';
+  }
+  .tone.ask,
+  .tone.stop {
+    color: var(--accent);
+  }
+
+  .rows li {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 12px;
+    padding: 9px 0;
+  }
+  .rows li + li {
+    border-top: 1px solid var(--rule);
+  }
+  .word {
+    margin-bottom: 4px;
+    font: 30px/1.2 var(--title);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    padding: 0 0 8px;
+    text-align: right;
+    vertical-align: bottom;
+  }
+  thead th:first-child,
+  tbody th {
+    text-align: left;
+  }
+  tbody :is(th, td) {
+    padding: 8px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.35;
+    vertical-align: top;
+  }
+  td {
+    padding-left: 10px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  tbody .tone {
+    display: block;
+    font-size: 15px;
+  }
+  .mark {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .path li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 12px;
+    padding: 6px 0 6px 28px;
+  }
+  .path li::before {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper-2);
+    content: '';
+  }
+  .path li + li::after {
+    position: absolute;
+    bottom: calc(100% - 12px);
+    left: 6px;
+    width: 1px;
+    height: 100%;
+    background: var(--ink);
+    content: '';
+  }
+  .path li:last-child .key {
+    color: var(--accent);
+  }
+  .path li:last-child::before {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .versions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .sketch {
+    display: grid;
+    gap: 5px;
+    height: 74px;
+    margin: 8px 0 10px;
+    padding: 10px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .sketch i {
+    background: var(--rule);
+  }
+  .table {
+    grid-template-columns: 1fr 1fr;
+  }
+  .file {
+    width: 64px;
+    border-color: var(--accent);
+  }
+  .file i {
+    background: var(--accent);
+  }
+
+  :is(.tone, b, .path .value, .shipped) {
+    animation: arrive 0.5s calc(var(--turn, 0) * 0.16s) backwards;
+  }
+  :is(tr, li):nth-child(2) {
+    --turn: 1;
+  }
+  :is(tr, li):nth-child(3) {
+    --turn: 2;
+  }
+  :is(tr, li):nth-child(4) {
+    --turn: 3;
+  }
+  :is(tr, li):nth-child(5) {
+    --turn: 4;
+  }
+  @keyframes arrive {
+    from {
+      transform: translateX(14px);
+    }
+  }
+
+  @media (max-width: 420px) {
+    thead th {
+      padding-left: 8px;
+      letter-spacing: 0;
+    }
+    thead th:first-child {
+      padding-left: 0;
+    }
+    .card {
+      padding: 16px 14px;
+    }
+    .rows li {
+      grid-template-columns: 92px minmax(0, 1fr);
+    }
+    .path li {
+      grid-template-columns: 78px minmax(0, 1fr);
+      padding-left: 24px;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import type { ProjectEntry } from '../lib/projects';
+
+interface Props {
+  status: NonNullable<ProjectEntry['data']['status']>;
+}
+
+const LABELS = { 'in-progress': 'In progress', prototype: 'Prototype' } as const;
+const { status } = Astro.props;
+---
+
+<span class="status">{LABELS[status]}</span>
+
+<style>
+  .status {
+    display: inline-block;
+    color: var(--accent);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border: 1px solid var(--accent);
+    padding: 3px 8px;
+  }
+</style>

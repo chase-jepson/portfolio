@@ -1,0 +1,109 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/fonts.css';
+import '../../../styles/fonts-bold.css';
+import '../../../demos/kit/css/tokens.css';
+import '../../../demos/kit/css/fonts.css';
+import '../../../demos/kit/css/buttons.css';
+import '../../../demos/kit/css/tabs.css';
+import '../../../demos/kit/css/checks.css';
+import '../../../demos/recommendation-prototype/guide.css';
+import '../../../demos/recommendation-prototype/register.css';
+import KitFonts from '../../../demos/kit/KitFonts.astro';
+import { RACE_SIZES } from '../../../demos/recommendation-prototype/race';
+import { START } from '../../../demos/recommendation-prototype/state';
+import { frameOf, partsOf } from '../../../demos/recommendation-prototype/view';
+import siteRegular from '../../../fonts/jost-400.woff2?url';
+import siteBold from '../../../fonts/jost-600.woff2?url';
+
+const parts = partsOf(frameOf(START));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <KitFonts weights={[400, 500, 700]} />
+    <link rel="preload" href={siteRegular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={siteBold} as="font" type="font/woff2" crossorigin />
+    <title>Product Recommendation Engine demo (invented data)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="demo" class="k-readable">
+      <h1 class="sr-only">Product Recommendation Engine: the budtender’s board, rebuilt with invented data</h1>
+      <section class="g" aria-label="Added for this site">
+        <div class="g-row">
+          <p class="g-tag">Added for this site</p>
+          <div class="g-picks" role="group" aria-label="Shopper" data-part="shoppers" set:html={parts.shoppers} />
+        </div>
+        <div class="g-row g-rules">
+          <p class="g-label">Rules <span data-part="off-count" set:html={parts['off-count']} /></p>
+          <div class="g-switches" role="group" aria-label="Rules" data-part="switches" set:html={parts.switches} />
+        </div>
+        <p class="g-say" aria-live="polite" data-part="say" set:html={parts.say} />
+      </section>
+
+      <p class="g-rebuilt">Board rebuilt from the prototype.</p>
+      <section class="r" aria-label="The register">
+        <header class="r-top" data-part="top" set:html={parts.top} />
+        <div class="r-body">
+          <aside class="r-cart" aria-label="Cart" data-part="cart" set:html={parts.cart} />
+          <div class="r-main">
+            <div class="r-tabbar" data-part="tabs" set:html={parts.tabs} />
+            <div class="r-pane" id="panel-board" role="tabpanel" aria-labelledby="tab-board" data-part="board" set:html={parts.board} />
+            <div class="r-pane" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" hidden>
+              <p class="r-added">Added for this site: tap any product to ask why it isn’t on the board.</p>
+              <div data-part="menu" set:html={parts.menu} />
+            </div>
+            <div data-part="panel" set:html={parts.panel} />
+          </div>
+        </div>
+        <div class="r-toasts" role="status" data-part="toast"></div>
+      </section>
+
+      <p class="g-fine">
+        Board rebuilt from the prototype. I simplified the register and added reasons to the cards. Dismiss is from an earlier version.
+        Every product, price and shopper is invented.
+        <button type="button" class="g-race" id="race-open">Race the speed fix</button>
+      </p>
+    </main>
+
+    <dialog class="race" aria-labelledby="race-title">
+      <div class="race-head">
+        <h2 id="race-title">The speed fix, as a toy</h2>
+        <button type="button" class="race-close" data-race="close" aria-label="Close">×</button>
+      </div>
+      <p class="race-tag">Added for this site. It isn’t the prototype’s code, and every product is invented.</p>
+      <p>
+        One lane read the whole stock list and the whole price list again, for every product. The fix reads each list once,
+        and files every row under its product, like the index at the back of a book.
+      </p>
+      <div class="race-controls">
+        <label for="race-size">Products: <output id="race-n" for="race-size">5,000</output></label>
+        <input type="range" id="race-size" min={RACE_SIZES.min} max={RACE_SIZES.max} step={RACE_SIZES.step} value={RACE_SIZES.start} />
+        <button type="button" class="g-next" data-race="go">Race</button>
+      </div>
+      <div class="race-bars">
+        <p class="race-bar" data-bar="slow"><span>Slow: every list, for every product</span><i></i><b>–</b></p>
+        <p class="race-bar" data-bar="fast"><span>Fast: each list once</span><i></i><b>–</b></p>
+      </div>
+      <p class="race-status" role="status" data-race="status"></p>
+      <p class="race-real">
+        The real lane went from far too slow to nearly instant, in my stress test on a large menu of made-up products. Only that
+        one lane was timed, not the page.
+      </p>
+    </dialog>
+    <noscript>
+      <p class="no-script">This demo needs JavaScript for the shoppers, the rules and the cards. Without it, you see Jordan’s board.</p>
+    </noscript>
+    <script>
+      import { startRace } from '../../../demos/recommendation-prototype/race-ui';
+      import { startDemo } from '../../../demos/recommendation-prototype/start';
+      startRace(document.querySelector('dialog.race')!, document.getElementById('race-open') as HTMLButtonElement);
+      startDemo(document.getElementById('demo')!);
+    </script>
+  </body>
+</html>

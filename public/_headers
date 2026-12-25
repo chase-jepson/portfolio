@@ -1,0 +1,27 @@
+# Security headers for every page and file. The build fills in the inline script hashes (scripts/csp-headers.mjs),
+# and adds a rule for each page whose inline scripts need their own. Cloudflare reads at most 2,000 characters a line.
+#
+# Content-Security-Policy: only this site's own files. Inline scripts run only by their hash. Inline styles stay
+# allowed: the pages and demos use style attributes. Images may also be data: or blob: addresses. Only this site
+# may frame a page (the demos are frames on the project pages), and no plugin may load.
+# Safari treats a file that a demo makes for download as a frame, so frames may be blob: too.
+# Permissions-Policy: only this site may use the microphone (Chido's Speak card asks on a press), and nobody the
+# camera, location, payments or USB.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' {inline-script-hashes}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; frame-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=(), usb=()
+  X-Content-Type-Options: nosniff
+
+/demos/*
+  X-Robots-Tag: noindex
+
+# It has curly quotes and accents, and a reader without this could guess the wrong letters.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+# The build puts a hash of the file in each font's name, so a browser can keep the file for good.
+# Scripts and styles don't get this rule: Cloudflare applies it to a 404 too, and a browser that asks for a file in the
+# middle of a deploy would keep that 404 for a year.
+/_astro/*.woff2
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,246 @@
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.lesson > * {
+  grid-column: 1 / -1;
+}
+
+.lesson-head {
+  max-width: 860px;
+  margin-bottom: 12px;
+}
+
+.lesson-head p {
+  margin-top: 4px;
+}
+
+.course {
+  grid-row: 2;
+  margin-bottom: 12px;
+  padding: 10px 270px 12px 20px;
+  border: 1px solid #dadce0;
+  background: #fff;
+  color: #202124;
+  font: 14px/1.45 Arial, Helvetica, sans-serif;
+}
+
+.course h2 {
+  margin: 1px 0 4px;
+  font: 400 20px/1.25 Arial, Helvetica, sans-serif;
+}
+
+.course-part {
+  color: #5f6368;
+  font-size: 12px;
+}
+
+.lesson .exercises {
+  display: flex;
+  grid-column: 2;
+  grid-row: 2;
+  gap: 4px;
+  align-self: start;
+  margin: 14px 20px 0 0;
+}
+
+.exercises button {
+  color: #202124;
+  font: 14px/1 Arial, Helvetica, sans-serif;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #80868b;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.exercises button:hover {
+  background: #f1f3f4;
+}
+
+.exercises button[aria-current] {
+  border-color: #202124;
+  background: #202124;
+  color: #fff;
+}
+
+.exercises button[data-solved]::after {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--right);
+  content: '';
+}
+
+.lesson .desk {
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+  grid-template-rows: auto 1fr;
+}
+
+.lesson .worksheet {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.lesson .desk[data-first] .note {
+  min-height: 0;
+}
+
+@media (min-width: 720px) {
+  .lesson .note {
+    min-height: 9lh;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 959.98px) {
+  .lesson .note {
+    min-height: 11lh;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .lesson {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lesson :is(.desk, .worksheet, .sheet-window, .query) {
+    display: contents;
+  }
+
+  .editor {
+    order: 1;
+  }
+
+  .note {
+    order: 2;
+    padding: 4px 0;
+  }
+
+  .results {
+    order: 3;
+  }
+
+  [data-first] .note {
+    order: 0;
+  }
+
+  [data-first] .results {
+    order: 0;
+    min-height: 0;
+  }
+
+  .lesson .exercises {
+    order: 4;
+    gap: 0;
+    align-self: stretch;
+    justify-content: space-between;
+    margin: 4px -5px 0;
+  }
+
+  .lesson .fine {
+    order: 5;
+    margin: 0;
+  }
+
+  .lesson .answers {
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    order: 6;
+    margin: 0 -12px;
+    box-shadow: 0 -4px 12px rgb(30 40 60 / 0.1);
+  }
+
+  #part-lost-products {
+    padding-bottom: 0;
+  }
+
+  .lesson :is(.editor, .results) {
+    border: 1px solid #d5dae4;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  .lesson-head {
+    margin: 0;
+  }
+
+  .lesson-head p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .course {
+    margin: 0;
+    padding: 6px 12px 8px;
+  }
+
+  .course h2 {
+    margin: 0 0 2px;
+    font-size: 17px;
+  }
+
+  .story,
+  .course-part {
+    display: none;
+  }
+
+  .exercises button {
+    width: 44px;
+    height: 44px;
+    border-color: transparent;
+  }
+
+  .exercises button[data-solved]::after {
+    right: 2px;
+    bottom: 2px;
+  }
+}
+
+.hunt-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hunt-names button {
+  min-height: 34px;
+  padding: 3px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background: #fff;
+}
+
+.hunt-names button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.hunt-names button:disabled {
+  border-color: var(--rule);
+  color: var(--muted);
+  cursor: default;
+}
+
+.hunt-names [data-lost]:disabled {
+  border: 1px dashed var(--wrong);
+  color: var(--wrong);
+  text-decoration: line-through;
+}
+
+.hunt-said {
+  min-height: 1lh;
+}
+
+@media (max-width: 719.98px), (pointer: coarse) {
+  .hunt-names button {
+    min-height: 44px;
+  }
+}

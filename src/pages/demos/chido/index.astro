@@ -1,0 +1,42 @@
+---
+import '../../../demos/chido/ui/app/app.css';
+import '../../../demos/chido/ui/app/devices.css';
+import { DEVICES, PROFILE_KEY, SAMPLE_PROFILE } from '../../../demos/chido/lib/profile.ts';
+import { ChidoApp } from '../../../demos/chido/ui/app/ChidoApp.tsx';
+import { APP_STORE_URL } from '../../../demos/chido/ui/AppStoreLink.tsx';
+
+const { device, theme } = SAMPLE_PROFILE;
+---
+
+<!doctype html>
+<html lang="en" data-device={device} data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Chido Güey web demo</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline define:vars={{ key: PROFILE_KEY, devices: DEVICES }}>
+      try {
+        const saved = JSON.parse(localStorage.getItem(key)) ?? {};
+        const { dataset } = document.documentElement;
+        if (devices.includes(saved.device)) dataset.device = saved.device;
+        // An unknown theme matches no style, so the default one stays until the app corrects it.
+        if (typeof saved.theme === 'string') dataset.theme = saved.theme;
+      } catch {
+        // Blocked storage or a damaged save: the page keeps its defaults, and the app reports what it can't save.
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. The app itself is{' '}
+        <a href={APP_STORE_URL} target="_blank" rel="noopener">on the App Store</a>.
+      </p>
+    </noscript>
+    <main>
+      <ChidoApp client:load />
+    </main>
+  </body>
+</html>

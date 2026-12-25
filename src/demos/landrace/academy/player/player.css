@@ -1,0 +1,46 @@
+.seek {
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+.seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--mint) var(--played), var(--border-strong) var(--played));
+}
+.seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.seek::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+.seek::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mint);
+}
+.seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.picture video::cue {
+  font-family: var(--font-sans, system-ui);
+  font-size: max(13px, 2.6cqw);
+  line-height: 1.35;
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+}
+.picture video::-webkit-media-text-track-container {
+  transform: translateY(-3%);
+}

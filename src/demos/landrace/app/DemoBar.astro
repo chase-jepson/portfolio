@@ -1,0 +1,62 @@
+---
+interface Props {
+  current: 'academy' | 'scan' | 'phone-scan';
+}
+
+const { current } = Astro.props;
+
+const ACADEMY = '/demos/landrace/academy/';
+const SCAN = '/demos/landrace/';
+const PHONE_SCAN = '/demos/landrace/phone/';
+
+const scanLinks =
+  current === 'academy'
+    ? [
+        { href: SCAN, show: 'max-[34.5rem]:hidden' },
+        { href: PHONE_SCAN, show: 'min-[34.5rem]:hidden' },
+      ]
+    : [{ href: current === 'scan' ? SCAN : PHONE_SCAN, show: '' }];
+const links = [
+  { href: ACADEMY, label: 'Operations Academy', isOpen: current === 'academy', show: '' },
+  ...scanLinks.map((link) => ({ ...link, label: 'Market Scan', isOpen: current !== 'academy' })),
+];
+---
+
+<header data-demo-bar class="bg-bg-elevated shadow-[inset_0_-1px_0_var(--border-active)]">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 sm:px-3">
+    <nav aria-label="Landrace Ops demo" class="max-sm:w-full">
+      <ul role="list" class="flex">
+        {
+          links.map(({ href, label, isOpen, show }) => (
+            <li class:list={['max-sm:flex-auto', show]}>
+              <a
+                href={href}
+                aria-current={isOpen ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-(--bar-height) items-center justify-center px-3 text-center text-sm leading-5 font-medium -outline-offset-2',
+                  isOpen
+                    ? 'text-text-primary shadow-[inset_0_-2px_0_var(--mint)]'
+                    : 'text-text-secondary hover:text-text-primary',
+                ]}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <slot />
+  </div>
+</header>
+
+<script>
+  import { isPlainClick } from './visitor';
+
+  document.querySelector<HTMLElement>('[data-demo-bar]')?.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (!link || !isPlainClick(event)) return;
+    event.preventDefault();
+    location.replace(link.href);
+  });
+</script>

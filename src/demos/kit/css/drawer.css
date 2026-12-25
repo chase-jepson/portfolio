@@ -1,0 +1,25 @@
+@layer kit {
+.k-drawer { display: flex; flex-direction: column; width: 851px; max-width: 100%; height: 811px; padding: 0; overflow: hidden; background: var(--k-white); border-left: 1px solid var(--k-line); border-radius: 16px 0 0 16px; box-shadow: var(--k-shadow-drawer); font-family: var(--k-font); }
+.k-drawer__head { display: flex; justify-content: space-between; align-items: center; flex: none; height: 88px; padding: 24px 32px 16px 37px; }
+.k-drawer__title { margin: 0; font: 400 18px/27px var(--k-font); letter-spacing: 0.16884px; color: var(--k-ink); }
+.k-drawer__sub { margin: 0; font: 400 14px/21px var(--k-font); letter-spacing: 0.13132px; color: var(--k-ink); }
+.k-drawer__close { width: 28px; margin-right: -4px; }
+.k-drawer__body { flex: 1; min-height: 0; overflow-x: hidden; }
+.k-drawer__section { padding: 0 16px; }
+.k-sku-row { display: flex; align-items: center; gap: 8px; }
+.k-sku-row .k-tabs { flex: 1; min-width: 0; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.k-drawer__foot { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 73px; padding: 16px 26px 16px 40px; background: var(--k-white); }
+.k-drawer__foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--k-line-drawer); box-shadow: var(--k-shadow-bar); }
+
+.k-segments { position: sticky; top: 0; z-index: 2; display: flex; justify-content: center; gap: 8px; height: 68px; padding: 12px 24px; background: var(--k-band); border-bottom: 1px solid var(--k-line-drawer); }
+.k-segment { flex: 0 1 200px; min-width: 0; height: 43px; padding: 0 16px; border: 1px solid var(--k-line-drawer); border-radius: 20px; background: transparent; color: var(--k-text-segment); font: 500 14px/24.5px var(--k-font); letter-spacing: var(--k-track-tab); cursor: pointer; }
+.k-segment:hover { background: var(--k-green-mist); }
+.k-segment[aria-selected="true"] { border-color: var(--k-green); background: var(--k-green); color: var(--k-ink); }
+.k-segment[aria-selected="true"]:hover, .k-segment.is-hover[aria-selected="true"] { border-color: var(--k-green-strong); background: var(--k-green-strong); }
+
+@media (max-width: 760px) {
+  .k-drawer__head { padding-left: 20px; padding-right: 16px; }
+  .k-drawer__foot { flex-wrap: wrap; padding: 8px 12px; }
+  .k-segments { padding: 12px 8px; }
+}
+}

@@ -1,0 +1,32 @@
+---
+import { firstTexts, partOf } from './part';
+import { checkIn } from './scenes/check-in';
+
+const part = partOf(checkIn);
+const first = firstTexts(checkIn);
+const options = [
+  { id: 'exclude', label: 'Leave them out', detail: 'People see only what they can share.', tag: 'Recommended' },
+  { id: 'include', label: 'Include them', detail: 'People see everything in the album.' },
+];
+---
+
+<div class="desk">
+  <div class="question" role="group" aria-label="The open question" {...part('decision')}>
+    <p class="when"><span data-text="when">{first.when}</span> <strong data-text="decision">{first.decision}</strong></p>
+    <p class="ask">Should the preview include hidden photos?</p>
+    {options.map(({ id, label, detail, tag }) => (
+      <button type="button" data-control={id} disabled {...part(id)}>
+        <b>{label}</b>{tag && <em>{tag}</em>}
+        <span>{detail}</span>
+      </button>
+    ))}
+    <button type="button" data-control="later" disabled {...part('later')}><b>Decide later</b></button>
+  </div>
+  <div class="meanwhile" role="group" aria-label="The work meanwhile">
+    <p class="when">Meanwhile</p>
+    <ul>
+      <li {...part('preview')}><b>Import preview</b><span data-text="preview">{first.preview}</span><i class="meter" aria-hidden="true"></i></li>
+      <li {...part('resize')}><b>Resize photos</b><span data-text="resize">{first.resize}</span><i class="meter" aria-hidden="true"></i></li>
+    </ul>
+  </div>
+</div>

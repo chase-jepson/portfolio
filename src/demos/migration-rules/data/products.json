@@ -1,0 +1,505 @@
+{
+  "products": [
+    {
+      "id": "row-01",
+      "name": "Velvet Canoe Twig 1g",
+      "brand": "Marrowby Farm",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 8,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 1,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Preroll",
+        "subCategory": "Flower",
+        "amount": 1,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-02",
+      "name": "Grape Zeppelin Twig 1g",
+      "brand": "Marrowby Farm",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 8,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 1,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Preroll",
+        "subCategory": "Flower",
+        "amount": 1,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-03",
+      "name": "Copper Otter Twigs 5pk 0.5g",
+      "brand": "Brindlewick",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 22,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 2.5,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Preroll",
+        "subCategory": "Flower",
+        "amount": 2.5,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-04",
+      "name": "Static Plum Twig 0.75g",
+      "brand": "Brindlewick",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 7,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 0.75,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Preroll",
+        "subCategory": "Flower",
+        "amount": 0.75,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-05",
+      "name": "Midnight Kazoo Kief-Dipped Twig 1.2g",
+      "brand": "Marrowby Farm",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 14,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 1.2,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Preroll",
+        "subCategory": "Infused",
+        "amount": 1.2,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-06",
+      "name": "Twiggy Lane 3.5g Jar",
+      "brand": "Brindlewick",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 30,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 3.5,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 3.5,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-07",
+      "name": "Banana Comet Loose Flower by the Gram",
+      "brand": "Marrowby Farm",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 9,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 1,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Flower",
+        "subCategory": "Bulk Flower",
+        "amount": 1,
+        "unit": "grams"
+      },
+      "correctIfNoBulk": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 1,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-08",
+      "name": "Lemonade Stand 3.5g Jar",
+      "brand": "Brindlewick",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 30,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 3.5,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 3.5,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-09",
+      "name": "Velvet Canoe Live Resin Diamonds 1g",
+      "brand": "Hollow Lantern",
+      "sourceCategory": "Concentrates",
+      "sourceSubCategory": "",
+      "price": 35,
+      "start": {
+        "category": "Extract",
+        "subCategory": "Diamonds",
+        "amount": 1,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Extract",
+        "subCategory": "Live Resin",
+        "amount": 1,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-10",
+      "name": "Pocket Comet AIO 0.5g Grape Zeppelin",
+      "brand": "Pocket Comet",
+      "sourceCategory": "Concentrates",
+      "sourceSubCategory": "",
+      "price": 28,
+      "start": {
+        "category": "Extract",
+        "subCategory": "Other",
+        "amount": 0.5,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Cartridge",
+        "subCategory": "All-In-One",
+        "amount": 0.5,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "row-11",
+      "name": "Goblin Shine Concentrate Tool Cleaner",
+      "brand": "Goblin Shine",
+      "sourceCategory": "Accessories",
+      "sourceSubCategory": "",
+      "price": 12,
+      "start": {
+        "category": "Extract",
+        "subCategory": "Other",
+        "amount": null,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Merch",
+        "subCategory": "Accessory",
+        "amount": null,
+        "unit": "each"
+      }
+    },
+    {
+      "id": "row-12",
+      "name": "Lemon Seltzer 12 fl oz 10mg",
+      "brand": "Fizzwick",
+      "sourceCategory": "Edibles",
+      "sourceSubCategory": "",
+      "price": 6,
+      "start": {
+        "category": "Edible",
+        "subCategory": "Other",
+        "amount": 10,
+        "unit": "milligrams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Beverage",
+        "subCategory": "Drink",
+        "amount": 10,
+        "unit": "milligrams"
+      }
+    },
+    {
+      "id": "row-13",
+      "name": "Plum Gummies 10mg 10pk",
+      "brand": "Tansy & Tock",
+      "sourceCategory": "Edibles",
+      "sourceSubCategory": "",
+      "price": 18,
+      "start": {
+        "category": "Edible",
+        "subCategory": "Gummy",
+        "amount": 100,
+        "unit": "milligrams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Edible",
+        "subCategory": "Gummy",
+        "amount": 100,
+        "unit": "milligrams"
+      }
+    },
+    {
+      "id": "row-14",
+      "name": "Midnight Gummies 100mg 20pk",
+      "brand": "Tansy & Tock",
+      "sourceCategory": "Edibles",
+      "sourceSubCategory": "",
+      "price": 18,
+      "start": {
+        "category": "Edible",
+        "subCategory": "Gummy",
+        "amount": 100,
+        "unit": "milligrams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Edible",
+        "subCategory": "Gummy",
+        "amount": 100,
+        "unit": "milligrams"
+      }
+    },
+    {
+      "id": "row-15",
+      "name": "Salted Caramels 50mg THC 2pk",
+      "brand": "Tansy and Tock",
+      "sourceCategory": "Edibles",
+      "sourceSubCategory": "",
+      "price": 16,
+      "start": {
+        "category": "Edible",
+        "subCategory": "Chew",
+        "amount": 50,
+        "unit": "milligrams"
+      },
+      "flags": [
+        {
+          "kind": "warning",
+          "field": "amount",
+          "message": "The name shows 50 mg and a pack of 2. Check whether 50 mg is per piece or per package."
+        }
+      ],
+      "correct": {
+        "category": "Edible",
+        "subCategory": "Chew",
+        "amount": 100,
+        "unit": "milligrams"
+      },
+      "label": "The label says 50 mg per piece, 100 mg per package."
+    },
+    {
+      "id": "row-16",
+      "name": "Sleep Drops 1oz Bottle",
+      "brand": "Quillfeather",
+      "sourceCategory": "Tinctures",
+      "sourceSubCategory": "",
+      "price": 32,
+      "start": {
+        "category": "Tincture",
+        "subCategory": "Tincture",
+        "amount": null,
+        "unit": "milligrams"
+      },
+      "flags": [
+        {
+          "kind": "error",
+          "field": "amount",
+          "message": "No amount found in the amount, name, or description. Enter it before importing this row."
+        }
+      ],
+      "correct": {
+        "category": "Tincture",
+        "subCategory": "Tincture",
+        "amount": 300,
+        "unit": "milligrams"
+      },
+      "label": "The label says 300 mg."
+    },
+    {
+      "id": "row-17",
+      "name": "Midnight Kazoo Minis 2.5g 14pk",
+      "brand": "Marrowby Farm",
+      "sourceCategory": "Prerolls",
+      "sourceSubCategory": "",
+      "price": 34,
+      "start": {
+        "category": "Preroll",
+        "subCategory": "Flower",
+        "amount": 7,
+        "unit": "grams"
+      },
+      "flags": [
+        {
+          "kind": "warning",
+          "field": "amount",
+          "message": "The weight column says 7 g and the name says 2.5 g in a pack of 14. The tool kept 7 g. Please confirm."
+        }
+      ],
+      "correct": {
+        "category": "Preroll",
+        "subCategory": "Flower",
+        "amount": 7,
+        "unit": "grams"
+      },
+      "label": "The pack holds 14 pieces of 0.5 g. So 7 g is right, and the name has a typing mistake."
+    },
+    {
+      "id": "row-18",
+      "name": "Brindlewick Body Balm 500mg",
+      "brand": "Brindlewick",
+      "sourceCategory": "Topicals",
+      "sourceSubCategory": "",
+      "price": 0.01,
+      "start": {
+        "category": "Topical",
+        "subCategory": "Balm",
+        "amount": 500,
+        "unit": "milligrams"
+      },
+      "flags": [
+        {
+          "kind": "warning",
+          "field": "price",
+          "message": "This active product is priced at 0.01. It will import as is unless you change it."
+        }
+      ],
+      "correct": {
+        "category": "Topical",
+        "subCategory": "Balm",
+        "amount": 500,
+        "unit": "milligrams",
+        "price": 24
+      },
+      "label": "The shelf price is 24.00."
+    },
+    {
+      "id": "row-19",
+      "name": "DISPLAY - Pocket Comet Battery",
+      "brand": "Pocket Comet",
+      "sourceCategory": "Accessories",
+      "sourceSubCategory": "",
+      "price": 0.01,
+      "start": {
+        "category": "Cartridge",
+        "subCategory": "Other",
+        "amount": null,
+        "unit": "grams"
+      },
+      "flags": [
+        {
+          "kind": "note",
+          "field": "menu",
+          "message": "Hidden from the menu: display item."
+        }
+      ],
+      "correct": {
+        "category": "Merch",
+        "subCategory": "Accessory",
+        "amount": null,
+        "unit": "each"
+      }
+    },
+    {
+      "id": "row-20",
+      "name": "WASTE - Buds 1g",
+      "brand": "",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 0,
+      "start": null,
+      "flags": [
+        {
+          "kind": "skipped",
+          "field": "row",
+          "message": "Skipped: waste entry with no price and no stock."
+        }
+      ],
+      "correct": null
+    }
+  ],
+  "arrivals": [
+    {
+      "id": "next-01",
+      "name": "Banana Comet Twig 1g",
+      "brand": "Marrowby Farm",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 8,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 1.0,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Preroll",
+        "subCategory": "Flower",
+        "amount": 1.0,
+        "unit": "grams"
+      }
+    },
+    {
+      "id": "next-02",
+      "name": "Copper Otter Kief-Dipped Twig 1.2g",
+      "brand": "Brindlewick",
+      "sourceCategory": "Buds",
+      "sourceSubCategory": "",
+      "price": 14,
+      "start": {
+        "category": "Flower",
+        "subCategory": "Pre-Pack",
+        "amount": 1.2,
+        "unit": "grams"
+      },
+      "flags": [],
+      "correct": {
+        "category": "Preroll",
+        "subCategory": "Infused",
+        "amount": 1.2,
+        "unit": "grams"
+      }
+    }
+  ]
+}

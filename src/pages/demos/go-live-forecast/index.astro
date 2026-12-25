@@ -1,0 +1,266 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/fonts.css';
+import '../../../styles/fonts-bold.css';
+import '../../../demos/go-live-forecast/demo.css';
+import { breakEvenCard, breakEvenNotes } from '../../../demos/go-live-forecast/break-even-chart';
+import domoRegular from '../../../demos/go-live-forecast/fonts/open-sans-400.woff2?url';
+import domoBold from '../../../demos/go-live-forecast/fonts/open-sans-600.woff2?url';
+import siteRegular from '../../../fonts/jost-400.woff2?url';
+import siteBold from '../../../fonts/jost-600.woff2?url';
+import stores from '../../../demos/go-live-forecast/data/stores.json';
+import { START, forecastGrid, forecastLines, readDay } from '../../../demos/go-live-forecast/forecast-chart';
+import { speedChart } from '../../../demos/go-live-forecast/launch-speed';
+import { LAST_DAY } from '../../../demos/go-live-forecast/days';
+import { BREAK_EVEN_LOOK, FORECAST_LOOK, lineSample } from '../../../demos/go-live-forecast/look';
+import { NOTHING, evenMix, lineEnds, most, printedSum, sentence } from '../../../demos/go-live-forecast/mix';
+import { buildModel, type ShopType, type StoreFile } from '../../../demos/go-live-forecast/model';
+import { unitGrid } from '../../../demos/go-live-forecast/unit-grid';
+
+const model = buildModel(stores as StoreFile);
+const goal = model.goalByQuarter.reduce((a, b) => a + b, 0);
+const live = model.liveDays.length;
+const percent = (type: ShopType) => `${Math.round(model.rates[type] * 100)}%`;
+const promised = live + model.promised.length;
+const { terms, result: forecast } = printedSum(model);
+const launchedLater = (known: string) => model.laterLaunches.filter(([, group]) => group === known).length;
+const later = { dated: launchedLater('dated'), undated: launchedLater('undated'), signed: launchedLater('signedLater') };
+const ended = live + model.laterLaunches.length;
+const limits = most(model);
+const even = evenMix(model);
+
+const FORECAST_SIZE = { width: 470, height: 330 };
+const LINE_SIZE = { width: 370, height: 330 };
+const SPEED_SIZE = { width: 480, height: 150 };
+const viewBox = ({ width, height }: { width: number; height: number }) => `0 0 ${width} ${height}`;
+
+const FONTS = [domoRegular, domoBold, siteRegular, siteBold];
+const TABS = [
+  { id: 'forecast', name: 'The forecast' },
+  { id: 'gap', name: 'Close the gap' },
+  { id: 'after', name: 'What happened' },
+  { id: 'split', name: 'Why two types' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    {FONTS.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <title>Go-live forecast and break-even line</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="demo" data-tab="forecast">
+      <h1 class="sr-only">Go-live forecast and break-even line</h1>
+
+      <section class="card forecast" aria-labelledby="forecast-title">
+        <h2 id="forecast-title"><span class="plain">{FORECAST_LOOK.plain}</span><span class="original">{FORECAST_LOOK.title}</span></h2>
+        <p class="gloss wide">Stores that went live this year, as a running total.</p>
+        <div class="body">
+          <div class="plot" id="forecast-plot">
+            <svg
+              class="grid"
+              viewBox={viewBox(FORECAST_SIZE)}
+              aria-hidden="true"
+              set:html={forecastGrid(FORECAST_SIZE, START.view)}
+            />
+            <svg
+              class="lines sweep"
+              viewBox={viewBox(FORECAST_SIZE)}
+              role="img"
+              aria-label={`Running totals for the year. ${live} stores are live by May 20, level with the goal. By December 31 the goal is ${goal}, the promised dates add up to ${promised}, and the forecast is ${forecast}.`}
+              set:html={forecastLines(model, START, FORECAST_SIZE)}
+            />
+            <input
+              type="range"
+              id="day"
+              aria-label="Day on the chart"
+              min="0"
+              max={LAST_DAY}
+              value={model.today}
+              aria-valuetext={readDay(model, START, model.today).text}
+            />
+            <div class="day-mark" id="day-mark" hidden></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+          <div class="side">
+            <ul class="legend" role="list" aria-label="Lines">
+              {
+                FORECAST_LOOK.lines.map(({ key, name, label, color, dash }) => (
+                  <li>
+                    <button type="button" data-pick={key} aria-pressed="false">
+                      <Fragment set:html={lineSample(color, dash)} />
+                      <span class="original">{label}</span>
+                      <span class="plain">{name}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="zoom" role="group" aria-label="Zoom">
+              <button type="button" id="zoom-out" aria-label="Zoom out" disabled>−</button>
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card break-even" aria-labelledby="line-title">
+        <h2 id="line-title"><span class="plain">{BREAK_EVEN_LOOK.plain}</span><span class="original">{BREAK_EVEN_LOOK.title}</span></h2>
+        <p class="gloss">Every mix <span class="signings">of signings</span> that reaches the goal.</p>
+        <div class="plot" id="line-plot">
+          <svg
+            class="lines"
+            viewBox={viewBox(LINE_SIZE)}
+            role="img"
+            aria-label={`A straight line that falls from ${limits.existing} existing shops to ${limits.new} new shops. Every point on it is a mix of signings that reaches the goal.`}
+            set:html={breakEvenCard(lineEnds(model), LINE_SIZE)}
+          />
+          <svg
+            class="notes"
+            viewBox={viewBox(LINE_SIZE)}
+            aria-hidden="true"
+            set:html={breakEvenNotes(model, { hasShade: false, signed: null }, LINE_SIZE)}
+          />
+          <div class="dot" id="dot" aria-hidden="true"><i></i><span>Drag me</span></div>
+        </div>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="The story, in four steps">
+        {
+          TABS.map(({ id, name }, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              data-tab={id}
+              aria-controls={`panel-${id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <b>{i + 1}</b> {name}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="panels">
+        <div role="tabpanel" id="panel-forecast" aria-labelledby="tab-forecast">
+          <div class="say">
+            <h3>Will we make it?</h3>
+            <p>
+              On May 20, {live} stores are live. That’s right on pace. Then the lines fork. Count every
+              promised date, and the year ends at {promised}. I trusted last year’s launches instead.
+            </p>
+            <button type="button" class="go" data-go="gap">Close the gap</button>
+          </div>
+          <div class="history">
+            <h4>Last year’s signings, one square each. Filled: launched.</h4>
+            <div class="types">
+              <figure>
+                <Fragment set:html={unitGrid('new', model.history.new, 16)} />
+                <figcaption>
+                  <span><b>New shops,</b> not open yet</span> {model.history.new.launched} of {model.history.new.signed}, or {percent('new')}
+                </figcaption>
+              </figure>
+              <figure>
+                <Fragment set:html={unitGrid('existing', model.history.existing, 6)} />
+                <figcaption>
+                  <span><b>Existing shops,</b> switching from another system</span> {model.history.existing.launched} of {model.history.existing.signed}, or {percent('existing')}
+                </figcaption>
+              </figure>
+            </div>
+            <p class="sum">
+              {live} live{terms.map(({ type, count, launched, signed }) => ` + ${count} ${type} × ${launched}/${signed}`)}{'\u00a0'}≈{'\u00a0'}<b>{forecast}</b>
+            </p>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-gap" aria-labelledby="tab-gap" hidden>
+          <div class="say">
+            <p class="sentence" id="sentence">{sentence(model, NOTHING)}</p>
+            <p class="aside">
+              One existing shop does the work of about two new ones, because it’s about twice as likely to launch.
+            </p>
+            <button type="button" class="go" data-go="after">Show what happened</button>
+          </div>
+          <div class="controls">
+            <label>
+              <span>New shops <small>not open yet</small> <b id="new-count" aria-hidden="true">0</b></span>
+              <input type="range" id="new-shops" min="0" max={limits.new} value="0" />
+            </label>
+            <label>
+              <span>Existing shops <small>switching from another system</small> <b id="existing-count" aria-hidden="true">0</b></span>
+              <input type="range" id="existing-shops" min="0" max={limits.existing} value="0" />
+            </label>
+            <div class="presets" role="group" aria-label="Ready-made mixes">
+              <button type="button" data-new={limits.new} data-existing="0">{limits.new} new</button>
+              <button type="button" data-new={even.new} data-existing={even.existing}>Half and half</button>
+              <button type="button" data-new="0" data-existing={limits.existing}>{limits.existing} existing</button>
+              <button type="button" data-new="0" data-existing="0">Start over</button>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-after" aria-labelledby="tab-after" hidden>
+          <div class="say">
+            <h3>In this example, the year ended at {ended}, not {forecast}</h3>
+            <p>
+              The forecast only counted stores with a date. It couldn’t see {later.undated} launches from the {model.undatedStores} stores
+              without one. Another {later.signed} signed and launched after May 20.
+            </p>
+            <button type="button" class="go" data-go="split">One more split</button>
+          </div>
+          <div class="after">
+          <ul class="bar" role="list" aria-label={`Where the ${ended} launches came from`}>
+            <li class="live" style={`flex-grow:${live}`}><b>{live}</b><span>Already live</span></li>
+            <li class="dated" style={`flex-grow:${later.dated}`}><b>{later.dated}</b><span>Had a date</span></li>
+            <li class="undated" style={`flex-grow:${later.undated}`}><b>{later.undated}</b><span>Had no date</span></li>
+            <li class="signed" style={`flex-grow:${later.signed}`}><b>{later.signed}</b><span>Signed later</span></li>
+          </ul>
+          <p class="moral">The forecast missed two groups.</p>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-split" aria-labelledby="tab-split" hidden>
+          <div class="say">
+            <h3>One number hid two stories</h3>
+            <p id="speed-text">
+              In this example, the usual wait from kickoff to launch gets shorter every year. True, and it hides something.
+            </p>
+            <button type="button" class="go" id="split" aria-pressed="false">Split by type of shop</button>
+          </div>
+          <div class="speed">
+            <h4>
+              Usual days from kickoff to launch. Each group starts at its own 100, so compare the direction, not the height.
+            </h4>
+            <svg
+              id="speed-chart"
+              viewBox={viewBox(SPEED_SIZE)}
+              role="img"
+              aria-label="An invented index of the usual days from kickoff to launch, over four years. All stores: 100, 96, 91, 85. Existing shops: 100, 86, 75, 70. New shops: 100, 106, 112, 118."
+              set:html={speedChart(SPEED_SIZE, 0)}
+            />
+            <p class="aside">Down is faster.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <label><input type="checkbox" id="notes" checked /> Show what I added for this site</label>
+        <span id="data-note">Every number here is invented. The method is real.</span>
+      </footer>
+      <p class="sr-only" role="status" id="status"></p>
+    </main>
+    <noscript><p class="no-script">Without JavaScript the charts stay still. The dot, the sliders and the tabs need it.</p></noscript>
+    <script type="application/json" id="model" is:inline set:html={JSON.stringify(model)} />
+    <script>
+      import { startDemo } from '../../../demos/go-live-forecast/start';
+      startDemo();
+    </script>
+  </body>
+</html>

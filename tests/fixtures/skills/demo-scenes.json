@@ -1,0 +1,274 @@
+{
+  "_source": "The words of the rotate, wind-down and pause demos. The demo must show exactly these.",
+  "_about": "Four demo scenes for the skills section. Every project, session name, date, and message is invented. Blocks marked script_output are real output: I ran the packaged scripts on an invented project and kept the fields a visitor needs. Blocks marked written_example follow the skill's rules but were written by hand.",
+  "scenes": [
+    {
+      "id": "rotate",
+      "title": "Hand over without dropping anything",
+      "featured": true,
+      "setup": "The session orc runs two agents and is low on usage. A second session, orc2, is already open under another account.",
+      "steps": [
+        {
+          "kind": "written_example",
+          "who": "user",
+          "text": "/rotate to orc2"
+        },
+        {
+          "kind": "script_output",
+          "who": "find-session.py",
+          "shows": "Three saved sessions share the name. Two are traps: one closed yesterday, and one has a process number that now belongs to another program.",
+          "command": "find-session.py orc2",
+          "exit_code": 0,
+          "output": {
+            "result": "found",
+            "target": {
+              "name": "orc2",
+              "account": ".claude-second",
+              "status": "idle"
+            },
+            "warnings": [
+              "'orc-2' (pid 48213, .claude) matched, but its process is gone.",
+              "'Orc2' (pid 1, .claude) matched, but its pid now belongs to another process."
+            ]
+          }
+        },
+        {
+          "kind": "written_example",
+          "who": "orc",
+          "text": "There are 2 open product questions. Do you want to go through them before I rotate?",
+          "options": [
+            "Yes, go through them now",
+            "No, hold them"
+          ]
+        },
+        {
+          "kind": "written_example",
+          "who": "user",
+          "text": "No, hold them"
+        },
+        {
+          "kind": "written_example",
+          "who": "orc to orc2",
+          "text": "Rotation from orc: you are now the orchestrator for photo-sync. FIRST, reply \"rotation received\" in one line. Then read the handoff file and the state file. Owner rules: hold all questions; cap 2 subagents."
+        },
+        {
+          "kind": "written_example",
+          "who": "orc2",
+          "text": "rotation received"
+        },
+        {
+          "kind": "written_example",
+          "who": "orc",
+          "text": "Do NOT close this session yet: 1 lane(s) still report here (latest ETA 16:40).",
+          "visitor_action": "The visitor tries to close orc and sees this line."
+        },
+        {
+          "kind": "written_example",
+          "who": "builder-b",
+          "text": "Report saved. All checks pass."
+        },
+        {
+          "kind": "written_example",
+          "who": "orc to orc2",
+          "text": "final rotation: all lanes are yours"
+        },
+        {
+          "kind": "written_example",
+          "who": "orc",
+          "text": "orc2 (.claude-second, started 16:24) has fully taken over. You can close this session."
+        }
+      ],
+      "branch": "If orc2 is busy and hasn't confirmed, the last line changes to: \"Nothing runs here anymore. orc2 (.claude-second, started 16:24) has the final rotation in its queue but has not confirmed it yet. You can close this session.\" Show it as a third state, between \"Do NOT close\" and \"fully taken over\".",
+      "lane_table": {
+        "before": [
+          {
+            "lane": "resize-images",
+            "owner": "orc",
+            "status": "running",
+            "deadline": "17:10"
+          },
+          {
+            "lane": "upload-retry",
+            "owner": "orc",
+            "status": "running",
+            "deadline": "17:20"
+          }
+        ],
+        "during": [
+          {
+            "lane": "resize-images",
+            "owner": "orc2",
+            "status": "reported 16:31",
+            "deadline": ""
+          },
+          {
+            "lane": "upload-retry",
+            "owner": "orc",
+            "status": "running",
+            "deadline": "17:20"
+          }
+        ],
+        "after": [
+          {
+            "lane": "resize-images",
+            "owner": "orc2",
+            "status": "in review",
+            "deadline": ""
+          },
+          {
+            "lane": "upload-retry",
+            "owner": "orc2",
+            "status": "reported 16:38",
+            "deadline": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "wind-down",
+      "title": "Stop on time, even when the alarm is late",
+      "featured": true,
+      "setup": "At 14:00 the user says: keep working for two hours, then wind down. The alarm goes off 20 minutes late.",
+      "steps": [
+        {
+          "kind": "written_example",
+          "who": "user",
+          "text": "/wind-down in 2 hours"
+        },
+        {
+          "kind": "script_output",
+          "who": "wind_down.py",
+          "shows": "arm for two hours",
+          "command": "wind_down.py arm --in 2h",
+          "exit_code": 0,
+          "output": {
+            "phase": "scheduled",
+            "cutoff": "2027-03-10T16:00:00-05:00",
+            "minutes_until_cutoff": 120,
+            "admission": "open",
+            "frozen_at": null
+          }
+        },
+        {
+          "kind": "script_output",
+          "who": "wind_down.py",
+          "shows": "15:59, one minute before the cutoff",
+          "command": "wind_down.py check",
+          "exit_code": 0,
+          "output": {
+            "phase": "scheduled",
+            "cutoff": "2027-03-10T16:00:00-05:00",
+            "minutes_until_cutoff": 1,
+            "admission": "open",
+            "frozen_at": null
+          }
+        },
+        {
+          "kind": "script_output",
+          "who": "wind_down.py",
+          "shows": "16:20, a late timer wakes the agent",
+          "command": "wind_down.py check",
+          "exit_code": 3,
+          "output": {
+            "phase": "draining",
+            "cutoff": "2027-03-10T16:00:00-05:00",
+            "admission": "closed",
+            "frozen_at": "2027-03-10T16:00:00-05:00",
+            "note": "closed: start no new agent, review, fix, or development step. Only assignments already running may finish."
+          }
+        },
+        {
+          "kind": "script_output",
+          "who": "wind_down.py",
+          "shows": "the agent tries to move the cutoff on its own",
+          "command": "wind_down.py reschedule --in 1h --user-instruction \"\"",
+          "exit_code": 2,
+          "output": {
+            "error": "--user-instruction is required: quote the user's new instruction. A timer, callback, or summary can never move or cancel the cutoff."
+          }
+        },
+        {
+          "kind": "script_output",
+          "who": "wind_down.py",
+          "shows": "the state file is damaged",
+          "command": "wind_down.py check",
+          "exit_code": 3,
+          "output": {
+            "admission": "closed",
+            "note": "fail-safe: start nothing new until the gate is readable again",
+            "error": "cannot read the gate (JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1))"
+          }
+        },
+        {
+          "kind": "written_example",
+          "who": "final reply",
+          "shows": "The whole last message is a prompt to paste tomorrow. This one is shortened.",
+          "text": "Pick up photo-sync from the session that stopped at 2027-03-10 16:45 EST.\nCheckpoint: ~/Documents/claude-handoffs/photo-sync/checkpoint.md\n\nGoal: ship the upload retry and the image resize.\n\nState at stop:\n- resize-images: built, checks passed locally (local), review still owed. Next: start the review.\n- upload-retry: checks failed, 2 of 48 tests (local). A suggested patch is NOT applied. Next: fix the time zone in the retry log.\n\nRules in force:\n- Subagent cap: \"two agents at a time\"\n- Merge approval from March 9: SPENT, do not reuse.\n\nFirst action: start the review of resize-images. Needs: nothing."
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "title": "An old alarm can't restart paused work",
+      "featured": false,
+      "setup": "The user pauses with an automatic restart, then pauses again and wants to restart by hand. The first alarm still goes off.",
+      "steps": [
+        {
+          "kind": "script_output",
+          "who": "pause_record.py",
+          "shows": "first pause",
+          "command": "pause_record.py begin",
+          "exit_code": 0,
+          "output": {
+            "generation": 1,
+            "status": "paused-config-pending"
+          }
+        },
+        {
+          "kind": "script_output",
+          "who": "pause_record.py",
+          "shows": "auto resume at a confirmed time",
+          "command": "pause_record.py plan --mode auto --at 2027-03-10T14:00:00-05:00",
+          "exit_code": 0,
+          "output": {
+            "status": "paused-auto",
+            "plan_id": "g1-r1-ab12cd",
+            "mode": "auto",
+            "at": "2027-03-10T14:00:00-05:00"
+          }
+        },
+        {
+          "kind": "script_output",
+          "who": "pause_record.py",
+          "shows": "the user pauses again before the timer fires",
+          "command": "pause_record.py begin",
+          "exit_code": 0,
+          "output": {
+            "generation": 2,
+            "status": "paused-config-pending"
+          }
+        },
+        {
+          "kind": "script_output",
+          "who": "pause_record.py",
+          "shows": "the old timer fires anyway",
+          "command": "pause_record.py wake --plan-id <old plan>",
+          "exit_code": 3,
+          "output": {
+            "error": "stale timer: plan g1-r1-ab12cd is not the current plan (generation 2, status paused-config-pending). Do nothing else."
+          }
+        },
+        {
+          "kind": "script_output",
+          "who": "pause_record.py",
+          "shows": "a time with no timezone",
+          "command": "pause_record.py plan --at 2027-03-10T14:00:00",
+          "exit_code": 2,
+          "output": {
+            "error": "--at '2027-03-10T14:00:00' has no UTC offset. Ask the user for the timezone; do not assume the computer's."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "note": "Invented data. Each step keeps the changes from the steps before it. The expected scores follow rubric.json.",
+  "main_path": {
+    "product": "sample-02",
+    "start": {
+      "score": 0,
+      "band": "Needs Work"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "action": "Add a photo",
+        "changes": {
+          "sizes[0].has_photo": true
+        },
+        "caption": "The biggest single jump.",
+        "expected": {
+          "score": 44,
+          "band": "Needs Work",
+          "gain": 44,
+          "sections": {
+            "image": 100,
+            "description": 0,
+            "productDetails": 0,
+            "attributes": 0
+          }
+        }
+      },
+      {
+        "step": 2,
+        "action": "Choose a classification",
+        "changes": {
+          "classification": "Sativa"
+        },
+        "caption": "One dropdown. Crosses into Fair.",
+        "expected": {
+          "score": 60,
+          "band": "Fair",
+          "gain": 16,
+          "sections": {
+            "image": 100,
+            "description": 0,
+            "productDetails": 75,
+            "attributes": 0
+          }
+        }
+      },
+      {
+        "step": 3,
+        "action": "Swap the General subcategory for a specific one",
+        "changes": {
+          "subcategory": "Single Preroll"
+        },
+        "caption": "Photo and basics done.",
+        "expected": {
+          "score": 65,
+          "band": "Fair",
+          "gain": 5,
+          "sections": {
+            "image": 100,
+            "description": 0,
+            "productDetails": 100,
+            "attributes": 0
+          }
+        }
+      },
+      {
+        "step": 4,
+        "action": "Write a longer description",
+        "changes": {
+          "sizes[0].description": "Rolled fresh in small batches and sealed in a glass tube. Great for sharing with friends on a quiet weekend."
+        },
+        "caption": "Long enough, but it could describe any product.",
+        "expected": {
+          "score": 74,
+          "band": "Fair",
+          "gain": 9,
+          "sections": {
+            "image": 100,
+            "description": 40,
+            "productDetails": 100,
+            "attributes": 0
+          }
+        }
+      },
+      {
+        "step": 5,
+        "action": "Tag an effect and a flavor",
+        "changes": {
+          "effects": [
+            "Uplifted"
+          ],
+          "flavors": [
+            "Berry"
+          ]
+        },
+        "caption": "Every tag is in.",
+        "expected": {
+          "score": 86,
+          "band": "Fair",
+          "gain": 12,
+          "sections": {
+            "image": 100,
+            "description": 40,
+            "productDetails": 100,
+            "attributes": 100
+          }
+        }
+      },
+      {
+        "step": 6,
+        "action": "Rewrite the description so it says what the product is",
+        "changes": {
+          "sizes[0].description": "Sunday Static is a sativa preroll from Night Orchard with a ripe berry flavor. Shoppers often pick it for an uplifted start to a slow morning."
+        },
+        "caption": "Same field, better words. Crosses into Strong, with a perfect score.",
+        "expected": {
+          "score": 100,
+          "band": "Strong",
+          "gain": 14,
+          "sections": {
+            "image": 100,
+            "description": 100,
+            "productDetails": 100,
+            "attributes": 100
+          }
+        }
+      }
+    ]
+  },
+  "side_paths": [
+    {
+      "title": "One photo",
+      "product": "sample-03",
+      "start": {
+        "score": 56,
+        "band": "Needs Work"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Add a photo",
+          "changes": {
+            "sizes[0].has_photo": true
+          },
+          "caption": "Everything else was already right.",
+          "expected": {
+            "score": 100,
+            "band": "Strong",
+            "gain": 44,
+            "sections": {
+              "image": 100,
+              "description": 100,
+              "productDetails": 100,
+              "attributes": 100
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "One blank field, two gains",
+      "product": "sample-08",
+      "start": {
+        "score": 80,
+        "band": "Fair"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Choose a classification",
+          "changes": {
+            "classification": "Hybrid"
+          },
+          "caption": "The field earns points. Now the description also has something to match.",
+          "expected": {
+            "score": 100,
+            "band": "Strong",
+            "gain": 20,
+            "sections": {
+              "image": 100,
+              "description": 100,
+              "productDetails": 100,
+              "attributes": 100
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+import '../../../../demos/landrace/styles/report.css';
+import '../../../../demos/landrace/styles/phone.css';
+import DemoBar from '../../../../demos/landrace/app/DemoBar.astro';
+import { PhoneDemo } from '../../../../demos/landrace/app/PhoneDemo';
+import { buildStoreCards } from '../../../../demos/landrace/app/store-cards';
+import market from '../../../../demos/landrace/fixture/market.json';
+import type { MarketFixture } from '../../../../demos/landrace/fixture/types';
+
+const stores = buildStoreCards(market as MarketFixture);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Landrace Ops Market Scan demo for phones</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <DemoBar current="phone-scan" />
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. With it on, you pick one of five invented dispensaries and watch a short simulated
+        scan of 10 nearby menus. Then you swipe through six cards: your rank, what stands out, what to fix first, and
+        your nearest rival.
+      </p>
+    </noscript>
+    <PhoneDemo client:load stores={stores} />
+  </body>
+</html>
+
+<style>
+  .no-script {
+    padding: 1rem 1.25rem 0;
+    line-height: 1.5;
+  }
+</style>

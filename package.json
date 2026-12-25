@@ -1,0 +1,60 @@
+{
+  "name": "chasejepson-com",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "check": "astro check",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "sync:use-ai": "node scripts/sync-use-ai.mjs",
+    "test:consulting-off": "CONSULTING=off playwright test e2e/consulting-off.spec e2e/seo.spec e2e/layout.spec e2e/about.spec",
+    "test:corc-avatar-off": "PUBLIC_CORC_AVATAR_OFF=1 playwright test demo-corc-avatar",
+    "budgets": "node scripts/check-budgets.mjs dist",
+    "lhci": "lhci autorun",
+    "fixture:landrace": "tsx scripts/landrace/generate-fixture.ts",
+    "links": "linkinator dist --recurse --check-fragments --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\"",
+    "fonts": "node scripts/make-fonts.mjs",
+    "og": "node scripts/make-og-image.mjs",
+    "cards": "tsx scripts/make-link-cards.ts",
+    "icons": "node scripts/make-icons.mjs",
+    "about:photo": "node scripts/about/add-photo.mjs",
+    "about:import": "node scripts/about/import-photos.ts",
+    "verify": "pnpm check && pnpm test:unit && pnpm test:e2e && pnpm budgets && pnpm links && pnpm lhci",
+    "verify:launch": "LAUNCH=1 pnpm verify",
+    "verify:site": "node scripts/launch/verify-site.ts",
+    "verify:photos": "node scripts/launch/verify-photos.ts",
+    "public:tree": "node scripts/launch/public-tree.ts",
+    "golive": "node scripts/launch/go-live.ts",
+    "live:check": "node scripts/launch/live-check.ts",
+    "chido:content": "node scripts/chido-content.ts"
+  },
+  "dependencies": {
+    "@astrojs/preact": "6.1.7",
+    "astro": "7.5.2",
+    "preact": "11.3.0",
+    "ts-fsrs": "6.0.1",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "linkinator": "^8.1.0",
+    "preact-render-to-string": "6.8.4",
+    "tsx": "4.23.16",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,32 @@
+:root {
+  --s-paper: #f3eee4;
+  --s-paper-2: #f8f4ec;
+  --s-ink: #1d1b18;
+  --s-muted: #655c51;
+  --s-rule: #d9d0c2;
+  --s-accent: #ac4f28;
+  --s-text: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --s-title: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --s-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: #fff; color: var(--s-ink); font: 15px/1.45 var(--s-text); }
+astro-island { display: contents; }
+
+.s-page { position: relative; height: 100%; }
+.s-wait { margin: 0; padding: 24px; }
+.s-part { display: flex; flex-direction: column; height: 100%; }
+
+.s-btn { flex: none; min-height: 34px; padding: 6px 13px; border: 1px solid var(--s-ink); border-radius: 0; background: transparent; color: var(--s-ink); font: 500 13px/18px var(--s-text); white-space: nowrap; cursor: pointer; }
+.s-btn::first-letter { text-transform: uppercase; }
+.s-btn:hover { background: #e9e1d2; }
+.s-btn--main { border-color: var(--s-accent); background: var(--s-accent); color: #fff; }
+.s-btn--main:hover { background: #923f1d; }
+.s-btn:disabled { border-color: var(--s-rule); background: transparent; color: var(--s-muted); cursor: default; }
+.f-tag { margin: 0; color: var(--s-accent); font: 11px/16px var(--s-mono); letter-spacing: 0.04em; }
+.s-btn:focus-visible, .s-bar :focus-visible, .f-panel :focus-visible { outline: 2px solid var(--s-accent); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .s-btn { min-height: 44px; padding: 8px 14px; font-size: 14px; }
+}

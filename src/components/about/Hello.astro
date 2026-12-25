@@ -1,0 +1,311 @@
+---
+import { Image } from 'astro:assets';
+import face from '../../assets/portrait/chase.jpg';
+import PhotoSlot from './PhotoSlot.astro';
+import { story } from './story';
+import { WORDS } from './words';
+
+const [first] = WORDS;
+const { photo } = story.hello;
+const FLAGS = ['#c04a30', '#2f8f83', '#dba431', '#b8456b', '#3f73ad', '#c04a30', '#2f8f83'];
+---
+
+<section class="part light-7" id="hello" aria-labelledby="hello-title">
+  <div class="part-in intro">
+    <div>
+      <div class="me">
+        <Image class="face" src={face} alt="Chase Jepson, smiling" widths={[112, 224]} sizes="(max-width: 760px) 64px, 112px" width={224} height={224} format="avif" quality={55} loading="eager" />
+        <span class="eyebrow">7:00 · Coffee</span>
+      </div>
+      <h1 class="page-title" id="hello-title">A good day in Mexico City</h1>
+      <p class="page-intro">I’m a product manager who builds. This is my favorite kind of day.</p>
+      <p class="jumps">
+        <a class="btn btn-strong" href="#career">See my career <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#ideas" aria-label="Start the day" data-now>Start the day →</a>
+      </p>
+    </div>
+
+    <div class="window" id="morning" data-window>
+      {
+        photo.status === 'final' ? (
+          <PhotoSlot photo={photo} isEager />
+        ) : (
+          <svg class="view" viewBox="0 0 480 360" aria-hidden="true">
+            <linearGradient id="dawn" x2="0" y2="1">
+              <stop offset="0" stop-color="#f3b48c" />
+              <stop offset=".6" stop-color="#fbdcae" />
+              <stop offset="1" stop-color="#fdebcb" />
+            </linearGradient>
+            <path fill="url(#dawn)" d="M0 0h480v360H0z" />
+            <circle class="sun" cx="246" cy="90" r="32" fill="#e9713a" />
+            <path fill="#a98a9b" d="M0 214 58 186l34-22 26 8 30-14 34 16 40 24 46-8 62-74 14-4 16 6 66 76 54 22v80H0z" />
+            <path fill="#fff6ea" d="m92 164 26 8 30-14 20 10-18 6-14-4-16 10-14-8-16 2zM344 116l14-4 16 6 22 26-16-6-12 10-12-12-16 8-10 4z" />
+            <path fill="#8a5a5f" d="M0 246h34v-20h26v14h22v-26h22v30h26v-14h30v20h24v-58h8v-22h8v-26h3v26h8v22h8v66h26v-26h34v18h28v-34h24v28h30v-18h26v24h34v-14h29v112H0z" />
+            <path fill="#8a5a5f" d="M420 262v-74h-3v-5h14v5h-3v74z" />
+            <path fill="#e2a93b" d="m424 183-1-12-11-7 11 2 1-6 1 6 11-2-11 7-1 12z" />
+            <g class="lights" fill="#ffdf94">
+              <path d="M12 262h6v7h-6zM44 250h6v7h-6zM68 266h6v7h-6zM112 262h6v7h-6zM140 256h6v7h-6zM190 214h5v7h-5zM203 236h5v7h-5zM240 258h6v7h-6zM282 262h6v7h-6zM310 240h6v7h-6zM352 256h6v7h-6zM392 262h6v7h-6zM452 260h6v7h-6z" />
+            </g>
+          </svg>
+        )
+      }
+      <svg class="front" viewBox="0 0 480 360" aria-hidden="true">
+        <g class="picado">
+          <path d="M-4 8Q240 44 484 8" fill="none" stroke="#5a3a24" stroke-width="1.5" />
+          {
+            FLAGS.map((color, i) => {
+              const x = 14 + i * 66;
+              const y = 8 + 18 * (1 - ((x + 28 - 240) / 244) ** 2);
+              return (
+                <g transform={`translate(${x} ${y})`} fill={color}>
+                  <path fill-rule="evenodd" d="M0 0h56v34l-7 7-7-7-7 7-7-7-7 7-7-7-7 7-7-7zM28 9l-7 8 7 8 7-8zM12 11a4 4 0 1 0 .1 0zM44 11a4 4 0 1 0 .1 0z" />
+                </g>
+              );
+            })
+          }
+        </g>
+        <path fill="#6b4630" d="M0 322h480v38H0z" />
+        <path fill="#83583d" d="M0 322h480v7H0z" />
+        <g class="steam" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round">
+          <path d="M376 236c-12-14 12-24 0-40" />
+          <path d="M396 230c-12-16 12-28 0-46" />
+          <path d="M416 236c-12-14 12-24 0-40" />
+        </g>
+        <g class="cup">
+          <ellipse cx="396" cy="330" rx="66" ry="9" fill="#3b2417" opacity=".45" />
+          <path fill="none" stroke="#2f6f8f" stroke-width="10" d="M440 266c30-6 30 38-6 36" />
+          <path fill="#f6efe2" d="M346 250h100c0 44-12 74-30 78h-40c-18-4-30-34-30-78z" />
+          <path fill="none" stroke="#2f6f8f" stroke-width="4" d="M350 276q8-10 16 0t16 0 16 0 16 0 16 0 12-3" />
+          <ellipse cx="396" cy="250" rx="50" ry="10" fill="#fffaf0" />
+          <ellipse cx="396" cy="251" rx="43" ry="7" fill="#4a2a18" />
+        </g>
+      </svg>
+      <div class="note">
+        <div aria-live="polite" data-words>
+          <p class="word" lang="es-MX" data-word>{first.es}</p>
+          <p class="say" data-say><span class="visually-hidden">Say it: </span>{first.say}</p>
+          <p class="meaning" data-meaning>{first.meaning}</p>
+        </div>
+        <button class="btn needs-js" type="button" data-next-word>Another word</button>
+      </div>
+      <p class="from">From my app <a href="/work/chido-guey/">Chido Güey</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  h1 {
+    margin: 10px 0 0;
+  }
+  .face {
+    display: block;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+  }
+  .me {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .page-intro {
+    max-width: 26ch;
+  }
+  @media (min-width: 930px) and (max-width: 1179.98px) {
+    h1 {
+      font-size: min(64px, 4.6vw);
+    }
+  }
+  .jumps {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 24px 0 0;
+  }
+  [data-now] {
+    border-color: var(--rule);
+    background: var(--paper-2);
+    font-size: 15px;
+  }
+  .window {
+    position: relative;
+  }
+  .view,
+  .window > :global(.photo) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+  }
+  .front {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .note {
+    position: absolute;
+    left: 5%;
+    bottom: calc(30px + 6%);
+    width: 62%;
+    padding: 12px 16px 14px;
+    border-radius: 6px;
+    background: var(--paper-2);
+    box-shadow: 0 6px 18px #3b241733;
+  }
+  .word {
+    margin: 0;
+    color: var(--accent);
+    font: clamp(34px, 4vw, 52px) / 1.05 var(--title);
+  }
+  .say {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font: 12px var(--mono);
+    letter-spacing: 0.08em;
+  }
+  .meaning {
+    min-height: 2.7em;
+    margin: 6px 0 8px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .from {
+    height: 22px;
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  @media (max-width: 760px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .me {
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+    }
+    .face {
+      width: 64px;
+      height: 64px;
+    }
+    .note {
+      padding: 10px 12px 12px;
+    }
+  }
+  @media (max-width: 379.98px) {
+    .note {
+      position: static;
+      width: auto;
+      margin-top: 8px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sun {
+      animation: rise 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+    .picado {
+      transform-origin: 50% 0;
+      animation: sway 2.2s ease-in-out 2;
+    }
+    .steam path {
+      animation: steam 2.4s ease-in-out 2 backwards;
+    }
+    .steam path:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+    .steam path:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+    .cup {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+    [data-sip] .cup {
+      animation: sip 0.5s ease-in-out;
+    }
+    [data-sip] .steam path {
+      animation-name: steam-again;
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(120px);
+    }
+  }
+  @keyframes sway {
+    25% {
+      transform: skewX(3deg);
+    }
+    75% {
+      transform: skewX(-3deg);
+    }
+  }
+  @keyframes steam {
+    from {
+      transform: translateY(26px);
+      opacity: 0;
+    }
+  }
+  @keyframes steam-again {
+    from {
+      transform: translateY(26px);
+      opacity: 0;
+    }
+  }
+  @keyframes sip {
+    40% {
+      transform: translateY(-10px) rotate(-9deg);
+    }
+  }
+</style>
+
+<script>
+  import { guessNow } from './day';
+  import { WORDS, nextWord } from './words';
+
+  const now = document.querySelector<HTMLAnchorElement>('[data-now]');
+  if (now) {
+    const update = () => {
+      const { id, text } = guessNow(new Date());
+      if (now.ariaLabel === text) return;
+      now.href = `#${id}`;
+      now.textContent = `${text} →`;
+      now.ariaLabel = text;
+    };
+    update();
+    document.addEventListener('cdmx-tick', update);
+  }
+
+  const view = document.querySelector<HTMLElement>('[data-window]');
+  const button = document.querySelector<HTMLButtonElement>('[data-next-word]');
+  if (view && button) {
+    const [word, say, meaning] = ['[data-word]', '[data-say]', '[data-meaning]'].map((selector) => view.querySelector(selector)!);
+    let index = 0;
+    const sip = () => {
+      index = nextWord(index);
+      word.textContent = WORDS[index].es;
+      say.lastChild!.textContent = WORDS[index].say;
+      meaning.textContent = WORDS[index].meaning;
+      view.removeAttribute('data-sip');
+      void view.offsetWidth;
+      view.setAttribute('data-sip', '');
+    };
+    button.addEventListener('click', sip);
+    view.querySelector('.front')!.addEventListener('click', sip);
+  }
+</script>

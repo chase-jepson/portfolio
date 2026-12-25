@@ -1,0 +1,26 @@
+.worksheet .editor {
+  background: oklch(0.18 0.01 260);
+  color: #f7f7f7;
+}
+.worksheet .editor:focus-visible {
+  outline-color: #86b6fc;
+}
+.worksheet .line {
+  font: 12px/18px 'Fira Mono', var(--mono);
+}
+.worksheet .line-number {
+  color: oklch(0.7 0.02 260);
+}
+.worksheet .word {
+  color: #86b6fc;
+}
+.worksheet .string {
+  color: #f76a86;
+}
+.worksheet .line[data-lit] {
+  background: oklch(0.30 0.04 260);
+}
+.worksheet .editor mark:not([data-empty]) {
+  background: #12324d;
+  box-shadow: 0 0 0 1px #86b6fc;
+}

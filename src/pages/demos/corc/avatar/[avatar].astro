@@ -1,0 +1,125 @@
+---
+import animations from '../../../../demos/corc/avatar/corc-animations.js?raw';
+import arm from '../../../../demos/corc/avatar/corc-arm-3d.js?raw';
+import controller from '../../../../demos/corc/avatar/corc-controller.js?raw';
+import renderer from '../../../../demos/corc/avatar/corc-renderer.js?raw';
+import svg from '../../../../demos/corc/avatar/avatar.svg.html?raw';
+import { isAvatarApproved } from '../../../../demos/corc/avatar-gate';
+
+export function getStaticPaths() {
+  return isAvatarApproved(import.meta.env) ? [{ params: { avatar: 'stage' } }] : [];
+}
+
+export const partial = true;
+const doctype = '<!doctype html>';
+
+const scripts = [arm, renderer, animations, controller];
+---
+
+<Fragment set:html={doctype} />
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Corc avatar</title>
+    <style is:inline>
+      /* The frog stands on whatever is behind this frame. With another color scheme than the demo's,
+         the frame gets an opaque backdrop. */
+      html {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+      svg.avatar {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <Fragment set:html={svg} />
+    {scripts.map((code) => <script is:inline set:html={code} />)}
+    <script is:inline>
+      const LASTING = ['listening', 'thinking', 'talking'];
+      const ONCE = ['wave', 'notification', 'happy', 'tiny-hop', 'blink'];
+      const LATE_MS = 500;
+      const BLINK_EVERY_MS = 5000;
+      const svg = document.querySelector('svg.avatar');
+      // The app's own frame around the drawing. It leaves room for the wave.
+      svg.setAttribute('viewBox', '-176 0 1664 1199');
+
+      let start = 0;
+      let nextBlink = 0;
+      let isOurStop = false;
+      let lastName = null;
+      let hasWaved = false;
+      // What goes on after a reaction, as in the app: listening or thinking.
+      let base = null;
+
+      const controller = new CorcAnimationController(svg, ({ activeName }) => {
+        const hasEnded = lastName !== null && activeName === null && !isOurStop;
+        lastName = activeName;
+        if (hasEnded) rest();
+      });
+      // A mood of the second list plays once and ends at rest.
+      controller.setPlaybackMode('reset');
+
+      function waitForBlink() {
+        clearTimeout(nextBlink);
+        nextBlink = setTimeout(() => play('blink'), BLINK_EVERY_MS);
+      }
+
+      function rest() {
+        if (base) play(base);
+        else waitForBlink();
+      }
+
+      function stop() {
+        cancelAnimationFrame(start);
+        clearTimeout(nextBlink);
+        isOurStop = true;
+        controller.stopAnimation();
+        isOurStop = false;
+      }
+
+      function show(mood) {
+        if (mood === 'wave') hasWaved = true;
+        try {
+          controller.playAnimation(mood);
+        } catch {
+          stop();
+        }
+      }
+
+      function play(mood) {
+        if (mood === 'listening' || mood === 'thinking') base = mood;
+        else if (['talking', 'blink', 'rest'].includes(mood)) base = null;
+        // A mood never restarts its own animation.
+        if (mood === controller.activeName) return;
+        stop();
+        if (mood === 'rest') return;
+        // Out of view, this frame comes only when the visitor scrolls back. By then a reaction is old
+        // news. What still goes on shows, and so does the first wave.
+        const askedAt = performance.now();
+        start = requestAnimationFrame(() => {
+          const isLate = performance.now() - askedAt > LATE_MS;
+          if (!isLate || LASTING.includes(mood)) show(mood);
+          else if (!hasWaved) show('wave');
+          else rest();
+        });
+      }
+
+      addEventListener('message', ({ source, data }) => {
+        if (source === parent && [...LASTING, ...ONCE, 'rest'].includes(data)) play(data);
+      });
+
+      // At once, not after a frame: out of view, no frame comes.
+      parent.postMessage('corc-avatar-ready', '*');
+    </script>
+  </body>
+</html>

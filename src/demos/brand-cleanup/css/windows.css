@@ -1,0 +1,26 @@
+.b-strong { font-weight: 500; font-size: 14px; }
+.b-names, .b-assigned { overflow: auto; border: 1px solid var(--k-line); border-radius: 8px; }
+.b-names { max-height: 10rem; padding: 8px 16px; font: 400 14px/22px var(--k-font); }
+.b-assigned { max-height: 16rem; }
+.b-small-table { width: 100%; border-collapse: collapse; font: 400 14px/20px var(--k-font); color: var(--k-text); }
+.b-small-table th, .b-small-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--k-line); }
+.b-small-table th { position: sticky; top: 0; background: #f5f5f5; font-weight: 500; }
+.b-small-table tr > :last-child { text-align: right; }
+
+.b-form { display: grid; gap: 24px; padding-bottom: 24px; }
+.b-form__title { margin: 5px 0 12px; font: 500 16px/24px var(--k-font); letter-spacing: 0.15008px; color: var(--k-ink); }
+.b-image { position: relative; display: grid; place-items: center; width: 162px; height: 122px; border: 1px solid var(--k-line-drawer); border-radius: 8px; background: var(--k-band); }
+.b-image__logo { width: 84px; height: 84px; border-radius: 6px; object-fit: contain; }
+.b-image__remove { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; background: var(--k-white); }
+.b-image--empty { width: 100%; min-height: 122px; height: auto; padding: 16px; gap: 8px; text-align: center; font: 400 13px/19px var(--k-font); border-style: dashed; border-color: var(--k-line-control); }
+.b-image--empty input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.b-image--empty [role="alert"] { color: #b91c1c; }
+.b-image--empty label { display: grid; justify-items: center; gap: 6px; color: var(--k-text); font: 400 14px/20px var(--k-font); pointer-events: none; }
+.b-image--empty label .k-icon { font-size: 24px; }
+.b-image--empty:focus-within { outline: 2px solid var(--k-green-dark); outline-offset: 2px; }
+
+.b-toast { min-height: 52px; border-radius: 15px; background: #1a1a1a; box-shadow: none; }
+.b-toast-link { min-height: 40px; padding: 8px 10px; border: 0; background: transparent; color: var(--k-green); font: 400 14px/20px var(--k-font); white-space: nowrap; cursor: pointer; }
+@media (max-width: 640px) {
+  .b-toast-link { min-height: 44px; }
+}

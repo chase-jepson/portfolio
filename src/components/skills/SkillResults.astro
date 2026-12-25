@@ -1,0 +1,119 @@
+---
+const WITH = 'With it';
+const WITHOUT = 'Without it';
+const results = [
+  { command: '/pause', total: 93, passed: 93, before: 53, now: WITH, baseline: WITHOUT },
+  { command: '/check-in', total: 216, passed: 215, before: 169, now: WITH, baseline: WITHOUT },
+  { command: '/rotate', total: 41, passed: 41, before: 35, now: 'Improved version', baseline: 'First version' },
+];
+const part = (passed: number, total: number) => `--part: ${((passed / total) * 100).toFixed(1)}%`;
+---
+
+<div class="proof">
+  <p class="scope">Checks passed on behavior I asked for, in simulated scenarios.</p>
+  <ul class="scores">
+    {results.map(({ command, total, passed, before, now, baseline }) => (
+      <li>
+        <h3 class="who">{command}</h3>
+        <dl>
+          <div><dt>{now}</dt><dd><strong>{passed}</strong> of {total}<i style={part(passed, total)} aria-hidden="true"></i></dd></div>
+          <div class="before"><dt>{baseline}</dt><dd><strong>{before}</strong> of {total}<i style={part(before, total)} aria-hidden="true"></i></dd></div>
+        </dl>
+      </li>
+    ))}
+  </ul>
+
+  <details>
+    <summary>How the tests worked</summary>
+    <ul class="limits">
+      <li>The checks describe the behavior I asked for, so a run without the command starts behind. They don’t show better work overall.</li>
+      <li>Agents, alarms and messages were simulated. Most cases ran once or twice.</li>
+      <li><b>/pause:</b> 11 cases. One check can pass only with the command. After one more edit, it passed 37 of 37 checks on 4 of the cases.</li>
+      <li><b>/check-in:</b> 7 scenarios in Claude Code and Codex. A later round missed 2 of 108 checks. After a new wording, that scenario passed 56 of 56. One clause changed after that.</li>
+      <li><b>/rotate:</b> 6 cases, against its first version from the same day.</li>
+      <li><b>/rotate</b> and <b>/pause</b> were edited on December 22, 2026, after these tests.</li>
+      <li><b>/wind-down</b> has no score, because the raw results are gone.</li>
+    </ul>
+  </details>
+</div>
+
+<style>
+  .scope {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .scores li {
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+  }
+  .who {
+    font: 15px var(--mono);
+  }
+  dl,
+  dd {
+    margin: 0;
+  }
+  dl div {
+    margin-top: 12px;
+  }
+  dt {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  strong {
+    font: 400 30px/1.1 var(--title);
+  }
+  i {
+    display: block;
+    height: 8px;
+    margin-top: 6px;
+    background: linear-gradient(90deg, var(--accent) var(--part), var(--rule) 0);
+  }
+  .before i {
+    background: linear-gradient(90deg, var(--muted) var(--part), var(--rule) 0);
+  }
+  details {
+    margin-top: 24px;
+    border-block: 1px solid var(--rule);
+  }
+  summary {
+    padding: 14px 0;
+    color: var(--accent);
+    font: 13px/20px var(--mono);
+    cursor: pointer;
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .limits {
+    display: grid;
+    gap: 10px;
+    max-width: 56ch;
+    margin: 0;
+    padding: 0 0 20px 1.1em;
+    line-height: 1.55;
+  }
+  @media (max-width: 640px) {
+    .scores {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+</style>

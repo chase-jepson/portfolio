@@ -1,0 +1,190 @@
+.teach-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+  gap: 18px 24px;
+  align-items: start;
+}
+
+.teach-note {
+  display: grid;
+  gap: 12px;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.actions a:focus-visible,
+.tz button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tz {
+  padding: 18px;
+  background: #b9bcb7;
+  color: #0f1709;
+  font: 15px/1.4 Roboto, 'Roboto Fallback', system-ui, sans-serif;
+}
+
+.tz-card {
+  min-height: 340px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.tz-card h2 {
+  margin-bottom: 12px;
+  font: 500 17px/1.3 Roboto, 'Roboto Fallback', system-ui, sans-serif;
+}
+
+.tz-line {
+  display: grid;
+  grid-template-columns: 52px repeat(3, minmax(0, 150px));
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.tz-word {
+  color: #595959;
+  font-size: 13px;
+}
+
+.tz-pill {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #efefef;
+}
+
+.tz-line[data-new] .tz-pill {
+  background: #dff3cd;
+  box-shadow: inset 0 0 0 1px #4b8b1f;
+}
+
+.tz-preview {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #f8f9fc;
+}
+
+.tz-preview b {
+  font-weight: 500;
+}
+
+.tz-preview ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 8px;
+  margin-top: 8px;
+}
+
+.tz-preview li:not(:has(button)) {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #e6eae3;
+}
+
+.tz-preview button {
+  min-height: 32px;
+  padding: 3px 12px;
+  border: 1px solid #154008;
+  border-radius: 10px;
+  background: #fff;
+  color: #154008;
+}
+
+.tz-preview button:hover {
+  background: #eef7e6;
+}
+
+.tz-file table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tz-file :is(th, td) {
+  height: 42px;
+  padding: 4px 10px;
+  border-bottom: 1px solid #dfdfdf;
+  font-weight: 400;
+  text-align: left;
+}
+
+.tz-file thead th {
+  background: #f0f0f0;
+  color: #4a4a4a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tz-chip {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #efefef;
+}
+
+[data-ruled] .tz-chip {
+  background: #a9e079;
+}
+
+.tz-file small {
+  margin-left: 8px;
+  color: #595959;
+  font-size: 12px;
+}
+
+@media (max-width: 719.98px), (pointer: coarse) {
+  .actions a,
+  .tz-preview button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 819.98px) {
+  .teach-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tz {
+    margin: 0 -12px;
+    padding: 10px;
+  }
+
+  .tz-card {
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .tz-line {
+    grid-template-columns: 44px repeat(3, auto);
+    gap: 5px;
+    justify-content: start;
+    font-size: 13px;
+  }
+
+  .tz-pill {
+    padding: 7px 8px;
+  }
+
+  .tz-file {
+    font-size: 13.5px;
+  }
+
+  .tz-file :is(th, td) {
+    padding: 4px 6px;
+  }
+
+  .tz-file small {
+    display: block;
+    margin: 2px 0 0;
+  }
+}

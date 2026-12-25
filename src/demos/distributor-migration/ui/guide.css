@@ -1,0 +1,28 @@
+html, body { height: 100%; }
+.demo { height: 100%; }
+.demo > astro-island { display: grid; grid-template-rows: 56px minmax(0, 1fr); height: 100%; }
+.guide { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; border-bottom: 1px solid #1d1b18; background: #f3eee4; color: #1d1b18; font: 400 14px/20px var(--k-font); }
+.guide p { flex: 1; margin: 0; text-wrap: balance; }
+.guide div { display: contents; }
+.guide button:first-child { order: 2; }
+.guide button { min-height: 36px; padding: 6px 14px; border: 1px solid #ac4f28; border-radius: 0; background: #f8f4ec; color: #96411e; font: 500 14px/20px var(--k-font); cursor: pointer; }
+.guide button:first-child { background: #ac4f28; color: #fff; }
+.guide button:first-child:hover { background: #96411e; }
+.guide button:hover { background: #96411e; color: #fff; }
+.guide button[aria-disabled] { opacity: 0.55; cursor: default; }
+.guide button:focus-visible { outline: 2px solid #1d1b18; outline-offset: 2px; }
+
+.has-import .demo > astro-island { visibility: hidden; }
+
+@media (max-width: 640px) {
+  .demo > astro-island { grid-template-rows: 122px minmax(0, 1fr); }
+  .guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; padding: 0 12px; }
+  .guide p { grid-column: 1 / -1; font-size: 13px; line-height: 18px; }
+  .guide button:first-child { order: 0; }
+  .guide button { min-height: 44px; padding: 6px 8px; }
+  .guide button:only-child { grid-column: 1 / -1; }
+}
+@media (max-width: 300px) {
+  .guide p { font-size: 12px; line-height: 16px; }
+  .guide button { font-size: 13px; line-height: 16px; }
+}

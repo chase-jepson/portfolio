@@ -1,0 +1,10 @@
+.b-pick input { height: 56px; padding: 17px 39px 0 16px; border-radius: 19px; font-size: 16px; }
+.b-pick label { left: 12px; top: 16px; color: #5e5e5e; font-size: 16px; line-height: 23px; letter-spacing: 0.15008px; }
+.b-pick input:focus + label, .b-pick input:not(:placeholder-shown) + label { top: 9px; left: 16.5px; }
+.b-pick > .k-icon { right: 9px; top: 18px; font-size: 20px; color: var(--k-ink-icon); }
+.b-pick .k-menu > * { gap: 4px; cursor: pointer; }
+.b-pick__name { overflow: hidden; text-overflow: ellipsis; }
+.b-pick__count { flex: none; }
+[role='option'] > .k-icon { margin-left: auto; }
+.b-state { display: inline-block; margin-right: 4px; padding: 0 10px; border: 1px solid #c4c4c4; border-radius: 12px; background: #e3e3e3; font-size: 14px; line-height: 22px; }
+.b-states .k-select.is-empty + label { color: #5e5e5e; }

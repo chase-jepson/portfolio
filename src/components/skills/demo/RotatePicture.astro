@@ -1,0 +1,28 @@
+---
+import { firstTexts, partOf } from './part';
+import { rotate } from './scenes/rotate';
+
+const part = partOf(rotate);
+const first = firstTexts(rotate);
+---
+
+<div class="windows">
+  <div class="window" role="group" aria-label="The old session" {...part('oldWindow')}>
+    <div class="bar">
+      <b>Old session</b>
+      <span data-text="oldNote">{first.oldNote}</span>
+      <button type="button" class="close" data-control="close" disabled aria-label="Close the old window">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <ul>
+      <li data-state="reported"><b>Resize photos</b><span>Done</span><i class="meter" aria-hidden="true"></i></li>
+      <li {...part('upload')}><b>Retry uploads</b><span data-text="upload">{first.upload}</span><i class="meter" aria-hidden="true"></i></li>
+    </ul>
+  </div>
+  <div class="window" role="group" aria-label="The new session">
+    <div class="bar"><b>New session</b><span>In charge</span></div>
+    <ul>
+      <li data-state="reported"><b>Resize photos</b><span>Report received</span><i class="slip" aria-hidden="true"></i></li>
+      <li {...part('upload')}><b>Retry uploads</b><span data-text="report">{first.report}</span><i class="slip" aria-hidden="true"></i></li>
+    </ul>
+  </div>
+</div>

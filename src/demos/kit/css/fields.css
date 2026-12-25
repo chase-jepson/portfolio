@@ -1,0 +1,46 @@
+@layer kit {
+.k-field { position: relative; display: block; min-width: 0; font-family: var(--k-font); }
+.k-field input, .k-field textarea, .k-field select {
+  display: block; width: 100%; height: 52px; margin: 0; padding: 14px 16px 0; border: 0; border-radius: 19.008px;
+  background-color: var(--k-field); color: var(--k-ink); font: 400 15.008px/24px var(--k-font); letter-spacing: 0.140775px;
+}
+.k-field textarea { height: auto; min-height: 75px; padding: 19px 16px 8px; resize: none; }
+.k-field label { position: absolute; left: 18px; top: 15px; font: 400 15.008px/24px var(--k-font); letter-spacing: 0.140775px; color: var(--k-text); pointer-events: none; }
+.k-field input:focus + label, .k-field input:not(:placeholder-shown) + label,
+.k-field textarea:focus + label, .k-field textarea:not(:placeholder-shown) + label { left: 16.5px; top: 10px; font-size: var(--k-size-float); line-height: 12px; letter-spacing: 0.0844px; }
+.k-field ::placeholder { color: transparent; }
+.k-field input:disabled { color: var(--k-text-muted); -webkit-text-fill-color: var(--k-text-muted); }
+.k-field input:disabled + label { color: var(--k-text-muted); }
+
+.k-field select { appearance: none; padding: 16px 32px 12px 16px; border-radius: 20px; font-size: 16px; line-height: 24px; letter-spacing: 0.15008px; background: var(--k-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='m7 10 5 5 5-5z' fill='%23000' fill-opacity='.54'/%3E%3C/svg%3E") no-repeat right 7px center; cursor: pointer; }
+.k-field select + label { left: 17px; top: 8px; font-size: var(--k-size-float); line-height: 13px; letter-spacing: 0.0844px; color: var(--k-text-select-label); }
+.k-field select:disabled { color: rgba(0, 0, 0, 0.38); opacity: 1; background-color: var(--k-band); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='m7 10 5 5 5-5z' fill='%23000' fill-opacity='.26'/%3E%3C/svg%3E"); cursor: default; }
+
+.k-multi { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 56px; padding: 12px 40px 12px 12px; border-radius: 18.76px; background: var(--k-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='m7 10 5 5 5-5z' fill='%23000' fill-opacity='.54'/%3E%3C/svg%3E") no-repeat right 9px center; font-family: var(--k-font); }
+.k-multi > label { position: absolute; left: 14px; top: -9px; font: 400 12px/17px var(--k-font); letter-spacing: 0.11256px; color: var(--k-text-multi-label); }
+.k-multi input { flex: 1; min-width: 60px; height: 32px; padding: 0 5px; border: 0; background: transparent; color: rgba(0, 0, 0, 0.87); font: 400 15.008px/21.574px var(--k-font); letter-spacing: 0.140775px; }
+.k-multi input:focus-visible { outline: 0; }
+.k-multi:focus-within { outline: 2px solid var(--k-green-dark); outline-offset: 2px; }
+.k-multi--outlined { border: 1px solid rgba(0, 0, 0, 0.23); border-radius: 19px; padding: 11px 40px 11px 11px; }
+.k-token { display: inline-flex; align-items: center; max-width: 100%; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--k-chip); color: rgba(0, 0, 0, 0.87); font: 400 13px/21.574px var(--k-font); }
+.k-token > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-token button { display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin: 0 -4px 0 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.26); cursor: pointer; }
+.k-token button .k-icon { font-size: 14px; color: #dddddd; }
+
+.k-select { display: block; width: 100%; height: 52px; padding: 16px 32px 12px 16px; border: 0; border-radius: 20px; background: var(--k-field); color: var(--k-ink); font: 400 16px/24px var(--k-font); letter-spacing: 0.15008px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.k-select + label { left: 17px; top: 8px; font-size: var(--k-size-float); line-height: 13px; letter-spacing: 0.0844px; color: var(--k-text-select-label); }
+.k-field > .k-icon { position: absolute; right: 7px; top: 14px; font-size: 24px; color: rgba(0, 0, 0, 0.54); pointer-events: none; }
+.k-select:disabled { color: rgba(0, 0, 0, 0.38); background: var(--k-band); cursor: default; }
+.k-select:disabled ~ .k-icon { color: rgba(0, 0, 0, 0.26); }
+
+.k-field--tall .k-select { height: 56px; padding: 19px 39px 13px 16px; border-radius: 19px; }
+.k-field--tall .k-select.is-empty + label { left: 12px; top: 16px; font-size: 16px; line-height: 23px; letter-spacing: 0.15008px; color: rgba(0, 0, 0, 0.6); }
+.k-field--tall > .k-icon { right: 9px; top: 16px; font-size: 20px; color: var(--k-ink-icon); }
+
+.k-field__error { margin: 4px 16px 0; font: 400 12px/16px var(--k-font); color: var(--k-error); }
+.k-field [aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--k-error); }
+
+@media (max-width: 640px) {
+  .k-field input, .k-field textarea { font-size: 16px; }
+}
+}

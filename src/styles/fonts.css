@@ -1,0 +1,33 @@
+@font-face {
+  font-family: Jost;
+  src: url('../fonts/jost-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: optional;
+  size-adjust: 106%;
+}
+@font-face {
+  font-family: Jost;
+  src: url('../fonts/jost-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: optional;
+  size-adjust: 106%;
+}
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  size-adjust: 101%;
+  ascent-override: 112.3%;
+  descent-override: 39.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial Italic'), local('Arial-ItalicMT');
+  font-weight: 400;
+  font-style: italic;
+  ascent-override: 113.4%;
+  descent-override: 39.8%;
+  line-gap-override: 0%;
+}

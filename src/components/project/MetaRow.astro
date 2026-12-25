@@ -1,0 +1,105 @@
+---
+import { site } from '../../data/site';
+import type { ProjectEntry } from '../../lib/projects';
+
+type Props = Pick<ProjectEntry['data'], 'role' | 'stack' | 'years' | 'links'> & {
+  isBelowDemo?: boolean;
+};
+
+const { role, stack, years, links, isBelowDemo = false } = Astro.props;
+
+const facts = isBelowDemo
+  ? [{ term: 'Role', detail: role }, { term: 'Stack', detail: stack.join(' · ') }, { term: 'Years', detail: years }]
+  : [];
+const shownLinks = [
+  { href: links.site, text: links.site && new URL(links.site).hostname },
+  { href: links.appStore, text: 'App Store' },
+  { href: links.github, text: 'GitHub' },
+].filter((link) => link.href);
+const hasLinks = !isBelowDemo && shownLinks.length > 0;
+---
+
+{(isBelowDemo || hasLinks) && <dl class:list={['meta-row', isBelowDemo ? 'below' : 'above']}>
+  {
+    isBelowDemo && (
+      <div>
+        <dt>By</dt>
+        <dd class="credit"><a class="tap" href="/about/">{site.name}</a></dd>
+      </div>
+    )
+  }
+  {
+    facts.map(({ term, detail }) => (
+      <div>
+        <dt>{term}</dt>
+        <dd>{detail}</dd>
+      </div>
+    ))
+  }
+  {
+    hasLinks && (
+      <div class="links-fact">
+        <dt>Links</dt>
+        <dd class="links">
+          {shownLinks.map(({ href, text }) => (
+            <a class="tap" href={href} target="_blank" rel="noopener">
+              {text} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
+        </dd>
+      </div>
+    )
+  }
+</dl>}
+
+<style>
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin: 22px 0 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    font: 11px/1.6 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 3px 0 0;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .above {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .links-fact {
+    display: flex;
+    gap: 14px;
+  }
+  .links-fact dd {
+    margin: 0;
+  }
+  @media (max-width: 640px), (pointer: coarse) {
+    .links {
+      row-gap: 30px;
+    }
+    :is(.links, .credit) a {
+      margin-block: -13px;
+    }
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

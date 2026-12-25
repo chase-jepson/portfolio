@@ -1,0 +1,337 @@
+---
+import { CheckIcon, SpeakerIcon } from '../../demos/chido/ui/icons.tsx';
+import { Trompo } from '../../demos/chido/ui/Trompo.tsx';
+
+const ANSWER = 'cool / awesome';
+const options = ['beer', ANSWER, 'job / work / gig', 'money'];
+---
+
+<div class="chido">
+  <div class="progress">
+    <i style="--done:100%"></i><i style="--done:50%"></i><i style="--done:0%"></i>
+  </div>
+  <div class="prompt">
+    <p class="kicker">What does it mean?</p>
+    <p class="word" lang="es-MX">chido</p>
+    <p class="phonetic"><SpeakerIcon /> CHEE-doh</p>
+  </div>
+  <div class="options">
+    {
+      options.map((option) => (
+        <div class:list={['option', { answer: option === ANSWER }]}>
+          <span>{option}</span>
+          {option === ANSWER && <CheckIcon />}
+        </div>
+      ))
+    }
+  </div>
+  <p class="bubble" lang="es-MX">¡Eso!</p>
+  <div class="mascot"><Trompo /></div>
+</div>
+
+<style>
+  .chido {
+    --bg: #b8dcf0;
+    --text-2: #42525b;
+    --accent-fill: #c4480a;
+    --control-line: #5c717d;
+    --accent-soft: rgb(224 90 16 / 0.12);
+    --good: #1f6b2a;
+    --good-soft: #e0f1dd;
+    --pad: 20px;
+
+    position: relative;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.2 var(--serif);
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+  }
+  .progress {
+    display: flex;
+    gap: 4px;
+    padding: 12px var(--pad) 0;
+  }
+  .progress i {
+    flex: 1;
+    height: 6px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent-fill) var(--done), var(--accent-soft) 0);
+  }
+  .prompt {
+    padding: 9px var(--pad) 0;
+  }
+  .kicker {
+    color: var(--text-2);
+    font: 11px/14px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .word {
+    font-size: 50px;
+    letter-spacing: -0.01em;
+    line-height: 50px;
+  }
+  .phonetic {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font: 13px/20px var(--mono);
+  }
+  .phonetic :global(svg) {
+    width: 17px;
+    height: 17px;
+    color: var(--ink);
+  }
+  .options {
+    position: absolute;
+    bottom: 14px;
+    left: var(--pad);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: min(100% - 168px, 420px);
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px 0 12px;
+    border: 1px solid var(--control-line);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .option :global(svg) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .answer {
+    border-color: var(--good);
+    background: var(--good-soft);
+    box-shadow: inset 0 0 0 1px var(--good);
+    color: var(--good);
+  }
+  .mascot {
+    --jump: -14px;
+
+    position: absolute;
+    right: 18px;
+    bottom: 8px;
+    width: 130px;
+    transform-origin: 50% 96%;
+  }
+  .mascot :global(.trompo) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .bubble {
+    position: absolute;
+    top: 34px;
+    right: 122px;
+    padding: 7px 13px 8px;
+    border: 1px solid var(--ink);
+    border-radius: 16px 16px 3px;
+    background: #fff;
+    font-size: 24px;
+    line-height: 26px;
+    transform-origin: 100% 100%;
+  }
+
+  @container (max-width: 489.98px) {
+    .options {
+      width: calc(100% - 146px);
+    }
+    .option {
+      padding: 0 8px 0 10px;
+      font-size: 15px;
+    }
+    .option :global(svg) {
+      width: 16px;
+    }
+    .mascot {
+      right: 14px;
+      width: 118px;
+    }
+    .bubble {
+      right: 112px;
+    }
+  }
+  @container (max-width: 439.98px) {
+    .chido {
+      --pad: 14px;
+    }
+    .word {
+      font-size: 46px;
+    }
+    .options {
+      width: calc(100% - 2 * var(--pad));
+    }
+    .mascot {
+      --jump: -6px;
+
+      top: 26px;
+      right: 14px;
+      bottom: auto;
+      width: 74px;
+    }
+    .bubble {
+      top: 36px;
+      right: 88px;
+      padding: 4px 10px 5px;
+      font-size: 19px;
+      line-height: 22px;
+    }
+  }
+  @container (max-width: 319.98px) {
+    .chido {
+      --pad: 10px;
+    }
+    .kicker {
+      letter-spacing: 0.02em;
+    }
+    .word {
+      font-size: 40px;
+    }
+    .option {
+      padding: 0 5px 0 8px;
+      font-size: 14px;
+    }
+    .option :global(svg) {
+      width: 15px;
+    }
+    .mascot {
+      right: 8px;
+    }
+    .bubble {
+      top: 42px;
+      right: 80px;
+      padding-inline: 8px;
+      font-size: 17px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .prompt,
+    .answer,
+    .answer :global(svg),
+    .mascot,
+    .bubble {
+      opacity: var(--fade);
+      transform: var(--pose);
+    }
+    .prompt {
+      animation: chido-card-in var(--loop) ease-out var(--loops);
+    }
+    .answer {
+      animation: chido-answer var(--loop) var(--loops);
+    }
+    .answer :global(svg) {
+      animation: chido-check var(--loop) ease-out var(--loops);
+    }
+    .mascot {
+      animation: chido-cheer var(--loop) ease-in-out var(--loops);
+    }
+    .bubble {
+      animation: chido-bubble var(--loop) var(--loops);
+    }
+  }
+  @keyframes chido-card-in {
+    0% {
+      --fade: 0;
+      --pose: translateX(28px);
+    }
+    5%,
+    100% {
+      --fade: 1;
+      --pose: scale(1);
+    }
+  }
+  @keyframes chido-answer {
+    0%,
+    17% {
+      border-color: var(--control-line);
+      background: #fff;
+      box-shadow: inset 0 0 0 1px transparent;
+      color: var(--ink);
+      --pose: scale(1);
+    }
+    19% {
+      border-color: var(--control-line);
+      background: #fff;
+      box-shadow: inset 0 0 0 1px transparent;
+      color: var(--ink);
+      --pose: scale(0.95);
+    }
+    21%,
+    100% {
+      border-color: var(--good);
+      background: var(--good-soft);
+      box-shadow: inset 0 0 0 1px var(--good);
+      color: var(--good);
+      --pose: scale(1);
+    }
+  }
+  @keyframes chido-check {
+    0%,
+    20% {
+      --fade: 0;
+      --pose: scale(0.4);
+    }
+    23.5%,
+    100% {
+      --fade: 1;
+      --pose: scale(1);
+    }
+  }
+  @keyframes chido-cheer {
+    0%,
+    21% {
+      --pose: scale(1);
+    }
+    22.5% {
+      --pose: scale(1.06, 0.92);
+    }
+    25.5% {
+      --pose: translateY(var(--jump)) rotate(-6deg);
+    }
+    28.5% {
+      --pose: scale(1.04, 0.95);
+    }
+    31%,
+    37% {
+      --pose: rotate(-7deg);
+    }
+    34%,
+    40% {
+      --pose: rotate(7deg);
+    }
+    43%,
+    100% {
+      --pose: scale(1);
+    }
+  }
+  @keyframes chido-bubble {
+    0%,
+    23% {
+      --fade: 0;
+      --pose: scale(0.4);
+    }
+    26% {
+      --fade: 1;
+      --pose: scale(1.08);
+    }
+    28%,
+    100% {
+      --fade: 1;
+      --pose: scale(1);
+    }
+  }
+</style>

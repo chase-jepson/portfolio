@@ -1,0 +1,34 @@
+---
+import '../../../demos/salesforce/salesforce.css';
+import '../../../demos/weedy/weedy.css';
+import { implementation } from '../../../demos/weedy/implementation/role';
+import { FIRST } from '../../../demos/weedy/ui/scenarios';
+import { shell } from '../../../demos/weedy/ui/shell';
+import { startScenario } from '../../../demos/weedy/ui/state';
+
+const markup = shell(startScenario(implementation, FIRST.implementation)).markup;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Weedy, a Salesforce assistant (invented data)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. Weedy is a small panel at the bottom of a Salesforce page. It says “High, I’m Weedy!”,
+        asks what happened, and then updates the case, logs the note, and sends the customer’s email.
+      </p>
+    </noscript>
+    <main id="weedy" class="weedy" set:html={markup} />
+    <script>
+      import { startDemo } from '../../../demos/weedy/ui/demo';
+      startDemo(document.getElementById('weedy')!);
+    </script>
+  </body>
+</html>

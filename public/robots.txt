@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chasejepson.com/sitemap.xml
+
+# Open-source code and icons in this site: https://chasejepson.com/third-party-notices.txt

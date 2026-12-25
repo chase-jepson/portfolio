@@ -1,0 +1,15 @@
+---
+import Hub from '../../components/consulting/Hub.astro';
+import ServicePage from '../../components/consulting/ServicePage.astro';
+import { CONSULTING_PAGES, serviceBySlug } from '../../data/consulting';
+import { SHOW_CONSULTING } from '../../data/consulting-switch';
+
+export function getStaticPaths() {
+  if (!SHOW_CONSULTING) return [];
+  return [undefined, ...CONSULTING_PAGES.map(({ slug }) => slug)].map((page) => ({ params: { page } }));
+}
+
+const { page } = Astro.params;
+---
+
+{page ? <ServicePage service={serviceBySlug(page)} /> : <Hub />}

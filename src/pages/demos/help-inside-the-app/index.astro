@@ -1,0 +1,24 @@
+---
+import '../../../styles/tokens.css';
+import { HelpDemo } from '../../../demos/help-inside-the-app/ui/HelpDemo.tsx';
+import { spec } from '../../../demos/help-inside-the-app/spec';
+import KitFonts from '../../../demos/kit/KitFonts.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <KitFonts weights={[400, 500, 700]} />
+    <title>{spec.kind === 'iframe' && spec.title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <noscript>
+      <p style="margin:0;padding:8px 14px;font:14px system-ui,sans-serif">This demo needs JavaScript. The picture below is the first step of the tour.</p>
+    </noscript>
+    <HelpDemo client:load />
+  </body>
+</html>

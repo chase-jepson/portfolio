@@ -1,0 +1,124 @@
+---
+import type { ProjectEntry } from '../../lib/projects';
+import StatusBadge from '../StatusBadge.astro';
+import SceneBox from '../previews/SceneBox.astro';
+
+interface Props {
+  rows: { id: string; number: string; data: ProjectEntry['data'] }[];
+  level: 2 | 3;
+  isNumbered?: boolean;
+}
+
+const { rows, level, isNumbered = true } = Astro.props;
+const Title = `h${level}` as const;
+---
+
+<ul class="cards" role="list">
+  {
+    rows.map(({ id, number, data }) => (
+      <li class="card">
+        <SceneBox slug={id} number={isNumbered ? number : ''} title={data.title} />
+        <div class="words">
+          <Title class="title">
+            <a href={`/work/${id}/`} data-astro-prefetch>
+              {data.title}
+            </a>
+            {data.status && <StatusBadge status={data.status} />}
+          </Title>
+          <p class="summary">{data.summary}</p>
+          <p class="hint">{data.hint}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 640px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    transition: border-color 0.2s;
+  }
+  .words {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 14px;
+    border-top: 1px solid var(--rule);
+    transition: background 0.2s;
+  }
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 21px;
+    line-height: 1.25;
+  }
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+    scroll-margin: 90px 0 24px;
+  }
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .title a:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .summary,
+  .hint {
+    margin: 0;
+  }
+  .summary {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .hint {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--accent);
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .hint::after {
+    content: ' →';
+    content: ' →' / '';
+    display: inline-block;
+    margin-left: 0.3em;
+    transition: transform 0.2s;
+  }
+  .card:is(:hover, :focus-within) {
+    border-color: var(--ink);
+  }
+  .card:is(:hover, :focus-within) .words {
+    background: var(--paper-2);
+  }
+  .card:is(:hover, :focus-within) .hint::after {
+    transform: translateX(4px);
+  }
+</style>

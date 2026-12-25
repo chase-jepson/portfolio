@@ -1,0 +1,3859 @@
+{
+  "options": {
+    "menu": [
+      {
+        "id": "assign_store",
+        "label": "Assign SellTreez case(s)"
+      },
+      {
+        "id": "assign_payments",
+        "label": "Assign TreezPay case(s)"
+      },
+      {
+        "id": "reassign",
+        "label": "Reassign case"
+      },
+      {
+        "id": "send_email",
+        "label": "Send an email"
+      },
+      {
+        "id": "update_status",
+        "label": "Update case status"
+      },
+      {
+        "id": "churn",
+        "label": "Churn case"
+      },
+      {
+        "id": "projected",
+        "label": "Update projected go live"
+      },
+      {
+        "id": "store_request",
+        "label": "Instance management"
+      },
+      {
+        "id": "log_activity",
+        "label": "Log an activity"
+      },
+      {
+        "id": "view_activity",
+        "label": "View case activity"
+      },
+      {
+        "id": "reminder",
+        "label": "Set case reminder"
+      },
+      {
+        "id": "account",
+        "label": "Account management"
+      },
+      {
+        "id": "integrations",
+        "label": "Update Integrations"
+      },
+      {
+        "id": "project",
+        "label": "Create Rocketlane Project"
+      },
+      {
+        "id": "refresh",
+        "label": "Refresh Weedy"
+      }
+    ],
+    "email_choice": [
+      {
+        "id": "send",
+        "label": "Send Email"
+      },
+      {
+        "id": "edit",
+        "label": "Edit Email"
+      },
+      {
+        "id": "skip",
+        "label": "Don't Send Email"
+      }
+    ],
+    "advance_or_hold": [
+      {
+        "id": "advance",
+        "label": "Advance to {next_status}"
+      },
+      {
+        "id": "on_hold",
+        "label": "On Hold"
+      }
+    ],
+    "hold_or_return": [
+      {
+        "id": "on_hold",
+        "label": "On Hold"
+      },
+      {
+        "id": "return",
+        "label": "{prior_status}"
+      }
+    ],
+    "store_paused": [
+      {
+        "id": "paused",
+        "label": "Paused"
+      },
+      {
+        "id": "deactivated",
+        "label": "Deactivated"
+      },
+      {
+        "id": "no",
+        "label": "No"
+      }
+    ],
+    "yes_no": [
+      {
+        "id": "yes",
+        "label": "Yes"
+      },
+      {
+        "id": "no",
+        "label": "No"
+      }
+    ],
+    "on_hold_reason": [
+      "Budget",
+      "Can't Reach",
+      "Competitor Contract Expiration",
+      "Compliance",
+      "Data Lake",
+      "Hardware",
+      "Inspection",
+      "Licensing",
+      "Location Build",
+      "MIA - Need AE",
+      "Multi-Store Expansion",
+      "Other",
+      "Pending Churn",
+      "Redundant Solution",
+      "Resource Limitation",
+      "Scheduled Future Date",
+      "Skill Gap",
+      "Staffing",
+      "Treez Product Need"
+    ],
+    "delay_reason": [
+      "Acquisition",
+      "Contract issues",
+      "Customer Import issues",
+      "Hardware ordering/shipping",
+      "Hardware setup",
+      "Infrastructure issues",
+      "Inspection failed/delayed",
+      "Inventory Import Issues",
+      "Inventory not purchased",
+      "Key Stakeholder change",
+      "Licensing incomplete",
+      "Other",
+      "Store build-out",
+      "Third-Party Integrations",
+      "Treez Training Incomplete",
+      "Unmet Launch Requirements"
+    ],
+    "contact_status": [
+      "In contact",
+      "Attempting to contact",
+      "Can't reach - escalated"
+    ],
+    "go_live_probability": [
+      "0%",
+      "10%",
+      "30%",
+      "60%",
+      "90%",
+      "100%"
+    ],
+    "deployment_type": [
+      "Remote",
+      "On-site"
+    ],
+    "business_type": [
+      "Brand",
+      "Consultant",
+      "Cultivator",
+      "Delivery",
+      "Dispensary / Retailer",
+      "Distributor",
+      "Other",
+      "Partner",
+      "Vertically Integrated"
+    ],
+    "churn_reason": [
+      "Price",
+      "Nonpayment",
+      "Staff Turnover",
+      "Shop Closing",
+      "Shop Not Open",
+      "Acquisition/MSO",
+      "Customer Experience/Support",
+      "Other",
+      "Product Shortfall"
+    ],
+    "account_tier": [
+      "SMB",
+      "Mid Market",
+      "Enterprise"
+    ],
+    "one_to_five": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "churn_risk": [
+      "0 - No Risk",
+      "1 - Low Risk",
+      "2 - Med Risk",
+      "3 - High Risk"
+    ],
+    "activity_type": [
+      "Meeting",
+      "Call",
+      "Email",
+      "Note"
+    ],
+    "timezone": [
+      "Pacific",
+      "Mountain",
+      "Central",
+      "Eastern"
+    ],
+    "pay_product": [
+      "Debit",
+      "Cashless card",
+      "Bank transfer"
+    ],
+    "request_type": [
+      {
+        "id": "new",
+        "label": "Request instance"
+      },
+      {
+        "id": "pause",
+        "label": "Pause instance"
+      },
+      {
+        "id": "unpause",
+        "label": "Unpause instance"
+      },
+      {
+        "id": "deactivate",
+        "label": "Deactivate instance"
+      },
+      {
+        "id": "reactivate",
+        "label": "Reactivate Instance"
+      }
+    ],
+    "integration_action": [
+      {
+        "id": "add",
+        "label": "Add Integrations"
+      },
+      {
+        "id": "remove",
+        "label": "Remove Integrations"
+      },
+      {
+        "id": "done",
+        "label": "Done"
+      }
+    ],
+    "license_info": [
+      {
+        "id": "license",
+        "label": "License"
+      },
+      {
+        "id": "business_name",
+        "label": "Business Name"
+      },
+      {
+        "id": "license_data_id",
+        "label": "License data ID"
+      }
+    ]
+  },
+  "screens": {
+    "home": {
+      "name": "Opening screen",
+      "layout": [
+        {
+          "picture": "weedy"
+        },
+        {
+          "text": "High, I'm **Weedy**! I'm your personal Implementation assistant and my job is to help you keep your cases up to date.",
+          "style": "body",
+          "align": "center"
+        },
+        {
+          "field": "option"
+        },
+        {
+          "field": "store_cases"
+        },
+        {
+          "field": "payment_cases"
+        },
+        {
+          "field": "case"
+        },
+        {
+          "field": "account"
+        },
+        {
+          "field": "project_start"
+        }
+      ],
+      "fields": {
+        "option": {
+          "label": "What can I help you with?",
+          "type": "dropdown",
+          "required": true,
+          "options": "menu"
+        },
+        "store_cases": {
+          "label": "Which ST case(s) would you like to assign?",
+          "type": "table_pick_many",
+          "columns": [
+            "Subject"
+          ],
+          "show_when": {
+            "field": "home.option",
+            "is": "assign_store"
+          },
+          "source": "new_store_cases"
+        },
+        "payment_cases": {
+          "label": "Which TP case(s) would you like to assign?",
+          "type": "table_pick_many",
+          "columns": [
+            "Subject"
+          ],
+          "show_when": {
+            "field": "home.option",
+            "is": "assign_payments"
+          },
+          "source": "new_payment_cases"
+        },
+        "case": {
+          "label": "Case Selection",
+          "type": "case_lookup",
+          "required": true,
+          "show_when": {
+            "all": [
+              {
+                "field": "home.option",
+                "is_not": "refresh"
+              },
+              {
+                "field": "home.option",
+                "is_not": "assign_store"
+              },
+              {
+                "field": "home.option",
+                "is_not": "assign_payments"
+              },
+              {
+                "field": "home.option",
+                "is_not": "account"
+              }
+            ]
+          },
+          "source": "cases"
+        },
+        "account": {
+          "label": "Account Selection",
+          "type": "account_lookup",
+          "required": true,
+          "show_when": {
+            "field": "home.option",
+            "is": "account"
+          },
+          "source": "accounts"
+        },
+        "project_start": {
+          "label": "Project Start Date",
+          "type": "date",
+          "required": true,
+          "default": "today",
+          "show_when": {
+            "field": "home.option",
+            "is": "project"
+          }
+        }
+      },
+      "next": [
+        {
+          "to": "load_case"
+        }
+      ],
+      "group": "weedy",
+      "next_label": "Next"
+    },
+    "assign_store_cases": {
+      "name": "Case Assignment",
+      "layout": [
+        {
+          "text": "Case Assignment",
+          "style": "title"
+        },
+        {
+          "field": "manager"
+        },
+        {
+          "field": "first_case"
+        }
+      ],
+      "fields": {
+        "manager": {
+          "label": "Implementation Manager",
+          "type": "dropdown",
+          "required": true,
+          "source": "managers"
+        },
+        "first_case": {
+          "label": "Which case is first?",
+          "type": "table_pick_one",
+          "required": true,
+          "columns": [
+            "Subject"
+          ],
+          "show_when": {
+            "field": "assign_store_cases.manager",
+            "filled": true
+          },
+          "source": "picked_cases"
+        }
+      },
+      "next": [
+        {
+          "to": "save_store_assignment"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "assign_payment_cases": {
+      "name": "Case Assignment (payments)",
+      "layout": [
+        {
+          "text": "Case Assignment",
+          "style": "title"
+        },
+        {
+          "field": "manager"
+        }
+      ],
+      "fields": {
+        "manager": {
+          "label": "Implementation Manager",
+          "type": "dropdown",
+          "required": true,
+          "source": "managers"
+        }
+      },
+      "next": [
+        {
+          "to": "save_payment_assignment"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "reassign": {
+      "name": "Reassign Case",
+      "layout": [
+        {
+          "text": "Reassign Case",
+          "style": "title"
+        },
+        {
+          "field": "manager"
+        }
+      ],
+      "fields": {
+        "manager": {
+          "label": "Implementation Manager",
+          "type": "dropdown",
+          "required": true,
+          "default": "case.owner",
+          "source": "managers"
+        }
+      },
+      "next": [
+        {
+          "to": "save_reassign"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "email": {
+      "name": "Send an email",
+      "email": {
+        "cc": [
+          "Customer success manager",
+          "Salesperson",
+          "IT contact",
+          "Inventory contact",
+          "Taxes contact"
+        ],
+        "subject": null
+      },
+      "layout": [
+        {
+          "field": "message"
+        }
+      ],
+      "fields": {
+        "message": {
+          "label": "Email message",
+          "type": "email_composer",
+          "required": true,
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "save_email"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Click send then click this button"
+    },
+    "update_status": {
+      "name": "Update Status",
+      "layout": [
+        {
+          "text": "Update Status",
+          "style": "title"
+        },
+        {
+          "text": "Current Status: {current_status}",
+          "style": "body"
+        },
+        {
+          "text": "Next Status: {next_status}",
+          "style": "body"
+        },
+        {
+          "field": "new_status"
+        },
+        {
+          "text": "Please confirm this instance is paused or deactivated. Cases with active Treez instances should be left in the Implementation status. Thanks!",
+          "style": "body",
+          "show_when": {
+            "all": [
+              {
+                "field": "case.store_address",
+                "filled": true
+              },
+              {
+                "field": "update_status.new_status",
+                "is": "on_hold"
+              }
+            ]
+          }
+        },
+        {
+          "field": "store_paused"
+        },
+        {
+          "field": "reason"
+        },
+        {
+          "field": "notes"
+        },
+        {
+          "field": "activity_note"
+        },
+        {
+          "field": "reminder_date"
+        },
+        {
+          "field": "projected_go_live"
+        }
+      ],
+      "fields": {
+        "new_status": {
+          "label": "Update to which status?",
+          "type": "dropdown",
+          "required": true,
+          "options": "advance_or_hold"
+        },
+        "store_paused": {
+          "label": "Is this Treez instance paused or deactivated?",
+          "type": "dropdown",
+          "required": true,
+          "options": "store_paused",
+          "show_when": {
+            "all": [
+              {
+                "field": "case.store_address",
+                "filled": true
+              },
+              {
+                "field": "update_status.new_status",
+                "is": "on_hold"
+              }
+            ]
+          }
+        },
+        "reason": {
+          "label": "On Hold Reason",
+          "type": "dropdown",
+          "required": true,
+          "options": "on_hold_reason",
+          "show_when": {
+            "all": [
+              {
+                "field": "update_status.new_status",
+                "is": "on_hold"
+              },
+              {
+                "any": [
+                  {
+                    "field": "case.store_address",
+                    "filled": false
+                  },
+                  {
+                    "field": "update_status.store_paused",
+                    "in": [
+                      "paused",
+                      "deactivated"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "notes": {
+          "label": "On Hold Notes",
+          "type": "long_text",
+          "required": true,
+          "default": "case.on_hold_notes",
+          "show_when": {
+            "all": [
+              {
+                "field": "update_status.new_status",
+                "is": "on_hold"
+              },
+              {
+                "any": [
+                  {
+                    "field": "case.store_address",
+                    "filled": false
+                  },
+                  {
+                    "field": "update_status.store_paused",
+                    "in": [
+                      "paused",
+                      "deactivated"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true,
+          "show_when": {
+            "all": [
+              {
+                "field": "update_status.new_status",
+                "is": "on_hold"
+              },
+              {
+                "any": [
+                  {
+                    "field": "case.store_address",
+                    "filled": false
+                  },
+                  {
+                    "field": "update_status.store_paused",
+                    "in": [
+                      "paused",
+                      "deactivated"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "reminder_date": {
+          "label": "When would you like to be reminded about this case?",
+          "type": "date",
+          "required": true,
+          "default": "today+30",
+          "show_when": {
+            "all": [
+              {
+                "field": "update_status.new_status",
+                "is": "on_hold"
+              },
+              {
+                "any": [
+                  {
+                    "field": "case.store_address",
+                    "filled": false
+                  },
+                  {
+                    "field": "update_status.store_paused",
+                    "in": [
+                      "paused",
+                      "deactivated"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "projected_go_live": {
+          "label": "Projected Go Live",
+          "type": "date",
+          "default": "case.projected_go_live",
+          "show_when": {
+            "all": [
+              {
+                "field": "update_status.new_status",
+                "is": "on_hold"
+              },
+              {
+                "any": [
+                  {
+                    "field": "case.store_address",
+                    "filled": false
+                  },
+                  {
+                    "field": "update_status.store_paused",
+                    "in": [
+                      "paused",
+                      "deactivated"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "next": [
+        {
+          "to": "status_router"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "update_status_payments": {
+      "name": "Update TreezPay Status",
+      "layout": [
+        {
+          "text": "Update TreezPay Status",
+          "style": "title"
+        },
+        {
+          "text": "Current Status: {current_status}",
+          "style": "body"
+        },
+        {
+          "text": "Next Status: {next_status}",
+          "style": "body"
+        },
+        {
+          "field": "new_status"
+        },
+        {
+          "field": "reason"
+        },
+        {
+          "field": "notes"
+        },
+        {
+          "field": "activity_note"
+        },
+        {
+          "field": "reminder_date"
+        },
+        {
+          "field": "projected_go_live"
+        }
+      ],
+      "fields": {
+        "new_status": {
+          "label": "Update to which status?",
+          "type": "dropdown",
+          "required": true,
+          "options": "advance_or_hold"
+        },
+        "reason": {
+          "label": "On Hold Reason",
+          "type": "dropdown",
+          "required": true,
+          "options": "on_hold_reason",
+          "show_when": {
+            "field": "update_status_payments.new_status",
+            "is": "on_hold"
+          }
+        },
+        "notes": {
+          "label": "On Hold Notes",
+          "type": "long_text",
+          "required": true,
+          "default": "case.on_hold_notes",
+          "show_when": {
+            "field": "update_status_payments.new_status",
+            "is": "on_hold"
+          }
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true,
+          "show_when": {
+            "field": "update_status_payments.new_status",
+            "is": "on_hold"
+          }
+        },
+        "reminder_date": {
+          "label": "When would you like to be reminded about this case?",
+          "type": "date",
+          "required": true,
+          "default": "today+30",
+          "show_when": {
+            "field": "update_status_payments.new_status",
+            "is": "on_hold"
+          }
+        },
+        "projected_go_live": {
+          "label": "Projected Go Live",
+          "type": "date",
+          "default": "case.projected_go_live",
+          "show_when": {
+            "field": "update_status_payments.new_status",
+            "is": "on_hold"
+          }
+        }
+      },
+      "next": [
+        {
+          "to": "payments_status_router"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "update_status_new": {
+      "name": "Update Status (new case)",
+      "layout": [
+        {
+          "text": "Update Status",
+          "style": "title"
+        },
+        {
+          "text": "Current Status: {current_status}",
+          "style": "body"
+        },
+        {
+          "text": "Next Status: {next_status}",
+          "style": "body"
+        },
+        {
+          "text": "This case is New, please use the Assign case option with Weedy.",
+          "style": "body"
+        }
+      ],
+      "fields": {},
+      "next": [
+        {
+          "to": "leave_new_case"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "on_hold": {
+      "name": "Update On Hold Case",
+      "layout": [
+        {
+          "text": "Update On Hold Case",
+          "style": "title"
+        },
+        {
+          "field": "status"
+        },
+        {
+          "field": "reason"
+        },
+        {
+          "field": "notes"
+        },
+        {
+          "field": "projected_go_live"
+        },
+        {
+          "field": "delay_reason"
+        },
+        {
+          "field": "contact_status"
+        },
+        {
+          "field": "reminder_date"
+        },
+        {
+          "field": "intro_email"
+        },
+        {
+          "field": "activity_note"
+        },
+        {
+          "field": "related"
+        },
+        {
+          "field": "related_cases"
+        }
+      ],
+      "fields": {
+        "status": {
+          "label": "Status",
+          "type": "dropdown",
+          "required": true,
+          "options": "hold_or_return",
+          "default": "on_hold"
+        },
+        "reason": {
+          "label": "On Hold Reason",
+          "type": "dropdown",
+          "required": true,
+          "options": "on_hold_reason",
+          "default": "case.on_hold_reason",
+          "show_when": {
+            "field": "on_hold.status",
+            "is": "on_hold"
+          }
+        },
+        "notes": {
+          "label": "On Hold Notes",
+          "type": "long_text",
+          "required": true,
+          "default": "case.on_hold_notes",
+          "show_when": {
+            "field": "on_hold.status",
+            "is": "on_hold"
+          }
+        },
+        "projected_go_live": {
+          "label": "Projected Go Live",
+          "type": "date",
+          "default": "case.projected_go_live",
+          "show_when": {
+            "all": [
+              {
+                "field": "case.type",
+                "is_not": "Treez Pay Onboarding"
+              },
+              {
+                "field": "case.prior_status",
+                "is_not": "New"
+              }
+            ]
+          }
+        },
+        "delay_reason": {
+          "label": "Projected Go Live Delayed Reason",
+          "type": "dropdown",
+          "options": "delay_reason",
+          "default": "case.delay_reason",
+          "show_when": {
+            "field": "case.prior_status",
+            "is_not": "New"
+          }
+        },
+        "contact_status": {
+          "label": "Contact Status",
+          "type": "dropdown",
+          "required": true,
+          "options": "contact_status"
+        },
+        "reminder_date": {
+          "label": "When would you like to be reminded about this case?",
+          "type": "date",
+          "required": true,
+          "default": "today+30",
+          "show_when": {
+            "field": "on_hold.status",
+            "is": "on_hold"
+          }
+        },
+        "intro_email": {
+          "label": "Introduction Email",
+          "type": "dropdown",
+          "required": true,
+          "options": "email_choice",
+          "show_when": {
+            "all": [
+              {
+                "field": "case.prior_status",
+                "is": "Assigned"
+              },
+              {
+                "field": "on_hold.status",
+                "is": "return"
+              }
+            ]
+          }
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true
+        },
+        "related": {
+          "label": "Update related on hold cases",
+          "type": "checkbox",
+          "default": false,
+          "star": true
+        },
+        "related_cases": {
+          "label": "Data Table",
+          "type": "table_pick_many",
+          "required": true,
+          "columns": [
+            "Subject",
+            "Projected Go Live"
+          ],
+          "show_when": {
+            "field": "on_hold.related",
+            "is": true
+          },
+          "source": "related_cases",
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "on_hold_router"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "on_hold_related": {
+      "name": "Update On Hold Case (one of several)",
+      "layout": [
+        {
+          "text": "Update On Hold Case",
+          "style": "title"
+        },
+        {
+          "text": "{related_case_name}",
+          "style": "body",
+          "align": "center"
+        },
+        {
+          "field": "reason"
+        },
+        {
+          "field": "notes"
+        },
+        {
+          "field": "projected_go_live"
+        },
+        {
+          "field": "delay_reason"
+        },
+        {
+          "field": "contact_status"
+        },
+        {
+          "field": "reminder_date"
+        },
+        {
+          "field": "activity_note"
+        }
+      ],
+      "fields": {
+        "reason": {
+          "label": "On Hold Reason",
+          "type": "dropdown",
+          "required": true,
+          "options": "on_hold_reason",
+          "default": "related.on_hold_reason"
+        },
+        "notes": {
+          "label": "On Hold Notes",
+          "type": "long_text",
+          "required": true,
+          "default": "related.on_hold_notes"
+        },
+        "projected_go_live": {
+          "label": "Projected Go Live",
+          "type": "date",
+          "default": "related.projected_go_live"
+        },
+        "delay_reason": {
+          "label": "Projected Go Live Delayed Reason",
+          "type": "dropdown",
+          "options": "delay_reason",
+          "default": "related.delay_reason"
+        },
+        "contact_status": {
+          "label": "Contact Status",
+          "type": "dropdown",
+          "required": true,
+          "options": "contact_status",
+          "default": "related.contact_status"
+        },
+        "reminder_date": {
+          "label": "When would you like to be reminded about this case?",
+          "type": "date",
+          "required": true,
+          "default": "today+30"
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true,
+          "default": "on_hold.activity_note"
+        }
+      },
+      "next": [
+        {
+          "to": "log_related"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "kickoff": {
+      "name": "Kickoff Status",
+      "layout": [
+        {
+          "text": "Kickoff Status",
+          "style": "title_444"
+        },
+        {
+          "field": "kickoff_date"
+        },
+        {
+          "field": "follow_up_email"
+        },
+        {
+          "field": "projected_go_live"
+        },
+        {
+          "field": "description"
+        },
+        {
+          "field": "activity_note"
+        }
+      ],
+      "fields": {
+        "kickoff_date": {
+          "label": "Kickoff Date",
+          "type": "date",
+          "required": true,
+          "default": "today",
+          "check": {
+            "rule": "days_ago",
+            "min": 0,
+            "max": 3,
+            "error": "Kickoff date must be within the last 4 days"
+          }
+        },
+        "follow_up_email": {
+          "label": "Kickoff Follow-Up Email",
+          "type": "dropdown",
+          "required": true,
+          "options": "email_choice"
+        },
+        "projected_go_live": {
+          "label": "Projected Go Live",
+          "type": "date",
+          "required": true,
+          "default": "case.projected_go_live",
+          "check": {
+            "rule": "after_today",
+            "error": "Projected go live date must be in the future"
+          }
+        },
+        "description": {
+          "label": "Description",
+          "type": "long_text",
+          "required": true,
+          "default": "case.description"
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "kickoff.follow_up_email",
+            "is": "edit"
+          },
+          "to": "kickoff_email"
+        },
+        {
+          "when": {
+            "field": "kickoff.follow_up_email",
+            "is": "send"
+          },
+          "to": "send_kickoff_email"
+        },
+        {
+          "to": "save_kickoff"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "kickoff_email": {
+      "name": "Edit the kickoff email",
+      "email": {
+        "cc": [
+          "Customer success manager",
+          "Salesperson",
+          "IT contact",
+          "Inventory contact",
+          "Taxes contact"
+        ],
+        "subject": "Treez Implementation - {store} Kickoff Follow-up"
+      },
+      "layout": [
+        {
+          "field": "message"
+        }
+      ],
+      "fields": {
+        "message": {
+          "label": "Email message",
+          "type": "email_composer",
+          "required": true,
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "mark_kickoff_email"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Click send then click this button"
+    },
+    "implementation": {
+      "name": "Implementation Status",
+      "layout": [
+        {
+          "text": "Implementation Status",
+          "style": "title_444"
+        },
+        {
+          "field": "store_address"
+        },
+        {
+          "field": "delivery_date"
+        },
+        {
+          "field": "created_email"
+        },
+        {
+          "field": "projected_go_live"
+        },
+        {
+          "field": "delay_reason"
+        },
+        {
+          "field": "description"
+        },
+        {
+          "field": "activity_note"
+        }
+      ],
+      "fields": {
+        "store_address": {
+          "label": "Treez URL",
+          "type": "text",
+          "required": true,
+          "default": "case.store_address"
+        },
+        "delivery_date": {
+          "label": "Instance Delivery Date",
+          "type": "date",
+          "required": true,
+          "default": "case.delivery_date",
+          "show_when": {
+            "field": "case.type",
+            "is_not": "Treez Pay Onboarding"
+          },
+          "check": {
+            "rule": "days_ago",
+            "min": 0,
+            "max": 2,
+            "error": "Instance Delivery Date must be within the last 3 days"
+          }
+        },
+        "created_email": {
+          "label": "Implementation Email",
+          "type": "dropdown",
+          "required": true,
+          "options": "email_choice",
+          "show_when": {
+            "field": "case.type",
+            "is_not": "Treez Pay Onboarding"
+          }
+        },
+        "projected_go_live": {
+          "label": "Projected Go Live Date",
+          "type": "date",
+          "required": true,
+          "default": "case.projected_go_live",
+          "check": {
+            "rule": "after_today",
+            "error": "Projected Go Live Date needs to be in the future"
+          }
+        },
+        "delay_reason": {
+          "label": "Projected Go Live Delayed Reason",
+          "type": "dropdown",
+          "required": true,
+          "options": "delay_reason",
+          "default": "case.delay_reason",
+          "show_when": {
+            "any": [
+              {
+                "field": "implementation.projected_go_live",
+                "after": "case.projected_go_live"
+              },
+              {
+                "field": "case.delay_reason",
+                "filled": true
+              }
+            ]
+          }
+        },
+        "description": {
+          "label": "Description",
+          "type": "long_text",
+          "required": true,
+          "default": "case.description"
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "implementation.created_email",
+            "is": "edit"
+          },
+          "to": "implementation_email"
+        },
+        {
+          "when": {
+            "field": "implementation.created_email",
+            "is": "send"
+          },
+          "to": "send_implementation_email"
+        },
+        {
+          "to": "save_implementation"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "implementation_email": {
+      "name": "Edit the store-ready email",
+      "email": {
+        "cc": [
+          "Customer success manager",
+          "Salesperson",
+          "IT contact",
+          "Inventory contact",
+          "Taxes contact"
+        ],
+        "subject": "Treez Implementation - {store} Instance Created {store_address}"
+      },
+      "layout": [
+        {
+          "field": "message"
+        }
+      ],
+      "fields": {
+        "message": {
+          "label": "Email message",
+          "type": "email_composer",
+          "required": true,
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "mark_implementation_email"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Click send then click this button"
+    },
+    "live": {
+      "name": "Live Status",
+      "layout": [
+        {
+          "text": "🎉 **Live Status** 🎉",
+          "style": "title_444"
+        },
+        {
+          "field": "actual_date"
+        },
+        {
+          "field": "late_reason"
+        },
+        {
+          "field": "congrats_email"
+        },
+        {
+          "field": "deployment_type"
+        },
+        {
+          "field": "business_type"
+        },
+        {
+          "field": "certified_contact"
+        },
+        {
+          "field": "description"
+        },
+        {
+          "field": "activity_note"
+        },
+        {
+          "field": "win_story"
+        }
+      ],
+      "fields": {
+        "actual_date": {
+          "label": "Actual Go Live Date",
+          "type": "date",
+          "required": true,
+          "default": "today",
+          "check": {
+            "rule": "days_ago",
+            "min": 0,
+            "max": 2,
+            "error": "Actual Go Live Date must be within the last 3 days for SellTreez cases"
+          }
+        },
+        "late_reason": {
+          "label": "Go Live Late Reason",
+          "type": "long_text",
+          "required": true,
+          "help": "Your Actual Go Live Date is greater than your Projected Go Live Date - Please tell us why in the Go Live Late Reason field.",
+          "show_when": {
+            "field": "live.actual_date",
+            "after": "case.projected_go_live"
+          }
+        },
+        "congrats_email": {
+          "label": "Live Congrats Email",
+          "type": "dropdown",
+          "required": true,
+          "options": "email_choice",
+          "show_when": {
+            "field": "case.type",
+            "is_not": "Treez Pay Onboarding"
+          }
+        },
+        "deployment_type": {
+          "label": "Deployment Type",
+          "type": "dropdown",
+          "required": true,
+          "options": "deployment_type",
+          "default": "case.deployment_type",
+          "show_when": {
+            "field": "case.type",
+            "is_not": "Treez Pay Onboarding"
+          }
+        },
+        "business_type": {
+          "label": "Business Type",
+          "type": "dropdown",
+          "required": true,
+          "options": "business_type",
+          "default": "case.business_type"
+        },
+        "certified_contact": {
+          "label": "Treez Certified Contact",
+          "type": "contact_lookup",
+          "source": "contacts"
+        },
+        "description": {
+          "label": "Description",
+          "type": "long_text",
+          "required": true,
+          "default": "case.description"
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true
+        },
+        "win_story": {
+          "label": "Onboarding Win Story",
+          "type": "long_text",
+          "default": "case.win_story"
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "live.congrats_email",
+            "is": "edit"
+          },
+          "to": "live_email"
+        },
+        {
+          "when": {
+            "field": "live.congrats_email",
+            "is": "send"
+          },
+          "to": "send_live_email"
+        },
+        {
+          "to": "save_certified_contact"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "live_email": {
+      "name": "Edit the congratulations email",
+      "email": {
+        "cc": [
+          "Customer success manager",
+          "Salesperson",
+          "IT contact",
+          "Inventory contact",
+          "Taxes contact"
+        ],
+        "subject": "🎉 Congratulations {store}, you’re live on Treez!"
+      },
+      "layout": [
+        {
+          "field": "message"
+        }
+      ],
+      "fields": {
+        "message": {
+          "label": "Email message",
+          "type": "email_composer",
+          "required": true,
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "mark_live_email"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Click send then click this button"
+    },
+    "survey": {
+      "name": "Implementation Survey",
+      "layout": [
+        {
+          "text": "Implementation Survey",
+          "style": "title"
+        },
+        {
+          "text": "Please tell us more about the your recent go live with {store}.",
+          "style": "body"
+        },
+        {
+          "text": "Treez URL: {store_address}",
+          "style": "body"
+        },
+        {
+          "text": "Shop Type: {shop_type}",
+          "style": "body"
+        },
+        {
+          "text": "Previous POS: {previous_system}",
+          "style": "body"
+        },
+        {
+          "field": "account_tier"
+        },
+        {
+          "field": "success"
+        },
+        {
+          "field": "team_ready"
+        },
+        {
+          "field": "customer_ready"
+        },
+        {
+          "field": "hours"
+        },
+        {
+          "field": "issues"
+        },
+        {
+          "field": "challenges"
+        },
+        {
+          "field": "gaps"
+        }
+      ],
+      "fields": {
+        "account_tier": {
+          "label": "Account Tier",
+          "type": "dropdown",
+          "required": true,
+          "options": "account_tier"
+        },
+        "success": {
+          "label": "1. How successful was this Implementation?",
+          "type": "dropdown",
+          "required": true,
+          "options": "one_to_five"
+        },
+        "team_ready": {
+          "label": "2. How prepared did you feel to launch Treez?",
+          "type": "dropdown",
+          "required": true,
+          "options": "one_to_five"
+        },
+        "customer_ready": {
+          "label": "3.How prepared is {store} to use Treez?",
+          "type": "dropdown",
+          "required": true,
+          "options": "one_to_five"
+        },
+        "hours": {
+          "label": "4. About how many hours did you spend on this go live?",
+          "type": "number",
+          "required": true
+        },
+        "issues": {
+          "label": "5. About how many issues did you encounter on this go live?",
+          "type": "number",
+          "required": true
+        },
+        "challenges": {
+          "label": "6. What challenges did you face when transitioning {store} off of {previous_system} that you felt unprepared for?",
+          "type": "long_text",
+          "required": true
+        },
+        "gaps": {
+          "label": "7. Which aspects of Treez or our onboarding process did not meet {store}'s expectations?",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "survey.success",
+            "in": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "to": "bad_launch"
+        },
+        {
+          "to": "good_launch"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "bad_launch": {
+      "name": "A launch that went badly",
+      "layout": [
+        {
+          "picture": "onboarding_banner"
+        },
+        {
+          "text": "We Can't Win Them All",
+          "style": "headline_yellow"
+        },
+        {
+          "text": "We're sorry to hear that the go live wasn't a success and you rated it a {rating|green}.",
+          "style": "small_gray"
+        },
+        {
+          "text": "Tell us more about why you don't feel good about what went wrong.",
+          "style": "small_gray"
+        },
+        {
+          "field": "shortfalls"
+        }
+      ],
+      "fields": {
+        "shortfalls": {
+          "label": "Launch Shortfalls",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "to": "churn_risk"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "good_launch": {
+      "name": "A launch that went well",
+      "layout": [
+        {
+          "picture": "onboarding_banner"
+        },
+        {
+          "text": "Tell Your Launch Success Story!",
+          "style": "headline_green"
+        },
+        {
+          "text": "We're happy to hear the implementation went well and you ranked it a {rating|green bold}!",
+          "style": "small_gray"
+        },
+        {
+          "text": "Tell us more about what made this Launch with {store|yellow bold} go so smoothly.",
+          "style": "small_gray",
+          "align": "center"
+        },
+        {
+          "field": "story"
+        }
+      ],
+      "fields": {
+        "story": {
+          "label": "Go Live Success Success Story",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "to": "churn_risk"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "churn_risk": {
+      "name": "Set Initial Churn Risk",
+      "layout": [
+        {
+          "text": "Set Initial Churn Risk",
+          "style": "left_title"
+        },
+        {
+          "text": "Please update the churn risk for this account.",
+          "style": "plain"
+        },
+        {
+          "text": "**Churn Risk Levels:**\n0 - No Risk\n1 - Low Risk\n2 - Medium Risk\n3 - High Risk",
+          "style": "plain"
+        },
+        {
+          "text": "**No Risk:**\nA smooth implementation has been completed, and the client is happy with the product and services provided.",
+          "style": "plain"
+        },
+        {
+          "text": "**Low Risk:**\nSome challenges during implementation, but most been resolved. There are 1-2 outstanding issues.",
+          "style": "plain"
+        },
+        {
+          "text": "**Medium Risk:**\nThere are compliance issues with the product, and the client is upset with the implementation process.",
+          "style": "plain"
+        },
+        {
+          "text": "**High Risk:**\nThe client is threatening to churn due to unresolved compliance issues.",
+          "style": "plain"
+        },
+        {
+          "field": "risk"
+        },
+        {
+          "field": "risk_notes"
+        }
+      ],
+      "fields": {
+        "risk": {
+          "label": "Churn Risk",
+          "type": "dropdown",
+          "required": true,
+          "options": "churn_risk",
+          "default": "case.churn_risk"
+        },
+        "risk_notes": {
+          "label": "Churn Risk Notes",
+          "type": "long_text",
+          "required": true,
+          "show_when": {
+            "field": "churn_risk.risk",
+            "is_not": "0 - No Risk"
+          }
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "churn_risk.risk",
+            "in": [
+              "1 - Low Risk",
+              "2 - Med Risk",
+              "3 - High Risk"
+            ]
+          },
+          "to": "save_risk"
+        },
+        {
+          "to": "save_survey"
+        }
+      ],
+      "group": "weedy",
+      "next_label": "Next"
+    },
+    "handoff_survey": {
+      "name": "Internal Feedback Survey",
+      "layout": [
+        {
+          "text": "Internal Feedback Survey",
+          "style": "title"
+        },
+        {
+          "text": "IM: {implementation_manager}",
+          "style": "body"
+        },
+        {
+          "text": "CSM: {customer_success_manager}",
+          "style": "body"
+        },
+        {
+          "field": "rating"
+        },
+        {
+          "text": "What did {customer_success_manager} do well?",
+          "style": "plain"
+        },
+        {
+          "field": "did_well"
+        },
+        {
+          "text": "What could {customer_success_manager} have done better?",
+          "style": "plain"
+        },
+        {
+          "field": "could_improve"
+        }
+      ],
+      "fields": {
+        "rating": {
+          "label": "How successful was this handoff?",
+          "type": "dropdown",
+          "required": true,
+          "options": "one_to_five"
+        },
+        "did_well": {
+          "label": "Positive Feedback",
+          "type": "long_text",
+          "required": true
+        },
+        "could_improve": {
+          "label": "Negative Feedback",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "to": "save_handoff"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Finish"
+    },
+    "payments_implementation": {
+      "name": "Implementation Status (payments)",
+      "layout": [
+        {
+          "text": "Implementation Status",
+          "style": "title_444"
+        },
+        {
+          "field": "pay_product"
+        },
+        {
+          "field": "description"
+        },
+        {
+          "field": "activity_note"
+        }
+      ],
+      "fields": {
+        "pay_product": {
+          "label": "Pay Product",
+          "type": "dropdown",
+          "required": true,
+          "options": "pay_product",
+          "default": "case.pay_product",
+          "show_when": {
+            "field": "case.type",
+            "is": "Treez Pay Onboarding"
+          }
+        },
+        "description": {
+          "label": "Description",
+          "type": "long_text",
+          "default": "case.description"
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "to": "save_payments_implementation"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "payments_live": {
+      "name": "Live Status (payments)",
+      "layout": [
+        {
+          "text": "🎉 **Live Status** 🎉",
+          "style": "title_444"
+        },
+        {
+          "field": "actual_date"
+        },
+        {
+          "field": "description"
+        },
+        {
+          "field": "activity_note"
+        }
+      ],
+      "fields": {
+        "actual_date": {
+          "label": "Actual Go Live Date",
+          "type": "date",
+          "required": true,
+          "default": "today"
+        },
+        "description": {
+          "label": "Description",
+          "type": "long_text",
+          "default": "case.description"
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "to": "save_payments_live"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "intro_email": {
+      "name": "Edit the welcome email",
+      "email": {
+        "cc": [
+          "Customer success manager",
+          "IT contact",
+          "Inventory contact",
+          "Taxes contact"
+        ],
+        "subject": "Treez Implementation - Welcome {store}"
+      },
+      "layout": [
+        {
+          "field": "message"
+        }
+      ],
+      "fields": {
+        "message": {
+          "label": "Email message",
+          "type": "email_composer",
+          "required": true,
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "mark_intro_email"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Click send then click this button"
+    },
+    "projected_date": {
+      "name": "Update Projected Go Live",
+      "layout": [
+        {
+          "text": "Update Projected Go Live",
+          "style": "title"
+        },
+        {
+          "field": "date"
+        },
+        {
+          "field": "delay_reason"
+        },
+        {
+          "text": "**Go Live Probability**\nKickoff Complete: 30%\nInstance Created: 60%\nDeliverables Complete: 90%",
+          "style": "plain"
+        },
+        {
+          "field": "probability"
+        },
+        {
+          "field": "activity_note"
+        },
+        {
+          "field": "description"
+        }
+      ],
+      "fields": {
+        "date": {
+          "label": "Projected Go Live Date",
+          "type": "date",
+          "default": "case.projected_go_live"
+        },
+        "delay_reason": {
+          "label": "Projected Go Live Delayed Reason",
+          "type": "dropdown",
+          "required": true,
+          "options": "delay_reason",
+          "default": "case.delay_reason",
+          "show_when": {
+            "any": [
+              {
+                "field": "projected_date.date",
+                "is_not": "case.projected_go_live"
+              },
+              {
+                "field": "case.delay_reason",
+                "filled": true
+              }
+            ]
+          }
+        },
+        "probability": {
+          "label": "Go Live Probability",
+          "type": "dropdown",
+          "required": true,
+          "options": "go_live_probability",
+          "default": "case.probability"
+        },
+        "activity_note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "required": true
+        },
+        "description": {
+          "label": "Case Description",
+          "type": "long_text",
+          "required": true,
+          "default": "case.description"
+        }
+      },
+      "next": [
+        {
+          "to": "save_projected_date"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Finish"
+    },
+    "churn_case": {
+      "name": "Churn Case",
+      "layout": [
+        {
+          "text": "Churn Case",
+          "style": "title"
+        },
+        {
+          "text": "This action will update the case status to Failed To Deploy. Please use the Account screen flow if you need to churn the account.",
+          "style": "body",
+          "align": "center"
+        },
+        {
+          "field": "date"
+        },
+        {
+          "field": "reason"
+        },
+        {
+          "field": "notes"
+        }
+      ],
+      "fields": {
+        "date": {
+          "label": "Churn Date",
+          "type": "date",
+          "required": true,
+          "default": "today"
+        },
+        "reason": {
+          "label": "Churn Reason",
+          "type": "dropdown",
+          "required": true,
+          "options": "churn_reason",
+          "default": "case.churn_reason"
+        },
+        "notes": {
+          "label": "Churn Notes",
+          "type": "long_text",
+          "required": true,
+          "default": "case.churn_notes"
+        }
+      },
+      "next": [
+        {
+          "to": "save_failed"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "pick_subscription": {
+      "name": "Subscription Selection",
+      "layout": [
+        {
+          "text": "Subscription Selection",
+          "style": "title"
+        },
+        {
+          "text": "This case is not associated with a subscription. Please select the correct Treez Product Subscription",
+          "style": "small"
+        },
+        {
+          "field": "subscription"
+        }
+      ],
+      "fields": {
+        "subscription": {
+          "label": "Subscription cards",
+          "type": "card_pick_one",
+          "columns": [
+            "Account Name",
+            "Implementation Status",
+            "Created Date"
+          ],
+          "source": "subscriptions",
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "save_subscription"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "log_activity": {
+      "name": "Log Activity",
+      "layout": [
+        {
+          "text": "Log Activity",
+          "style": "title"
+        },
+        {
+          "field": "date"
+        },
+        {
+          "field": "type"
+        },
+        {
+          "field": "link_call"
+        },
+        {
+          "field": "note"
+        },
+        {
+          "field": "call"
+        },
+        {
+          "field": "description"
+        }
+      ],
+      "fields": {
+        "date": {
+          "label": "Date",
+          "type": "date",
+          "required": true,
+          "default": "today"
+        },
+        "type": {
+          "label": "Type",
+          "type": "dropdown",
+          "required": true,
+          "options": "activity_type"
+        },
+        "link_call": {
+          "label": "Link Gong Call?",
+          "type": "dropdown",
+          "required": true,
+          "options": "yes_no"
+        },
+        "note": {
+          "label": "Activity Note",
+          "type": "long_text",
+          "show_when": {
+            "field": "log_activity.link_call",
+            "is": "no"
+          }
+        },
+        "call": {
+          "label": "Gong Call",
+          "type": "call_lookup",
+          "show_when": {
+            "field": "log_activity.link_call",
+            "is": "yes"
+          },
+          "source": "calls"
+        },
+        "description": {
+          "label": "Case Description",
+          "type": "long_text",
+          "required": true,
+          "default": "case.description"
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "log_activity.link_call",
+            "is": "yes"
+          },
+          "to": "load_call"
+        },
+        {
+          "to": "save_activity"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Finish"
+    },
+    "recorded_call": {
+      "name": "Gong Call Information",
+      "layout": [
+        {
+          "text": "Gong Call Information",
+          "style": "title_plain"
+        },
+        {
+          "text": "Wrong gong call? Please hit previous to select a different call.",
+          "style": "small",
+          "align": "center"
+        },
+        {
+          "field": "brief"
+        },
+        {
+          "field": "highlights"
+        }
+      ],
+      "fields": {
+        "brief": {
+          "label": "Call Brief",
+          "type": "long_text",
+          "default": "call.brief"
+        },
+        "highlights": {
+          "label": "Call Highlights",
+          "type": "long_text",
+          "default": "call.highlights"
+        }
+      },
+      "next": [
+        {
+          "to": "save_activity"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "case_activity": {
+      "name": "Case Activity",
+      "layout": [
+        {
+          "text": "Case Activity",
+          "style": "title"
+        },
+        {
+          "field": "activity_table"
+        }
+      ],
+      "fields": {
+        "activity_table": {
+          "label": "Activity Table",
+          "type": "table_read_only",
+          "columns": [
+            "Date",
+            "Type",
+            "Description"
+          ],
+          "source": "activity",
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "done"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "reminder": {
+      "name": "Set Reminder",
+      "layout": [
+        {
+          "text": "Set Reminder",
+          "style": "title"
+        },
+        {
+          "field": "date"
+        },
+        {
+          "field": "note"
+        }
+      ],
+      "fields": {
+        "date": {
+          "label": "Reminder Date",
+          "type": "date",
+          "required": true,
+          "check": {
+            "rule": "today_or_later",
+            "error": "Must be in the future"
+          }
+        },
+        "note": {
+          "label": "Reminder Note",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "to": "save_reminder"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Finish"
+    },
+    "done": {
+      "name": "All Done!",
+      "layout": [
+        {
+          "picture": "weedy"
+        },
+        {
+          "text": "All Done!",
+          "style": "body",
+          "align": "center"
+        }
+      ],
+      "fields": {},
+      "next": [
+        {
+          "to": "home"
+        }
+      ],
+      "group": "weedy",
+      "next_label": "Next"
+    },
+    "store_request": {
+      "name": "Instance Management",
+      "layout": [
+        {
+          "text": "Instance Management",
+          "style": "title"
+        },
+        {
+          "field": "request"
+        },
+        {
+          "field": "due_date"
+        },
+        {
+          "field": "store_name"
+        },
+        {
+          "field": "store_address"
+        },
+        {
+          "field": "city"
+        },
+        {
+          "field": "state"
+        },
+        {
+          "field": "timezone"
+        },
+        {
+          "field": "shared_catalog"
+        },
+        {
+          "field": "shared_discounts"
+        },
+        {
+          "field": "notes"
+        },
+        {
+          "field": "reactivate_due_date"
+        },
+        {
+          "field": "old_address"
+        },
+        {
+          "field": "reactivate_notes"
+        }
+      ],
+      "fields": {
+        "request": {
+          "label": "Instance Request",
+          "type": "dropdown",
+          "required": true,
+          "options": "request_type"
+        },
+        "due_date": {
+          "label": "Due Date",
+          "type": "date",
+          "required": true,
+          "default": "today",
+          "show_when": {
+            "all": [
+              {
+                "field": "store_request.request",
+                "filled": true
+              },
+              {
+                "field": "store_request.request",
+                "is_not": "reactivate"
+              }
+            ]
+          }
+        },
+        "store_name": {
+          "label": "Account Name",
+          "type": "text",
+          "required": true,
+          "default": "case.store",
+          "show_when": {
+            "all": [
+              {
+                "field": "store_request.request",
+                "filled": true
+              },
+              {
+                "field": "store_request.request",
+                "is_not": "reactivate"
+              }
+            ]
+          }
+        },
+        "store_address": {
+          "label": "Treez URL",
+          "type": "text",
+          "required": true,
+          "default": "case.store_address",
+          "show_when": {
+            "all": [
+              {
+                "field": "store_request.request",
+                "filled": true
+              },
+              {
+                "field": "store_request.request",
+                "is_not": "reactivate"
+              }
+            ]
+          }
+        },
+        "city": {
+          "label": "City",
+          "type": "text",
+          "required": true,
+          "default": "case.city",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "state": {
+          "label": "State",
+          "type": "text",
+          "required": true,
+          "default": "case.state",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "timezone": {
+          "label": "Timezone",
+          "type": "dropdown",
+          "required": true,
+          "options": "timezone",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "shared_catalog": {
+          "label": "Central Catalog Enabled",
+          "type": "checkbox",
+          "default": false,
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "shared_discounts": {
+          "label": "Central Discounts Enabled",
+          "type": "checkbox",
+          "default": false,
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "notes": {
+          "label": "Additional Notes",
+          "type": "long_text",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "reactivate_due_date": {
+          "label": "Due Date",
+          "type": "date",
+          "required": true,
+          "show_when": {
+            "field": "store_request.request",
+            "is": "reactivate"
+          }
+        },
+        "old_address": {
+          "label": "Treez URL",
+          "type": "choice_lookup",
+          "required": true,
+          "show_when": {
+            "field": "store_request.request",
+            "is": "reactivate"
+          },
+          "source": "old_addresses"
+        },
+        "reactivate_notes": {
+          "label": "Additional Notes",
+          "type": "long_text",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "reactivate"
+          }
+        }
+      },
+      "next": [
+        {
+          "to": "save_store_request"
+        }
+      ],
+      "group": "helper",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "shipping_address": {
+      "name": "Shipping address",
+      "layout": [
+        {
+          "text": "Please confirm the correct shipping address for **{store}**.",
+          "style": "small",
+          "align": "center"
+        },
+        {
+          "field": "street"
+        },
+        {
+          "field": "city"
+        },
+        {
+          "field": "zip"
+        },
+        {
+          "text": "Country: United States",
+          "style": "plain"
+        },
+        {
+          "field": "state"
+        }
+      ],
+      "fields": {
+        "street": {
+          "label": "Street",
+          "type": "text",
+          "required": true,
+          "default": "account.street"
+        },
+        "city": {
+          "label": "City",
+          "type": "text",
+          "required": true,
+          "default": "account.city"
+        },
+        "zip": {
+          "label": "Zip Code",
+          "type": "text",
+          "required": true,
+          "default": "account.zip"
+        },
+        "state": {
+          "label": "StateCode",
+          "type": "dropdown",
+          "required": true,
+          "default": "account.state",
+          "source": "states"
+        }
+      },
+      "next": [
+        {
+          "to": "save_address"
+        }
+      ],
+      "group": "helper",
+      "next_label": "Next"
+    },
+    "license": {
+      "name": "License Home Screen",
+      "layout": [
+        {
+          "text": "License Home Screen",
+          "style": "title"
+        },
+        {
+          "text": "{store}",
+          "style": "title_green"
+        },
+        {
+          "text": "**Total Licenses Found:** {license_count}",
+          "style": "plain",
+          "show_when": {
+            "field": "case.license_count",
+            "more_than": 0
+          }
+        },
+        {
+          "field": "license"
+        },
+        {
+          "text": "No **License** or **License data ID** found.",
+          "style": "small",
+          "show_when": {
+            "field": "case.license_count",
+            "is": 0
+          }
+        },
+        {
+          "field": "info"
+        },
+        {
+          "field": "license_id"
+        },
+        {
+          "field": "business_name"
+        },
+        {
+          "field": "license_data_id"
+        }
+      ],
+      "fields": {
+        "license": {
+          "label": "Please Confirm the License:",
+          "type": "radio",
+          "required": true,
+          "options": [
+            {
+              "id": "found",
+              "label": "{license_number}"
+            },
+            {
+              "id": "none",
+              "label": "None of these License(s)"
+            }
+          ],
+          "show_when": {
+            "field": "case.license_count",
+            "more_than": 0
+          }
+        },
+        "info": {
+          "label": "Which information do you have?",
+          "type": "radio",
+          "required": true,
+          "options": "license_info",
+          "show_when": {
+            "any": [
+              {
+                "field": "case.license_count",
+                "is": 0
+              },
+              {
+                "field": "license.license",
+                "is": "none"
+              }
+            ]
+          }
+        },
+        "license_id": {
+          "label": "State License Id:",
+          "type": "text",
+          "required": true,
+          "show_when": {
+            "field": "license.info",
+            "is": "license"
+          },
+          "check": {
+            "rule": "min_length",
+            "min": 4,
+            "error": "Please input 4 or more characters."
+          }
+        },
+        "business_name": {
+          "label": "Business Name",
+          "type": "text",
+          "required": true,
+          "default": "case.store",
+          "show_when": {
+            "field": "license.info",
+            "is": "business_name"
+          },
+          "check": {
+            "rule": "min_length",
+            "min": 3,
+            "error": "Please input 3 or more characters."
+          }
+        },
+        "license_data_id": {
+          "label": "License data ID",
+          "type": "text",
+          "required": true,
+          "show_when": {
+            "field": "license.info",
+            "is": "license_data_id"
+          },
+          "check": {
+            "rule": "min_length",
+            "min": 5,
+            "error": "Please input 5 or more characters."
+          }
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "license.license",
+            "is": "found"
+          },
+          "to": "save_license"
+        },
+        {
+          "to": "license_search"
+        }
+      ],
+      "group": "helper",
+      "next_label": "Next"
+    },
+    "license_done": {
+      "name": "License confirmed",
+      "layout": [
+        {
+          "picture": "license_ok"
+        },
+        {
+          "text": "Thank you for confirming the license!",
+          "style": "body",
+          "align": "center"
+        }
+      ],
+      "fields": {},
+      "next": [
+        {
+          "to": "live_integrations"
+        }
+      ],
+      "group": "helper",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "integrations": {
+      "name": "Integration Management",
+      "layout": [
+        {
+          "text": "Integration Management",
+          "style": "title"
+        },
+        {
+          "text": "**Current Integrations:**\n{integrations}",
+          "style": "plain"
+        },
+        {
+          "field": "action"
+        }
+      ],
+      "fields": {
+        "action": {
+          "label": "Update Integrations",
+          "type": "radio",
+          "required": true,
+          "options": "integration_action"
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "integrations.action",
+            "is": "add"
+          },
+          "to": "integrations_add"
+        },
+        {
+          "when": {
+            "field": "integrations.action",
+            "is": "remove"
+          },
+          "to": "integrations_remove"
+        },
+        {
+          "to": "return"
+        }
+      ],
+      "group": "helper",
+      "next_label": "Next"
+    },
+    "integrations_add": {
+      "name": "Add Integrations",
+      "layout": [
+        {
+          "text": "Add Integrations",
+          "style": "title"
+        },
+        {
+          "text": "**Current Integrations:**\n{integrations}",
+          "style": "plain"
+        },
+        {
+          "field": "integration"
+        },
+        {
+          "field": "more"
+        }
+      ],
+      "fields": {
+        "integration": {
+          "label": "Add Integration",
+          "type": "partner_lookup",
+          "source": "partners"
+        },
+        "more": {
+          "label": "Add More",
+          "type": "checkbox",
+          "default": false
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "all": [
+              {
+                "field": "integrations_add.integration",
+                "filled": true
+              },
+              {
+                "field": "integrations_add.more",
+                "is": true
+              }
+            ]
+          },
+          "to": "integrations_add"
+        },
+        {
+          "to": "save_integrations"
+        }
+      ],
+      "group": "helper",
+      "next_label": "Next"
+    },
+    "integrations_remove": {
+      "name": "Remove Integrations",
+      "layout": [
+        {
+          "text": "Remove Integrations",
+          "style": "title"
+        },
+        {
+          "field": "integrations"
+        }
+      ],
+      "fields": {
+        "integrations": {
+          "label": "Remove Integrations",
+          "type": "checkbox_list",
+          "source": "integrations"
+        }
+      },
+      "next": [
+        {
+          "to": "save_integrations"
+        }
+      ],
+      "group": "helper",
+      "has_back": true,
+      "next_label": "Next"
+    }
+  },
+  "steps": {
+    "start": {
+      "type": "load",
+      "next": [
+        {
+          "to": "home"
+        }
+      ]
+    },
+    "load_case": {
+      "type": "load",
+      "next": [
+        {
+          "to": "main_router"
+        }
+      ]
+    },
+    "main_router": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "home.option",
+            "is": "assign_store"
+          },
+          "to": "assign_store_cases"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "assign_payments"
+          },
+          "to": "assign_payment_cases"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "reassign"
+          },
+          "to": "reassign"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "send_email"
+          },
+          "to": "email"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "home.option",
+                "is": "update_status"
+              },
+              {
+                "field": "case.type",
+                "is_not": "Treez Pay Onboarding"
+              },
+              {
+                "field": "case.status",
+                "is_not": "On Hold"
+              },
+              {
+                "field": "case.status",
+                "is_not": "New"
+              }
+            ]
+          },
+          "to": "update_status"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "home.option",
+                "is": "update_status"
+              },
+              {
+                "field": "case.type",
+                "is": "Treez Pay Onboarding"
+              },
+              {
+                "field": "case.status",
+                "is_not": "On Hold"
+              },
+              {
+                "field": "case.status",
+                "is_not": "New"
+              }
+            ]
+          },
+          "to": "update_status_payments"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "home.option",
+                "is": "update_status"
+              },
+              {
+                "field": "case.status",
+                "is": "New"
+              }
+            ]
+          },
+          "to": "update_status_new"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "home.option",
+                "is": "update_status"
+              },
+              {
+                "field": "case.status",
+                "is": "On Hold"
+              }
+            ]
+          },
+          "to": "load_related"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "churn"
+          },
+          "to": "churn_case"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "store_request"
+          },
+          "to": "subscription_check"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "projected"
+          },
+          "to": "projected_date"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "log_activity"
+          },
+          "to": "log_activity"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "view_activity"
+          },
+          "to": "load_activity"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "reminder"
+          },
+          "to": "reminder"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "account"
+          },
+          "to": "account_menu"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "integrations"
+          },
+          "to": "open_integrations"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "project"
+          },
+          "to": "save_project"
+        },
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_store_assignment": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_payment_assignment": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_reassign": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_email": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "status_router": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "all": [
+              {
+                "field": "update_status.new_status",
+                "is": "on_hold"
+              },
+              {
+                "field": "update_status.store_paused",
+                "is_not": "no"
+              }
+            ]
+          },
+          "to": "save_hold"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.status",
+                "is": "Assigned"
+              },
+              {
+                "field": "update_status.new_status",
+                "is": "advance"
+              }
+            ]
+          },
+          "to": "kickoff"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.status",
+                "is": "Kickoff"
+              },
+              {
+                "field": "update_status.new_status",
+                "is": "advance"
+              }
+            ]
+          },
+          "to": "implementation"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.status",
+                "is": "Implementation"
+              },
+              {
+                "field": "update_status.new_status",
+                "is": "advance"
+              }
+            ]
+          },
+          "to": "live"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.status",
+                "is": "Live"
+              },
+              {
+                "field": "update_status.new_status",
+                "is": "advance"
+              }
+            ]
+          },
+          "to": "survey"
+        },
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "payments_status_router": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "update_status_payments.new_status",
+            "is": "on_hold"
+          },
+          "to": "save_payments_hold"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.status",
+                "is": "Assigned"
+              },
+              {
+                "field": "update_status_payments.new_status",
+                "is": "advance"
+              }
+            ]
+          },
+          "to": "payments_implementation"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.status",
+                "is": "Implementation"
+              },
+              {
+                "field": "update_status_payments.new_status",
+                "is": "advance"
+              }
+            ]
+          },
+          "to": "payments_live"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.status",
+                "is": "Live"
+              },
+              {
+                "field": "update_status_payments.new_status",
+                "is": "advance"
+              }
+            ]
+          },
+          "to": "save_payments_closed"
+        },
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "leave_new_case": {
+      "type": "save",
+      "next": [
+        {
+          "to": "end"
+        }
+      ]
+    },
+    "save_hold": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_payments_hold": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "load_related": {
+      "type": "load",
+      "next": [
+        {
+          "to": "on_hold"
+        }
+      ]
+    },
+    "on_hold_router": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "on_hold.status",
+            "is": "on_hold"
+          },
+          "to": "save_on_hold_with_reminder"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.prior_status",
+                "is": "Assigned"
+              },
+              {
+                "field": "on_hold.status",
+                "is": "return"
+              },
+              {
+                "field": "on_hold.intro_email",
+                "is": "edit"
+              }
+            ]
+          },
+          "to": "intro_email"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.prior_status",
+                "is": "Assigned"
+              },
+              {
+                "field": "on_hold.status",
+                "is": "return"
+              },
+              {
+                "field": "on_hold.intro_email",
+                "is": "send"
+              }
+            ]
+          },
+          "to": "send_intro_email"
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "field": "case.prior_status",
+                "is": "Assigned"
+              },
+              {
+                "field": "on_hold.status",
+                "is": "return"
+              }
+            ]
+          },
+          "to": "save_back_to_assigned"
+        },
+        {
+          "to": "save_on_hold"
+        }
+      ]
+    },
+    "save_on_hold_with_reminder": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_on_hold"
+        }
+      ]
+    },
+    "save_on_hold": {
+      "type": "save",
+      "next": [
+        {
+          "when": {
+            "field": "on_hold.related",
+            "is": true
+          },
+          "to": "related_loop"
+        },
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "related_loop": {
+      "type": "loop",
+      "each": "on_hold.related_cases",
+      "after": [
+        {
+          "to": "save_related"
+        }
+      ],
+      "next": [
+        {
+          "to": "on_hold_related"
+        }
+      ]
+    },
+    "log_related": {
+      "type": "save",
+      "next": [
+        {
+          "to": "related_loop"
+        }
+      ]
+    },
+    "save_related": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "send_intro_email": {
+      "type": "email",
+      "next": [
+        {
+          "to": "mark_intro_email"
+        }
+      ]
+    },
+    "mark_intro_email": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_back_to_assigned"
+        }
+      ]
+    },
+    "save_back_to_assigned": {
+      "type": "save",
+      "next": [
+        {
+          "to": "end"
+        }
+      ]
+    },
+    "send_kickoff_email": {
+      "type": "email",
+      "next": [
+        {
+          "to": "mark_kickoff_email"
+        }
+      ]
+    },
+    "mark_kickoff_email": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_kickoff"
+        }
+      ]
+    },
+    "save_kickoff": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "send_implementation_email": {
+      "type": "email",
+      "next": [
+        {
+          "to": "mark_implementation_email"
+        }
+      ]
+    },
+    "mark_implementation_email": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_implementation"
+        }
+      ]
+    },
+    "save_implementation": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "send_live_email": {
+      "type": "email",
+      "next": [
+        {
+          "to": "mark_live_email"
+        }
+      ]
+    },
+    "mark_live_email": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_certified_contact"
+        }
+      ]
+    },
+    "save_certified_contact": {
+      "type": "save",
+      "next": [
+        {
+          "to": "address_check"
+        }
+      ]
+    },
+    "address_check": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "case.address_confirmed",
+            "is": true
+          },
+          "to": "license_check"
+        },
+        {
+          "to": "shipping_address"
+        }
+      ]
+    },
+    "save_address": {
+      "type": "save",
+      "next": [
+        {
+          "to": "license_check"
+        }
+      ]
+    },
+    "license_check": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "case.license_confirmed",
+            "is": true
+          },
+          "to": "live_integrations"
+        },
+        {
+          "to": "license"
+        }
+      ]
+    },
+    "save_license": {
+      "type": "save",
+      "next": [
+        {
+          "to": "license_done"
+        }
+      ]
+    },
+    "license_search": {
+      "type": "outside",
+      "next": [
+        {
+          "to": "license_done"
+        }
+      ]
+    },
+    "live_integrations": {
+      "type": "helper",
+      "then": "save_live",
+      "next": [
+        {
+          "to": "integrations"
+        }
+      ]
+    },
+    "open_integrations": {
+      "type": "helper",
+      "then": "done",
+      "next": [
+        {
+          "to": "integrations"
+        }
+      ]
+    },
+    "save_integrations": {
+      "type": "save",
+      "next": [
+        {
+          "to": "integrations"
+        }
+      ]
+    },
+    "save_live": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_risk": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_survey"
+        }
+      ]
+    },
+    "save_survey": {
+      "type": "save",
+      "next": [
+        {
+          "when": {
+            "field": "case.csm_active",
+            "is": true
+          },
+          "to": "handoff_survey"
+        },
+        {
+          "to": "save_closed"
+        }
+      ]
+    },
+    "save_handoff": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_closed"
+        }
+      ]
+    },
+    "save_closed": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_payments_implementation": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_payments_live": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_payments_closed": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_projected_date": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "save_failed": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "subscription_check": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "case.has_subscription",
+            "is": true
+          },
+          "to": "store_request"
+        },
+        {
+          "to": "load_subscriptions"
+        }
+      ]
+    },
+    "load_subscriptions": {
+      "type": "load",
+      "next": [
+        {
+          "to": "pick_subscription"
+        }
+      ]
+    },
+    "save_subscription": {
+      "type": "save",
+      "next": [
+        {
+          "to": "store_request"
+        }
+      ]
+    },
+    "save_store_request": {
+      "type": "save",
+      "next": [
+        {
+          "to": "end"
+        }
+      ]
+    },
+    "load_call": {
+      "type": "load",
+      "next": [
+        {
+          "to": "recorded_call"
+        }
+      ]
+    },
+    "save_activity": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "load_activity": {
+      "type": "load",
+      "next": [
+        {
+          "to": "case_activity"
+        }
+      ]
+    },
+    "save_reminder": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    },
+    "account_menu": {
+      "type": "outside",
+      "next": [
+        {
+          "to": "end"
+        }
+      ]
+    },
+    "save_project": {
+      "type": "save",
+      "next": [
+        {
+          "to": "done"
+        }
+      ]
+    }
+  }
+}

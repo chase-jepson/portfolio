@@ -1,0 +1,12 @@
+@layer kit {
+.k-stores { width: 100%; border: 1px solid var(--k-line); border-collapse: separate; border-spacing: 0; border-radius: 8px; overflow: hidden; font: 400 11px/14px var(--k-font); color: var(--k-text); }
+.k-stores th { height: 61px; padding: 0 16px; background: var(--k-band); border-bottom: 1px solid var(--k-line); font: 500 16px/24px var(--k-font); text-align: center; }
+.k-stores th + th { border-left: 1px solid var(--k-line-control); }
+.k-stores td { height: 53px; padding: 0 16px; border-top: 1px solid var(--k-line); }
+.k-stores tbody tr:first-child td { height: 52px; border-top: 0; }
+.k-stores tbody tr:has(:checked) { background: #fcfff5; }
+.k-stores th:first-child, .k-stores td:first-child { width: 64px; padding: 0; text-align: center; }
+.k-stores b { display: block; margin-bottom: 1px; font: 500 12px/15px var(--k-font); color: var(--k-ink); }
+.k-stores input { appearance: none; display: inline-block; vertical-align: middle; width: 20px; height: 20px; margin: 0; border: 1px solid #767676; border-radius: 2.5px; background: var(--k-white) center / 18px no-repeat; cursor: pointer; }
+.k-stores input:checked { border-color: var(--k-green-dark); background-color: var(--k-green-dark); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M3.5 9.2 7.3 13 14.6 5.6'/%3E%3C/svg%3E"); }
+}

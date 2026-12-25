@@ -1,0 +1,25 @@
+@import './tokens.css';
+
+@layer kit {
+body { margin: 0; }
+
+[class^="k-"], [class*=" k-"], [class^="k-"] *, [class*=" k-"] * { box-sizing: border-box; }
+
+[class^="k-"] :focus-visible, [class^="k-"]:focus-visible { outline: 2px solid var(--k-green-dark); outline-offset: 2px; }
+
+.k-icon { display: inline-block; flex: none; width: 1em; height: 1em; overflow: visible; font-size: 20px; fill: currentColor; color: var(--k-ink-icon); }
+.k-icon--line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.k-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.k-scroll { overflow: auto; }
+.k-scroll::-webkit-scrollbar { width: 15px; height: 15px; }
+.k-scroll::-webkit-scrollbar-track { background: #fafafa; border-left: 1px solid #e8e8e8; border-right: 1px solid #ededed; }
+.k-scroll::-webkit-scrollbar-track:horizontal { border: 0; border-top: 1px solid #e8e8e8; border-bottom: 1px solid #ededed; }
+.k-scroll::-webkit-scrollbar-thumb { background: #c1c1c1 content-box; border: solid transparent; border-width: 3px 3px 3px 4px; border-radius: 8px; }
+.k-scroll::-webkit-scrollbar-corner { background: #fafafa; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="k-"], [class*=" k-"], [class^="k-"] *, [class^="k-"]::backdrop { transition: none !important; animation: none !important; }
+}

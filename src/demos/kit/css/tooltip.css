@@ -1,0 +1,5 @@
+@layer kit {
+.k-hint { position: fixed; inset: auto; margin: 0; max-width: min(300px, calc(100vw - 16px)); padding: 6px 10px; border: 0; border-radius: 6px; overflow: visible; background: var(--k-ink-icon); color: var(--k-white); font: 400 12px/16px var(--k-font); letter-spacing: var(--k-track-table); }
+.k-hint::before { content: ""; position: absolute; z-index: -1; inset: -7px 0; }
+.k-hint-anchor { display: inline-flex; }
+}

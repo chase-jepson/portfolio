@@ -1,0 +1,26 @@
+---
+import { firstTexts, partOf } from './part';
+import { windDown } from './scenes/wind-down';
+
+const part = partOf(windDown);
+const first = firstTexts(windDown);
+---
+
+<div class="day" {...part('clock')}>
+  <div class="chart">
+    <div class="hours" aria-hidden="true"><span>3 PM</span><span>4 PM</span><span>5 PM</span></div>
+    <div class="track" {...part('upload')}>
+      <p><b>Retry uploads</b> <span data-text="upload">{first.upload}</span></p>
+      <i class="run" aria-hidden="true"></i>
+    </div>
+    <div class="track" {...part('captions')}>
+      <p><b>Write captions</b> <span data-text="captions">{first.captions}</span></p>
+      <i class="block" aria-hidden="true"></i>
+    </div>
+    <i class="now" aria-hidden="true"><span data-text="now">{first.now}</span></i>
+  </div>
+  <dl>
+    <div data-state="saved"><dt>Saved deadline</dt><dd>4:00 PM</dd><dd class="note">Decides. New tasks are closed.</dd></div>
+    <div {...part('alarm')}><dt>Alarm, due 4:00 PM</dt><dd data-text="alarm">{first.alarm}</dd><dd class="note">Only wakes the session.</dd></div>
+  </dl>
+</div>

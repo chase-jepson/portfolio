@@ -1,0 +1,16 @@
+---
+import './css/fonts.css';
+import regular from './fonts/roboto-400.woff2?url';
+import medium from './fonts/roboto-500.woff2?url';
+import semibold from './fonts/roboto-600.woff2?url';
+import bold from './fonts/roboto-700.woff2?url';
+
+interface Props {
+  weights?: (400 | 500 | 600 | 700)[];
+}
+
+const { weights = [400, 500] } = Astro.props;
+const files = { 400: regular, 500: medium, 600: semibold, 700: bold };
+---
+
+{weights.map((weight) => <link rel="preload" href={files[weight]} as="font" type="font/woff2" crossorigin />)}

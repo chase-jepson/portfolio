@@ -1,0 +1,16 @@
+@layer kit {
+.k-alert { --mark: var(--k-info); display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--k-info-back); color: var(--k-ink); font: 400 14px/20px var(--k-font); letter-spacing: var(--k-track-table); }
+.k-alert--red { --mark: var(--k-error); background: var(--k-error-back); }
+.k-alert--yellow { --mark: var(--k-warning); background: var(--k-warning-back); }
+.k-alert--green { --mark: var(--k-ready); background: var(--k-success-back); }
+.k-alert > .k-icon { color: var(--mark); }
+.k-alert__text { flex: 1; min-width: 0; }
+.k-alert__title { display: block; font-weight: 500; }
+.k-alert p, .k-alert ul { margin: 0; }
+.k-alert ul { padding-left: 20px; }
+.k-alert__end { flex: none; margin: -4px -4px -4px 0; }
+
+@media (max-width: 640px) {
+  .k-alert:has(.k-alert__end .k-btn) { flex-wrap: wrap; }
+}
+}

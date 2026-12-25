@@ -1,0 +1,22 @@
+@layer kit {
+.k-pages { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.k-pages li { padding: 0 3px; }
+.k-pages li:first-child { margin-right: 20px; }
+.k-pages li:last-child { margin-left: 20px; }
+.k-page { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border: 0; border-radius: 16px; background: transparent; color: var(--k-ink-icon); font: 400 14px/20px var(--k-font); letter-spacing: var(--k-track-table); cursor: pointer; }
+.k-page:hover { background: rgba(0, 0, 0, 0.04); }
+.k-page[aria-current] { font-weight: 500; color: var(--k-ink); background: var(--k-green-soft); }
+.k-page:disabled { opacity: 0.38; cursor: default; background: transparent; }
+.k-page:disabled .k-icon { color: var(--k-text-muted); }
+.k-page--gap { height: 20px; cursor: default; }
+
+@media (max-width: 760px) {
+  .k-pages { flex-wrap: wrap; row-gap: 4px; }
+  .k-pages li:first-child { margin-right: 0; }
+  .k-pages li:last-child { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .k-page { min-width: 44px; height: 44px; border-radius: 22px; }
+  .k-pages li { padding: 0; }
+}
+}

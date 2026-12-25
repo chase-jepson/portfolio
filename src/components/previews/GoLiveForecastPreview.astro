@@ -1,0 +1,304 @@
+---
+import stores from '../../demos/go-live-forecast/data/stores.json';
+import { AXES } from '../../demos/go-live-forecast/break-even-chart';
+import { LAST_DAY } from '../../demos/go-live-forecast/days';
+import { linesOf } from '../../demos/go-live-forecast/forecast-chart';
+import { FORECAST_LOOK } from '../../demos/go-live-forecast/look';
+import { NOTHING, evenMix, lineEnds, mixPoints, shownYearEnd } from '../../demos/go-live-forecast/mix';
+import { buildModel, type StoreFile } from '../../demos/go-live-forecast/model';
+import { pathOf, scale } from '../../demos/go-live-forecast/plot';
+
+const model = buildModel(stores as StoreFile);
+const mix = evenMix(model);
+const ends = lineEnds(model);
+const start = shownYearEnd(model, NOTHING);
+const goal = Math.round(shownYearEnd(model, mix));
+const live = model.liveDays.length;
+
+const TOP = 108;
+const day = scale([0, LAST_DAY], [0, 100]);
+const count = scale([0, TOP], [100, 0]);
+const lines = linesOf(model);
+const lookOf = Object.fromEntries(FORECAST_LOOK.lines.map((line) => [line.key, line]));
+const drawn = (['goal', 'forecast', 'actual'] as const).map((key) => ({ d: pathOf(lines[key], day, count), ...lookOf[key]! }));
+const mixLine = pathOf(mixPoints(model, mix).filter(([at]) => at >= model.today), day, count);
+const lifted = (start - live) / (goal - live);
+
+const newShops = scale([0, AXES.x.max], [0, 100]);
+const existing = scale([0, AXES.y.max], [100, 0]);
+---
+
+<div
+  class="forecast"
+  style={`--dot-x:${newShops(mix.new)}%;--dot-y:${existing(mix.existing)}%;--from:${Math.round(start)};--to:${goal};--flat:${lifted.toFixed(3)};--base:${count(live).toFixed(1)}%`}
+>
+  <div class="card">
+    <p class="title">Year-end forecast</p>
+    <p class="end"><span class="before">{start}</span><span class="after"></span><small>goal {goal}</small></p>
+    <div class="plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path class="grid" d="M0 100H100M0 53.7H100M0 7.4H100"></path>
+        {drawn.map(({ d, color, dash }) => <path d={d} stroke={color} stroke-dasharray={dash || undefined} />)}
+        <path class="lift" d={mixLine}></path>
+      </svg>
+    </div>
+    <p class="invented">Invented data</p>
+  </div>
+  <div class="card">
+    <p class="title">Break-even line</p>
+    <div class="plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path class="grid" d="M0 100H100M0 66.7H100M0 33.3H100M0 0H100M0 0V100M25 0V100M50 0V100M75 0V100M100 0V100"></path>
+        <path class="reached" d={`M0 ${existing(ends.existing)}L${newShops(ends.new)} 100H100V0H0Z`}></path>
+        <path d={`M0 ${existing(ends.existing)}L${newShops(ends.new)} 100`} stroke={lookOf.actual!.color}></path>
+      </svg>
+      <span class="axis up">↑ existing</span>
+      <span class="axis over">new →</span>
+      <span class="goal">Goal reached</span>
+      <div class="hand"><i class="dot"></i></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @property --forecast-count {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .forecast {
+    --domo-page: #eeefef;
+    --domo-title: #333;
+    --domo-text: #54585a;
+    --domo-line: #d3d3d2;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 8px;
+    height: 100%;
+    padding: 10px;
+    background: var(--domo-page);
+    color: var(--domo-text);
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .card {
+    position: relative;
+    min-width: 0;
+    background: #fff;
+  }
+  p {
+    margin: 0;
+  }
+  .title {
+    position: absolute;
+    top: 9px;
+    left: 12px;
+    color: var(--domo-title);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .invented {
+    position: absolute;
+    bottom: 1px;
+    left: 12px;
+    line-height: 13px;
+  }
+  .plot {
+    position: absolute;
+    inset: 38px 14px 16px;
+  }
+  .card:first-child .plot {
+    top: 62px;
+  }
+  .card:last-child .plot {
+    bottom: 27px;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .grid {
+    stroke: var(--domo-line);
+    stroke-width: 1;
+  }
+  .lift {
+    stroke: var(--accent);
+    stroke-width: 3;
+    transform-origin: 0 var(--base);
+  }
+  .reached {
+    fill: var(--accent);
+    fill-opacity: 0.1;
+    stroke: none;
+  }
+  .end {
+    --forecast-count: var(--to);
+
+    position: absolute;
+    top: 27px;
+    left: 12px;
+    display: flex;
+    align-items: baseline;
+    counter-reset: forecast var(--forecast-count);
+    color: var(--accent);
+    font: 30px/1 var(--title);
+  }
+  .end small {
+    margin-left: 8px;
+    color: var(--domo-text);
+    font: 11px Arial, sans-serif;
+  }
+  .after {
+    min-width: 2.1em;
+  }
+  .after::before {
+    content: counter(forecast);
+  }
+  .before {
+    position: absolute;
+    background: #fff;
+    visibility: hidden;
+  }
+  .axis {
+    position: absolute;
+    color: var(--accent);
+    font-family: var(--text);
+    font-size: 12px;
+    line-height: 14px;
+  }
+  .up {
+    top: 3px;
+    left: 5px;
+  }
+  .over {
+    right: 0;
+    bottom: -18px;
+  }
+  .goal {
+    position: absolute;
+    top: 32%;
+    right: 7px;
+    color: var(--accent);
+    font: 600 13px var(--text);
+  }
+  .hand {
+    --pose: translate(var(--dot-x), var(--dot-y));
+
+    position: absolute;
+    inset: 0;
+    transform: var(--pose);
+  }
+  .dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 17px;
+    height: 17px;
+    margin: -8.5px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  }
+
+  @container (max-width: 359.98px) {
+    .forecast {
+      gap: 6px;
+      padding: 7px;
+    }
+    .title {
+      left: 9px;
+      font-size: 12px;
+    }
+    .end,
+    .invented {
+      left: 9px;
+    }
+    .plot {
+      inset-inline: 9px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hand {
+      animation: forecast-drag var(--loop) cubic-bezier(0.45, 0, 0.3, 1) var(--loops);
+    }
+    .lift {
+      transform: var(--pose);
+      animation: forecast-lift var(--loop) cubic-bezier(0.45, 0, 0.3, 1) var(--loops);
+    }
+    .end {
+      animation: forecast-count var(--loop) cubic-bezier(0.45, 0, 0.3, 1) var(--loops);
+    }
+    .before {
+      animation: forecast-before var(--loop) step-end var(--loops);
+    }
+    .reached,
+    .goal {
+      opacity: var(--fade);
+      animation: forecast-reached var(--loop) var(--loops);
+    }
+  }
+  @keyframes forecast-drag {
+    0%,
+    8% {
+      --pose: translate(0%, 100%);
+    }
+    40%,
+    100% {
+      --pose: translate(var(--dot-x), var(--dot-y));
+    }
+  }
+  @keyframes forecast-lift {
+    0%,
+    8% {
+      --pose: scaleY(var(--flat));
+    }
+    40%,
+    100% {
+      --pose: scaleY(1);
+    }
+  }
+  @keyframes forecast-count {
+    0%,
+    8% {
+      --forecast-count: var(--from);
+    }
+    40%,
+    100% {
+      --forecast-count: var(--to);
+    }
+  }
+  @keyframes forecast-before {
+    0% {
+      visibility: visible;
+    }
+    11%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes forecast-reached {
+    0%,
+    40% {
+      --fade: 0;
+    }
+    47%,
+    100% {
+      --fade: 1;
+    }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+import { CONSULTING } from '../../data/consulting';
+import type { ServiceId } from '../../data/services';
+import { site } from '../../data/site';
+import InquiryLink from '../forms/InquiryLink.astro';
+
+interface Props {
+  message: string;
+  service?: ServiceId;
+}
+
+const { message, service } = Astro.props;
+---
+
+<section class="contact" aria-labelledby="working-with-me">
+  <h2 id="working-with-me" class="label">Working with me</h2>
+  <dl>
+    <div>
+      <dt>Where</dt>
+      <dd>{CONSULTING.where}</dd>
+    </div>
+    <div>
+      <dt>Pricing</dt>
+      <dd>{CONSULTING.pricing}</dd>
+    </div>
+  </dl>
+  <div class="write">
+    <InquiryLink class="button tap" service={service}>Discuss a project</InquiryLink>
+    <a class="button quiet tap" href={site.linkedin} target="_blank" rel="noopener" aria-describedby="contact-note" data-copy-message>
+      Message me on LinkedIn
+    </a>
+    <p class="note" id="contact-note" role="status">
+      Opens LinkedIn in a new tab.
+    </p>
+    <textarea class="message" rows="4" readonly hidden aria-label="Text to paste on LinkedIn" aria-describedby="contact-note">{message}</textarea>
+  </div>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 0 48px;
+    margin-top: 56px;
+    padding: 22px 24px 24px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .contact h2 {
+    grid-column: 1 / -1;
+  }
+  dl {
+    display: grid;
+    align-content: start;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 20px;
+    margin: 0;
+  }
+  dl div {
+    display: contents;
+  }
+  dt {
+    padding-top: 0.35em;
+    color: var(--muted);
+    font: 11px/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .write {
+    display: grid;
+    align-self: start;
+    justify-items: start;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+    font: 12px var(--mono);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .button:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .quiet {
+    margin-top: 10px;
+    background: none;
+    color: var(--accent);
+  }
+  .quiet:hover {
+    color: var(--paper);
+    background: var(--ink);
+  }
+  .note {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .message {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    field-sizing: content;
+    margin: 8px 0 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 var(--text);
+    resize: vertical;
+  }
+  .message[hidden] {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .write {
+      margin-top: 22px;
+    }
+  }
+  @media (max-width: 640px) {
+    .contact {
+      padding: 18px 16px 20px;
+    }
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+    div + div dt {
+      margin-top: 10px;
+    }
+    .button {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  import { copyText } from '../../lib/copy-text';
+
+  const COPY_HINT = 'Opens LinkedIn in a new tab, and copies a short message for you to paste.';
+  const COPY_DONE = 'The message is copied. Paste it when you write to me on LinkedIn.';
+  const COPY_BLOCKED = 'Your browser didn’t copy the message. Copy it below, then open LinkedIn.';
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-copy-message]').forEach((link) => {
+    const box = link.closest<HTMLElement>('.contact')!;
+    const note = box.querySelector<HTMLElement>('.note')!;
+    const message = box.querySelector<HTMLTextAreaElement>('.message')!;
+    message.addEventListener('focus', () => message.select());
+    link.addEventListener('click', (event) => {
+      if (!message.hidden) return;
+      if (copyText(message.value, box)) {
+        note.textContent = COPY_DONE;
+        return;
+      }
+
+      event.preventDefault();
+      note.textContent = COPY_BLOCKED;
+      message.hidden = false;
+      link.textContent = 'Open LinkedIn';
+      message.after(link);
+      message.focus({ preventScroll: true });
+    });
+    note.textContent = COPY_HINT;
+  });
+</script>

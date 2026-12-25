@@ -1,0 +1,78 @@
+[
+  {
+    "name": "Street Food",
+    "count": 14
+  },
+  {
+    "name": "Fondas & Restaurants",
+    "count": 23
+  },
+  {
+    "name": "Markets & Shopping",
+    "count": 35
+  },
+  {
+    "name": "Services & Errands",
+    "count": 56
+  },
+  {
+    "name": "Getting Around",
+    "count": 49
+  },
+  {
+    "name": "Home & Housing",
+    "count": 48
+  },
+  {
+    "name": "Health & Pharmacy",
+    "count": 35
+  },
+  {
+    "name": "Work & Office",
+    "count": 35
+  },
+  {
+    "name": "Government & Taxes",
+    "count": 24
+  },
+  {
+    "name": "Banking & Finance",
+    "count": 16
+  },
+  {
+    "name": "Safety & Emergencies",
+    "count": 21
+  },
+  {
+    "name": "Nightlife & Dating",
+    "count": 30
+  },
+  {
+    "name": "Social & Parties",
+    "count": 10
+  },
+  {
+    "name": "Entertainment",
+    "count": 13
+  },
+  {
+    "name": "Exploring CDMX",
+    "count": 11
+  },
+  {
+    "name": "Education & Classes",
+    "count": 25
+  },
+  {
+    "name": "Digital Life",
+    "count": 17
+  },
+  {
+    "name": "Daily Life & Culture",
+    "count": 29
+  },
+  {
+    "name": "Traditions & Holidays",
+    "count": 2
+  }
+]

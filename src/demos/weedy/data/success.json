@@ -1,0 +1,1601 @@
+{
+  "options": {
+    "menu": [
+      {
+        "id": "log_activity",
+        "label": "Log an activity"
+      },
+      {
+        "id": "churn_notes",
+        "label": "Update projected churn notes",
+        "show_when": {
+          "field": "demo.menu",
+          "is": "november_2022"
+        }
+      },
+      {
+        "id": "handoff_survey",
+        "label": "Complete internal handoff survey"
+      },
+      {
+        "id": "reminder",
+        "label": "Set SF reminder"
+      },
+      {
+        "id": "account",
+        "label": "Account management"
+      },
+      {
+        "id": "store_request",
+        "label": "Instance Management"
+      },
+      {
+        "id": "refresh",
+        "label": "None/Refresh Screen"
+      }
+    ],
+    "activity_type": [
+      "Meeting",
+      "Call",
+      "Email"
+    ],
+    "subtype_meeting": [
+      "Virtual Meeting",
+      "On-site Visit"
+    ],
+    "subtype_call": [
+      "Inbound Phone Call",
+      "Outbound Phone Call",
+      "Text"
+    ],
+    "subtype_email": [
+      "Inbound Email",
+      "Outbound Email"
+    ],
+    "yes_no": [
+      {
+        "id": "yes",
+        "label": "Yes"
+      },
+      {
+        "id": "no",
+        "label": "No"
+      }
+    ],
+    "no_yes": [
+      {
+        "id": "no",
+        "label": "No"
+      },
+      {
+        "id": "yes",
+        "label": "Yes"
+      }
+    ],
+    "one_to_five": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "contact_source": [
+      "Customer Referral",
+      "Email",
+      "Event / Trade Show",
+      "Other",
+      "Partner",
+      "Sales Outbound",
+      "Webinar",
+      "Website"
+    ],
+    "account_menu": [
+      {
+        "id": "product_feedback",
+        "label": "Product Feedback"
+      },
+      {
+        "id": "goal_setter",
+        "label": "Goal Setter"
+      },
+      {
+        "id": "outage",
+        "label": "Outage"
+      },
+      {
+        "id": "report_customer",
+        "label": "Report Customer"
+      },
+      {
+        "id": "projected_churn",
+        "label": "Updated Projected Churn"
+      },
+      {
+        "id": "churn_account",
+        "label": "Churn Account"
+      },
+      {
+        "id": "order_form",
+        "label": "Submit Order Form"
+      },
+      {
+        "id": "contact",
+        "label": "Contact Creation Screen"
+      },
+      {
+        "id": "payments_rate",
+        "label": "Modify Payments Rate"
+      },
+      {
+        "id": "unassign",
+        "label": "Unassign Account"
+      },
+      {
+        "id": "handoff",
+        "label": "Handoff Account(s)"
+      },
+      {
+        "id": "integrations",
+        "label": "Update Integrations"
+      }
+    ],
+    "churn_risk": [
+      "0 - No Risk",
+      "1 - Low Risk",
+      "2 - Med Risk",
+      "3 - High Risk",
+      "4 - Confirmed Churn"
+    ],
+    "churned_to": [
+      "Another system",
+      "Paper and spreadsheets",
+      "Closing the store",
+      "Unknown"
+    ],
+    "churn_reason": [
+      "Price",
+      "Nonpayment",
+      "Staff Turnover",
+      "Shop Closing",
+      "Shop Not Open",
+      "Acquisition",
+      "Customer Experience/Support",
+      "Product Shortfall",
+      "Other"
+    ],
+    "request_type": [
+      {
+        "id": "new",
+        "label": "Request instance"
+      },
+      {
+        "id": "pause",
+        "label": "Pause instance"
+      },
+      {
+        "id": "unpause",
+        "label": "Unpause instance"
+      },
+      {
+        "id": "deactivate",
+        "label": "Deactivate instance"
+      },
+      {
+        "id": "reactivate",
+        "label": "Reactivate Instance"
+      }
+    ],
+    "timezone": [
+      "Pacific",
+      "Mountain",
+      "Central",
+      "Eastern"
+    ]
+  },
+  "screens": {
+    "home": {
+      "name": "Opening screen",
+      "layout": [
+        {
+          "picture": "weedy"
+        },
+        {
+          "text": "High {first_name}, I'm **Weedy**! I'm your personal assistant and my job is to help you keep your accounts up to date.",
+          "style": "body",
+          "align": "center"
+        },
+        {
+          "field": "option"
+        },
+        {
+          "field": "survey_case"
+        },
+        {
+          "field": "account"
+        }
+      ],
+      "fields": {
+        "option": {
+          "label": "What can I help you with?",
+          "type": "radio",
+          "required": true,
+          "options": "menu",
+          "default": "refresh"
+        },
+        "survey_case": {
+          "label": "Which internal handoff survey would you like to complete?",
+          "type": "dropdown",
+          "required": true,
+          "show_when": {
+            "field": "home.option",
+            "is": "handoff_survey"
+          },
+          "source": "handoffs"
+        },
+        "account": {
+          "label": "Account Selection",
+          "type": "account_lookup",
+          "required": true,
+          "placeholder": "Search Accounts...",
+          "show_when": {
+            "any": [
+              {
+                "field": "home.option",
+                "is": "log_activity"
+              },
+              {
+                "field": "home.option",
+                "is": "churn_notes"
+              },
+              {
+                "field": "home.option",
+                "is": "account"
+              },
+              {
+                "field": "home.option",
+                "is": "store_request"
+              }
+            ]
+          },
+          "source": "accounts"
+        }
+      },
+      "next": [
+        {
+          "to": "load_account"
+        }
+      ],
+      "group": "weedy",
+      "next_label": "Next"
+    },
+    "log_activity": {
+      "name": "Log Activity",
+      "layout": [
+        {
+          "text": "Log Activity",
+          "style": "title"
+        },
+        {
+          "field": "date"
+        },
+        {
+          "field": "type"
+        },
+        {
+          "field": "subtype_meeting"
+        },
+        {
+          "field": "subtype_call"
+        },
+        {
+          "field": "subtype_email"
+        },
+        {
+          "field": "create_contact"
+        },
+        {
+          "field": "related_contact"
+        },
+        {
+          "field": "link_call"
+        },
+        {
+          "field": "summary"
+        },
+        {
+          "field": "call"
+        },
+        {
+          "field": "upload"
+        }
+      ],
+      "fields": {
+        "date": {
+          "label": "Date",
+          "type": "date",
+          "required": true,
+          "default": "today"
+        },
+        "type": {
+          "label": "Type",
+          "type": "dropdown",
+          "required": true,
+          "options": "activity_type"
+        },
+        "subtype_meeting": {
+          "label": "Subtype",
+          "type": "dropdown",
+          "required": true,
+          "options": "subtype_meeting",
+          "show_when": {
+            "field": "log_activity.type",
+            "is": "Meeting"
+          }
+        },
+        "subtype_call": {
+          "label": "Subtype",
+          "type": "dropdown",
+          "required": true,
+          "options": "subtype_call",
+          "show_when": {
+            "field": "log_activity.type",
+            "is": "Call"
+          }
+        },
+        "subtype_email": {
+          "label": "Subtype",
+          "type": "dropdown",
+          "required": true,
+          "options": "subtype_email",
+          "show_when": {
+            "field": "log_activity.type",
+            "is": "Email"
+          }
+        },
+        "create_contact": {
+          "label": "Create Contact",
+          "type": "checkbox",
+          "default": false
+        },
+        "related_contact": {
+          "label": "Related Contact",
+          "type": "contact_lookup",
+          "required": true,
+          "show_when": {
+            "field": "log_activity.create_contact",
+            "is": false
+          },
+          "source": "contacts"
+        },
+        "link_call": {
+          "label": "Link Gong Call?",
+          "type": "dropdown",
+          "required": true,
+          "options": "yes_no"
+        },
+        "summary": {
+          "label": "Conversation Summary",
+          "type": "long_text",
+          "show_when": {
+            "field": "log_activity.link_call",
+            "is": "no"
+          }
+        },
+        "call": {
+          "label": "Gong Call",
+          "type": "call_lookup",
+          "show_when": {
+            "field": "log_activity.link_call",
+            "is": "yes"
+          },
+          "source": "calls"
+        },
+        "upload": {
+          "label": "Upload Related Files",
+          "type": "dropdown",
+          "required": true,
+          "options": "no_yes",
+          "default": "no"
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "log_activity.link_call",
+            "is": "yes"
+          },
+          "to": "load_call"
+        },
+        {
+          "to": "contact_check"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "recorded_call": {
+      "name": "Gong Call Information",
+      "layout": [
+        {
+          "text": "Gong Call Information",
+          "style": "title_plain"
+        },
+        {
+          "text": "Wrong gong call? Please hit previous to select a different call.",
+          "style": "small",
+          "align": "center"
+        },
+        {
+          "field": "brief"
+        },
+        {
+          "field": "highlights"
+        }
+      ],
+      "fields": {
+        "brief": {
+          "label": "Call Brief",
+          "type": "long_text",
+          "default": "call.brief"
+        },
+        "highlights": {
+          "label": "Call Highlights",
+          "type": "long_text",
+          "default": "call.highlights"
+        }
+      },
+      "next": [
+        {
+          "to": "join_call_notes"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "create_contact": {
+      "name": "Create Contact",
+      "layout": [
+        {
+          "text": "Create Contact",
+          "style": "title"
+        },
+        {
+          "field": "account"
+        },
+        {
+          "field": "first_name"
+        },
+        {
+          "field": "last_name"
+        },
+        {
+          "field": "email"
+        },
+        {
+          "field": "phone"
+        },
+        {
+          "field": "job_title"
+        },
+        {
+          "field": "source"
+        }
+      ],
+      "fields": {
+        "account": {
+          "label": "Contact Account",
+          "type": "account_lookup",
+          "required": true,
+          "source": "accounts"
+        },
+        "first_name": {
+          "label": "First Name",
+          "type": "text",
+          "required": true
+        },
+        "last_name": {
+          "label": "Last Name",
+          "type": "text",
+          "required": true
+        },
+        "email": {
+          "label": "Email",
+          "type": "text",
+          "required": true
+        },
+        "phone": {
+          "label": "Phone",
+          "type": "phone"
+        },
+        "job_title": {
+          "label": "Title",
+          "type": "text",
+          "required": true
+        },
+        "source": {
+          "label": "Source",
+          "type": "dropdown",
+          "options": "contact_source"
+        }
+      },
+      "next": [
+        {
+          "to": "find_contact"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "contact_exists": {
+      "name": "Contact Already Exists",
+      "layout": [
+        {
+          "text": "Contact Already Exists",
+          "style": "title"
+        },
+        {
+          "field": "account"
+        },
+        {
+          "field": "first_name"
+        },
+        {
+          "field": "last_name"
+        },
+        {
+          "field": "email"
+        },
+        {
+          "field": "phone"
+        },
+        {
+          "field": "job_title"
+        },
+        {
+          "field": "source"
+        }
+      ],
+      "fields": {
+        "account": {
+          "label": "Update Contact Account",
+          "type": "account_lookup",
+          "required": true,
+          "default": "match.account",
+          "source": "accounts"
+        },
+        "first_name": {
+          "label": "First Name",
+          "type": "text",
+          "required": true,
+          "default": "match.first_name"
+        },
+        "last_name": {
+          "label": "Last Name",
+          "type": "text",
+          "required": true,
+          "default": "match.last_name"
+        },
+        "email": {
+          "label": "Email",
+          "type": "text",
+          "required": true,
+          "default": "match.email"
+        },
+        "phone": {
+          "label": "Phone",
+          "type": "text",
+          "default": "match.phone"
+        },
+        "job_title": {
+          "label": "Title",
+          "type": "text",
+          "required": true,
+          "default": "match.job_title"
+        },
+        "source": {
+          "label": "Source",
+          "type": "dropdown",
+          "options": "contact_source",
+          "default": "match.source"
+        }
+      },
+      "next": [
+        {
+          "to": "save_existing_contact"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "lead_exists": {
+      "name": "Lead Already Exists",
+      "layout": [
+        {
+          "text": "Lead Already Exists",
+          "style": "title"
+        },
+        {
+          "text": "If you would like to convert this lead to a contact. Please go to the lead record and click the Convert button in the top right corner.",
+          "style": "small"
+        },
+        {
+          "text": "{lead_name}",
+          "style": "small"
+        }
+      ],
+      "fields": {},
+      "next": [],
+      "group": "weedy",
+      "has_back": true
+    },
+    "upload_files": {
+      "name": "Upload Related Files",
+      "layout": [
+        {
+          "text": "Log Activity",
+          "style": "title"
+        },
+        {
+          "field": "files"
+        }
+      ],
+      "fields": {
+        "files": {
+          "label": "Upload Related Files",
+          "type": "file_upload",
+          "help": "Accepted formats: .csv, .jpg, .png, .txt, .pdf"
+        }
+      },
+      "next": [
+        {
+          "to": "account_dates"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "activity_done": {
+      "name": "Activity logged",
+      "layout": [
+        {
+          "text": "Thank You! Activity has been logged",
+          "style": "title",
+          "align": "center"
+        },
+        {
+          "picture": "typing_cat"
+        }
+      ],
+      "fields": {},
+      "next": [
+        {
+          "to": "home"
+        }
+      ],
+      "group": "weedy",
+      "next_label": "Finish"
+    },
+    "handoff_survey": {
+      "name": "Internal Feedback Survey",
+      "layout": [
+        {
+          "text": "Internal Feedback Survey",
+          "style": "title"
+        },
+        {
+          "text": "IM: {implementation_manager}",
+          "style": "body"
+        },
+        {
+          "text": "CSM: {customer_success_manager}",
+          "style": "body"
+        },
+        {
+          "field": "rating"
+        },
+        {
+          "text": "What did {implementation_manager} do well?",
+          "style": "plain"
+        },
+        {
+          "field": "did_well"
+        },
+        {
+          "text": "What could {implementation_manager} have done better?",
+          "style": "plain"
+        },
+        {
+          "field": "could_improve"
+        }
+      ],
+      "fields": {
+        "rating": {
+          "label": "How successful was this handoff?",
+          "type": "dropdown",
+          "options": "one_to_five"
+        },
+        "did_well": {
+          "label": "Positive Feedback",
+          "type": "long_text",
+          "required": true
+        },
+        "could_improve": {
+          "label": "Negative Feedback",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "to": "save_survey"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "survey_done": {
+      "name": "Feedback logged",
+      "layout": [
+        {
+          "text": "Thank You! Feedback has been logged",
+          "style": "title",
+          "align": "center"
+        },
+        {
+          "picture": "thank_you"
+        }
+      ],
+      "fields": {},
+      "next": [
+        {
+          "to": "home"
+        }
+      ],
+      "group": "weedy",
+      "next_label": "Finish"
+    },
+    "reminder": {
+      "name": "Set Reminder",
+      "layout": [
+        {
+          "field": "date"
+        },
+        {
+          "field": "note"
+        }
+      ],
+      "fields": {
+        "date": {
+          "label": "Reminder Date",
+          "type": "date",
+          "required": true,
+          "check": {
+            "rule": "today_or_later",
+            "error": "Must be in the future"
+          }
+        },
+        "note": {
+          "label": "Reminder Note",
+          "type": "long_text",
+          "required": true
+        }
+      },
+      "next": [
+        {
+          "to": "save_reminder"
+        }
+      ],
+      "group": "weedy",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "reminder_done": {
+      "name": "Reminder set",
+      "layout": [
+        {
+          "text": "Thank You! Reminder has been set",
+          "style": "title",
+          "align": "center"
+        },
+        {
+          "picture": "noted"
+        }
+      ],
+      "fields": {},
+      "next": [
+        {
+          "to": "home"
+        }
+      ],
+      "group": "weedy",
+      "next_label": "Finish"
+    },
+    "churn_notes": {
+      "name": "Churn Information",
+      "layout": [
+        {
+          "text": "Churn Information",
+          "style": "title"
+        },
+        {
+          "text": "**Account:** {account_name}\n**Churn Risk:** {churn_risk}\n**Projected Churn Date:** {projected_churn_date}",
+          "style": "plain"
+        },
+        {
+          "field": "note"
+        }
+      ],
+      "fields": {
+        "note": {
+          "label": "Projected Churn Notes",
+          "type": "long_text",
+          "required": true,
+          "default": "account.churn_note"
+        }
+      },
+      "next": [
+        {
+          "to": "save_churn_note"
+        }
+      ],
+      "group": "retired",
+      "has_back": true,
+      "next_label": "Finish"
+    },
+    "churn_note_done": {
+      "name": "Churn note logged",
+      "layout": [
+        {
+          "text": "Thank You! Projected churn note has been logged",
+          "style": "title",
+          "align": "center"
+        },
+        {
+          "picture": "computer_kid"
+        }
+      ],
+      "fields": {},
+      "next": [
+        {
+          "to": "home"
+        }
+      ],
+      "group": "retired",
+      "next_label": "Finish"
+    },
+    "account_menu": {
+      "name": "Account Manager Options",
+      "layout": [
+        {
+          "text": "Treez Account Management",
+          "style": "title_green"
+        },
+        {
+          "field": "option"
+        }
+      ],
+      "fields": {
+        "option": {
+          "label": "Options",
+          "type": "radio",
+          "options": "account_menu"
+        }
+      },
+      "next": [
+        {
+          "when": {
+            "field": "account_menu.option",
+            "is": "projected_churn"
+          },
+          "to": "projected_churn"
+        },
+        {
+          "to": "account_other"
+        }
+      ],
+      "group": "helper",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "projected_churn": {
+      "name": "Projected Churn",
+      "layout": [
+        {
+          "text": "Tell us more about why {account_name} is thinking about leaving Treez",
+          "style": "title"
+        },
+        {
+          "field": "risk"
+        },
+        {
+          "field": "date_optional"
+        },
+        {
+          "field": "date_required"
+        },
+        {
+          "field": "stopped_date"
+        },
+        {
+          "field": "preventable"
+        },
+        {
+          "field": "churned_to"
+        },
+        {
+          "field": "reason"
+        },
+        {
+          "field": "reason_2"
+        },
+        {
+          "field": "reason_3"
+        },
+        {
+          "field": "notes"
+        },
+        {
+          "field": "call"
+        },
+        {
+          "field": "ticket"
+        },
+        {
+          "field": "choose_stores"
+        },
+        {
+          "field": "stores"
+        }
+      ],
+      "fields": {
+        "risk": {
+          "label": "Churn Risk",
+          "type": "dropdown",
+          "required": true,
+          "options": "churn_risk",
+          "default": "account.churn_risk"
+        },
+        "date_optional": {
+          "label": "Projected Churn Date",
+          "type": "date",
+          "default": "account.projected_churn_date",
+          "show_when": {
+            "field": "projected_churn.risk",
+            "in": [
+              "0 - No Risk",
+              "1 - Low Risk",
+              "2 - Med Risk"
+            ]
+          }
+        },
+        "date_required": {
+          "label": "Projected Churn Date",
+          "type": "date",
+          "required": true,
+          "default": "account.projected_churn_date",
+          "show_when": {
+            "field": "projected_churn.risk",
+            "in": [
+              "3 - High Risk",
+              "4 - Confirmed Churn"
+            ]
+          }
+        },
+        "stopped_date": {
+          "label": "Stopped Transacting Date",
+          "type": "date"
+        },
+        "preventable": {
+          "label": "Preventable?",
+          "type": "checkbox",
+          "default": false
+        },
+        "churned_to": {
+          "label": "Projected Churn To",
+          "type": "dropdown",
+          "required": true,
+          "options": "churned_to"
+        },
+        "reason": {
+          "label": "Primary Projected Churn Reason",
+          "type": "dropdown",
+          "required": true,
+          "options": "churn_reason"
+        },
+        "reason_2": {
+          "label": "Secondary Projected Churn Reason",
+          "type": "dropdown",
+          "options": "churn_reason"
+        },
+        "reason_3": {
+          "label": "Tertiary Projected Churn Reason",
+          "type": "dropdown",
+          "options": "churn_reason"
+        },
+        "notes": {
+          "label": "Projected Churn Notes",
+          "type": "long_text",
+          "required": true
+        },
+        "call": {
+          "label": "Churn Risk Related Gong",
+          "type": "text"
+        },
+        "ticket": {
+          "label": "Churn Risk Related Zendesk Ticket",
+          "type": "text"
+        },
+        "choose_stores": {
+          "label": "Choose Child Accounts",
+          "type": "radio",
+          "required": true,
+          "options": "yes_no",
+          "default": "no"
+        },
+        "stores": {
+          "label": "Accounts",
+          "type": "checkbox_list",
+          "show_when": {
+            "field": "projected_churn.choose_stores",
+            "is": "yes"
+          },
+          "source": "stores"
+        }
+      },
+      "next": [
+        {
+          "to": "save_projected_churn"
+        }
+      ],
+      "group": "helper",
+      "next_label": "Next"
+    },
+    "projected_churn_done": {
+      "name": "Thank You",
+      "layout": [
+        {
+          "text": "Thank you, your projected churn has been logged.",
+          "style": "body",
+          "align": "center"
+        }
+      ],
+      "fields": {},
+      "next": [
+        {
+          "to": "end"
+        }
+      ],
+      "group": "helper",
+      "next_label": "Finish"
+    },
+    "pick_subscription": {
+      "name": "Subscription Selection",
+      "layout": [
+        {
+          "text": "Subscription Selection",
+          "style": "title"
+        },
+        {
+          "field": "subscription"
+        }
+      ],
+      "fields": {
+        "subscription": {
+          "label": "Subscription cards",
+          "type": "card_pick_one",
+          "columns": [
+            "Treez URL",
+            "Implementation Status",
+            "Created Date"
+          ],
+          "source": "subscriptions",
+          "hide_label": true
+        }
+      },
+      "next": [
+        {
+          "to": "load_store"
+        }
+      ],
+      "group": "helper",
+      "has_back": true,
+      "next_label": "Next"
+    },
+    "store_request": {
+      "name": "Instance Management",
+      "layout": [
+        {
+          "text": "Instance Management",
+          "style": "title"
+        },
+        {
+          "field": "request"
+        },
+        {
+          "field": "due_date"
+        },
+        {
+          "field": "store_name"
+        },
+        {
+          "field": "store_address"
+        },
+        {
+          "field": "city"
+        },
+        {
+          "field": "state"
+        },
+        {
+          "field": "timezone"
+        },
+        {
+          "field": "shared_catalog"
+        },
+        {
+          "field": "shared_discounts"
+        },
+        {
+          "field": "notes"
+        },
+        {
+          "field": "reactivate_due_date"
+        },
+        {
+          "field": "old_address"
+        },
+        {
+          "field": "reactivate_notes"
+        }
+      ],
+      "fields": {
+        "request": {
+          "label": "Instance Request",
+          "type": "dropdown",
+          "required": true,
+          "options": "request_type"
+        },
+        "due_date": {
+          "label": "Due Date",
+          "type": "date",
+          "required": true,
+          "default": "today",
+          "show_when": {
+            "all": [
+              {
+                "field": "store_request.request",
+                "filled": true
+              },
+              {
+                "field": "store_request.request",
+                "is_not": "reactivate"
+              }
+            ]
+          }
+        },
+        "store_name": {
+          "label": "Account Name",
+          "type": "text",
+          "required": true,
+          "default": "store.name",
+          "show_when": {
+            "all": [
+              {
+                "field": "store_request.request",
+                "filled": true
+              },
+              {
+                "field": "store_request.request",
+                "is_not": "reactivate"
+              }
+            ]
+          }
+        },
+        "store_address": {
+          "label": "Treez URL",
+          "type": "text",
+          "required": true,
+          "default": "store.address",
+          "show_when": {
+            "all": [
+              {
+                "field": "store_request.request",
+                "filled": true
+              },
+              {
+                "field": "store_request.request",
+                "is_not": "reactivate"
+              }
+            ]
+          }
+        },
+        "city": {
+          "label": "City",
+          "type": "text",
+          "required": true,
+          "default": "account.city",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "state": {
+          "label": "State",
+          "type": "text",
+          "required": true,
+          "default": "account.state",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "timezone": {
+          "label": "Timezone",
+          "type": "dropdown",
+          "required": true,
+          "options": "timezone",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "shared_catalog": {
+          "label": "Central Catalog Enabled",
+          "type": "checkbox",
+          "default": false,
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "shared_discounts": {
+          "label": "Central Discounts Enabled",
+          "type": "checkbox",
+          "default": false,
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "notes": {
+          "label": "Additional Notes",
+          "type": "long_text",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "new"
+          }
+        },
+        "reactivate_due_date": {
+          "label": "Due Date",
+          "type": "date",
+          "required": true,
+          "show_when": {
+            "field": "store_request.request",
+            "is": "reactivate"
+          }
+        },
+        "old_address": {
+          "label": "Treez URL",
+          "type": "choice_lookup",
+          "required": true,
+          "show_when": {
+            "field": "store_request.request",
+            "is": "reactivate"
+          },
+          "source": "old_addresses"
+        },
+        "reactivate_notes": {
+          "label": "Additional Notes",
+          "type": "long_text",
+          "show_when": {
+            "field": "store_request.request",
+            "is": "reactivate"
+          }
+        }
+      },
+      "next": [
+        {
+          "to": "save_store_request"
+        }
+      ],
+      "group": "helper",
+      "has_back": true,
+      "next_label": "Next"
+    }
+  },
+  "steps": {
+    "start": {
+      "type": "load",
+      "next": [
+        {
+          "to": "home"
+        }
+      ]
+    },
+    "load_account": {
+      "type": "load",
+      "next": [
+        {
+          "to": "main_router"
+        }
+      ]
+    },
+    "main_router": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "home.option",
+            "is": "log_activity"
+          },
+          "to": "log_activity"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "churn_notes"
+          },
+          "to": "churn_notes"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "handoff_survey"
+          },
+          "to": "load_survey"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "reminder"
+          },
+          "to": "reminder"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "account"
+          },
+          "to": "account_menu"
+        },
+        {
+          "when": {
+            "field": "home.option",
+            "is": "store_request"
+          },
+          "to": "load_subscriptions"
+        },
+        {
+          "to": "end"
+        }
+      ]
+    },
+    "load_call": {
+      "type": "load",
+      "next": [
+        {
+          "to": "recorded_call"
+        }
+      ]
+    },
+    "join_call_notes": {
+      "type": "set",
+      "next": [
+        {
+          "to": "contact_check"
+        }
+      ]
+    },
+    "contact_check": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "log_activity.create_contact",
+            "is": true
+          },
+          "to": "create_contact"
+        },
+        {
+          "to": "save_activity"
+        }
+      ]
+    },
+    "find_contact": {
+      "type": "load",
+      "next": [
+        {
+          "to": "contact_match"
+        }
+      ]
+    },
+    "contact_match": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "match.contact",
+            "filled": true
+          },
+          "to": "contact_exists"
+        },
+        {
+          "when": {
+            "field": "match.lead",
+            "filled": true
+          },
+          "to": "lead_exists"
+        },
+        {
+          "to": "save_new_contact"
+        }
+      ]
+    },
+    "save_new_contact": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_activity"
+        }
+      ]
+    },
+    "save_existing_contact": {
+      "type": "save",
+      "next": [
+        {
+          "to": "save_activity"
+        }
+      ]
+    },
+    "save_activity": {
+      "type": "save",
+      "next": [
+        {
+          "to": "files_check"
+        }
+      ]
+    },
+    "files_check": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "field": "log_activity.upload",
+            "is": "yes"
+          },
+          "to": "upload_files"
+        },
+        {
+          "to": "account_dates"
+        }
+      ]
+    },
+    "account_dates": {
+      "type": "router",
+      "next": [
+        {
+          "when": {
+            "all": [
+              {
+                "field": "log_activity.type",
+                "is": "Meeting"
+              },
+              {
+                "field": "log_activity.subtype_meeting",
+                "is": "On-site Visit"
+              }
+            ]
+          },
+          "to": "save_visit_dates"
+        },
+        {
+          "when": {
+            "field": "log_activity.type",
+            "in": [
+              "Call",
+              "Meeting"
+            ]
+          },
+          "to": "save_check_in"
+        },
+        {
+          "to": "activity_done"
+        }
+      ]
+    },
+    "save_visit_dates": {
+      "type": "save",
+      "next": [
+        {
+          "to": "activity_done"
+        }
+      ]
+    },
+    "save_check_in": {
+      "type": "save",
+      "next": [
+        {
+          "to": "activity_done"
+        }
+      ]
+    },
+    "load_survey": {
+      "type": "load",
+      "next": [
+        {
+          "to": "handoff_survey"
+        }
+      ]
+    },
+    "save_survey": {
+      "type": "save",
+      "next": [
+        {
+          "to": "survey_done"
+        }
+      ]
+    },
+    "save_reminder": {
+      "type": "save",
+      "next": [
+        {
+          "to": "reminder_done"
+        }
+      ]
+    },
+    "save_churn_note": {
+      "type": "save",
+      "next": [
+        {
+          "to": "churn_note_done"
+        }
+      ]
+    },
+    "account_other": {
+      "type": "outside",
+      "next": [
+        {
+          "to": "end"
+        }
+      ]
+    },
+    "save_projected_churn": {
+      "type": "save",
+      "next": [
+        {
+          "to": "projected_churn_done"
+        }
+      ]
+    },
+    "load_subscriptions": {
+      "type": "load",
+      "next": [
+        {
+          "to": "pick_subscription"
+        }
+      ]
+    },
+    "load_store": {
+      "type": "load",
+      "next": [
+        {
+          "to": "store_request"
+        }
+      ]
+    },
+    "save_store_request": {
+      "type": "save",
+      "next": [
+        {
+          "to": "end"
+        }
+      ]
+    }
+  }
+}

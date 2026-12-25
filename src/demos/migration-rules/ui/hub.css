@@ -1,0 +1,96 @@
+.mh-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; min-height: 69px; padding: 12px 24px 12px 17px; border-bottom: 1px solid var(--k-line); background: var(--k-white); }
+.mh-head > span { font: 500 17px/24px var(--k-font); color: var(--k-ink); }
+.mh-head > div { display: flex; gap: 12px; }
+.mh-head .k-btn { min-height: 44px; font-size: 15px; letter-spacing: 0; }
+.mh-body { flex: 1; min-height: 0; padding: 24px 24px 24px 17px; background: #f7f7f7; color: var(--k-ink); font: 400 14px/20px var(--k-font); }
+.mh-body h1, .mh-body h2, .mh-body h3, .mh-body p, .mh-body dl, .mh-body dd { margin: 0; }
+.mh-body > .k-alert { margin-bottom: 16px; }
+.mh-card { padding: 24px; border: 1px solid var(--k-line); border-radius: 16px; background: var(--k-white); }
+.mh-card + .mh-card { margin-top: 16px; }
+
+.mh-who { display: flex; align-items: center; gap: 16px; }
+.mh-who span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--k-green-wash); color: var(--k-green-dark); font: 500 20px/20px var(--k-font); }
+.mh-who h1 { font: 500 23px/32px var(--k-font); }
+.mh-summary dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--k-line); }
+.mh-summary dl > div { display: grid; gap: 4px; align-content: start; }
+.mh-summary dl > div + div { padding-left: 24px; border-left: 1px solid var(--k-line); }
+.mh-summary dt { font: 500 11px/20px var(--k-font); color: var(--k-text); }
+.mh-summary dd { font: 500 23px/32px var(--k-font); }
+.mh-summary dd.is-orange { color: var(--k-warning); }
+
+.mh-tabs { display: flex; gap: 24px; margin: 20px 0; border-bottom: 1px solid var(--k-line); }
+.mh-tabs button { height: 48px; padding: 3px 0 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--k-green-dark); font: 500 14px/20px var(--k-font); cursor: pointer; }
+.mh-tabs [aria-current] { border-color: var(--k-green-dark); }
+
+.mh-card h2 { display: flex; align-items: flex-start; gap: 5px; margin-bottom: 20px; font: 500 17px/24px var(--k-font); }
+.mh-count { display: grid; place-items: center; min-width: 22px; height: 19px; margin-top: 5px; padding: 0 8px; border-radius: 8px; background: var(--k-field); font: 500 11px/16px var(--k-font); }
+.mh-sentence { color: var(--k-text); }
+.mh-empty { padding: 24px 16px; border-radius: 10px; background: #f7f7f7; text-align: center; }
+.mh-empty h3 { font: 500 14px/20px var(--k-font); }
+
+.mh-scroll { width: 100%; }
+.mh-scroll table { width: 100%; min-width: 900px; table-layout: fixed; border-collapse: collapse; }
+.mh-scroll th, .mh-scroll td { padding: 14px 16px; border-bottom: 1px solid var(--k-line); text-align: left; font-weight: 400; vertical-align: middle; }
+.mh-scroll :is(th, td):first-child { padding-left: 12px; }
+.mh-scroll thead th { background: var(--k-band); color: var(--k-text); font: 500 12px/20px var(--k-font); }
+.mh-scroll tbody th { font-weight: 500; }
+.mh-scroll .is-first { width: 18.4%; }
+.mh-scroll .is-status { width: 23.8%; }
+.mh-scroll .is-wide { width: 11.3%; }
+.mh-scroll .is-narrow { width: 9.9%; }
+.mh-scroll .is-date { width: 14.2%; }
+.mh-scroll .is-small { font-size: 12px; }
+.mh-scroll td.is-end { padding-block: 0; }
+.mh-scroll .k-btn--small { padding: 0 11px; letter-spacing: 0; }
+.mh-chip { display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--k-field); color: var(--k-text); font: 500 11px/20px var(--k-font); }
+.mh-note { display: block; margin-top: 6px; color: var(--k-text); font-size: 12px; line-height: 16px; }
+.mh-milestone { display: inline-flex; align-items: center; gap: 8px; color: var(--k-text); font: 400 12px/20px var(--k-font); white-space: nowrap; }
+.mh-milestone i { display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid #8c8c8c; border-radius: 50%; background: var(--k-white); }
+.mh-milestone .k-icon { font-size: 13px; color: var(--k-text); }
+.mh-milestone.is-done i { border-color: var(--k-green); background: var(--k-green); }
+.mh-milestone.is-done .k-icon { color: var(--k-green-dark); }
+.mh-milestone.is-current i { border-color: var(--k-green-dark); }
+.mh-milestone.is-current .k-icon { color: var(--k-green-dark); }
+
+@media (max-width: 1240px) {
+  .mh-scroll table { min-width: 850px; }
+  .mh-scroll .is-first { width: 16%; }
+  .mh-scroll .is-status { width: 17%; }
+  .mh-scroll :is(.is-wide, .is-narrow) { width: 13%; }
+  .mh-scroll .is-date { width: 13%; }
+  .mh-scroll :is(th, td) { padding-inline: 12px; }
+}
+
+@media (max-width: 1000px) {
+  .mh-scroll table { min-width: 720px; }
+  .mh-scroll .is-first { width: 16.5%; }
+  .mh-scroll .is-status { width: 16%; }
+  .mh-scroll :is(.is-wide, .is-narrow) { width: 13.5%; }
+  .mh-scroll .is-date { width: 11.5%; }
+  .mh-scroll :is(th, td) { padding-inline: 6px; }
+}
+
+@media (max-width: 900px) {
+  .mh-head { flex-wrap: wrap; padding-inline: 16px; }
+  .mh-body { padding: 12px; }
+  .mh-card { padding: 16px; }
+  .mh-summary dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .mh-summary dl > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .mh-scroll table { min-width: 0; }
+  .mh-scroll :is(table, tbody, tr, td, tbody th) { display: block; }
+  .mh-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mh-scroll tr { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--k-line); border-radius: 12px; }
+  .mh-scroll tr + tr { margin-top: 8px; }
+  .mh-scroll tbody :is(th, td) { padding: 0; border: 0; }
+  .mh-scroll td[data-label] { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mh-scroll td[data-label]::before { content: attr(data-label); color: var(--k-text); font-size: 12px; line-height: 20px; }
+  .mh-scroll td[data-label="Status"] { flex-wrap: wrap; }
+  .mh-note { flex: 1 1 100%; margin: 0; }
+  .mh-scroll td.is-end:empty { display: none; }
+}
+@media (max-width: 640px) {
+  .mh-head { gap: 8px; }
+  .mh-head > div { flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+  .mh-head .k-btn { flex: 1 1 auto; padding-inline: 10px; font-size: 14px; }
+  .mh-scroll .k-btn--small { min-height: 44px; }
+}

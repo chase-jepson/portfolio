@@ -1,0 +1,472 @@
+---
+import { icon, tile } from '../../demos/salesforce/icons';
+import { play, worldBefore } from '../../demos/weedy/engine/replay';
+import { implementation } from '../../demos/weedy/implementation/role';
+import { PATHS } from '../../demos/weedy/ui/scenarios';
+import { summarize } from '../../demos/weedy/ui/summary';
+
+const KICKOFF = 'P01';
+const CASE = 'WD-01';
+const { logic, labelFor, startWorld } = implementation;
+const before = worldBefore(PATHS, KICKOFF, startWorld(), logic);
+const after = play(PATHS[KICKOFF]!, before, logic).world;
+const { all, changes, emails } = summarize(before, after, labelFor);
+
+const answers = Object.keys(PATHS[KICKOFF]!.answers.find(({ screen }) => screen === 'kickoff')!.values).length;
+
+const NOTE = 'Kickoff done.';
+const boxes = all
+  .filter(({ kind, field }) => kind !== 'email' && field !== 'status')
+  .map(({ label, value }) => ({ label, value: value.startsWith(NOTE) ? NOTE : value }));
+const store = String(before.records[CASE]!.store);
+const paths = [
+  { side: 'was', steps: [true, 'Assigned', 'Kickoff', 'Live'] },
+  { side: 'now', steps: [true, true, 'Kickoff', 'Live'] },
+];
+---
+
+<div class="weedy">
+  <div class="page">
+    <div class="case">
+      <span set:html={tile('case').markup} />
+      <b>{store}</b>
+    </div>
+    <div class="path">
+      {
+        paths.map(({ side, steps }) => (
+          <div class:list={['steps', side]}>
+            {steps.map((step, i) => (
+              <span class:list={['step', { done: step === true, current: step !== true && steps[i - 1] === true }]}>
+                {step === true ? <span class="tick" set:html={icon('check', 14).markup} /> : step}
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="boxes">
+      {
+        boxes.map(({ label, value }, i) => (
+          <p class="box" style={`--i:${i + 1}`}>
+            {label}
+            <b class="value">{value}</b>
+          </p>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="panel">
+    <p class="head"><span set:html={icon('leaf', 16).markup} />Weedy</p>
+    <p class="hello">High, I’m <b>Weedy</b>!</p>
+    <p class="label">Activity Note <span>{answers} of {answers}</span></p>
+    <p class="input"><span class="typed">{NOTE}</span></p>
+    <span class="next">Next</span>
+  </div>
+
+  <div class="bar">
+    <span class="tab"><span class="leaf" set:html={icon('leaf', 20).markup} />Weedy</span>
+    <span class="count">
+      <span class="reel"><span class="strip" style={`--changes:${changes}`}>{Array.from({ length: changes + 1 }, (_, n) => <i>{n}</i>)}</span></span>
+      changes<span class="mail">, {emails} email</span>
+    </span>
+  </div>
+</div>
+
+<style>
+  .weedy {
+    --sf-page: #b0c4de;
+    --sf-ink: #181818;
+    --sf-label: #444;
+    --sf-line: #c9c9c9;
+    --sf-box-line: #747474;
+    --sf-gray: #f3f3f3;
+    --sf-link: #0176d3;
+    --sf-link-deep: #014486;
+    --sf-done: #3ba755;
+    --sf-lit: #faffbd;
+    --sf-accent: #6baa32;
+
+    position: relative;
+    height: 100%;
+    background: var(--sf-page);
+    color: var(--sf-ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  p {
+    margin: 0;
+  }
+  b {
+    font-weight: 700;
+  }
+  .weedy :global(.sf-icon) {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .page {
+    display: grid;
+    grid-template-rows: 32px 34px minmax(0, 1fr);
+    height: 182px;
+    padding: 0 10px 8px;
+  }
+  .case,
+  .path {
+    margin: 0 -10px;
+    padding: 0 12px;
+    background: #fff;
+  }
+  .case {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 4px;
+    font-size: 15px;
+  }
+  .case :global(.sf-tile) {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: #d9a400;
+    color: #fff;
+  }
+  .path {
+    display: grid;
+    align-items: center;
+  }
+  .steps {
+    grid-area: 1 / 1;
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .step {
+    display: grid;
+    flex: 2 1 0;
+    place-items: center;
+    height: 24px;
+    margin-left: -7px;
+    padding-left: 6px;
+    background: #e5e5e5;
+    font-size: 12px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+  }
+  .step:first-child {
+    margin-left: 0;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+  }
+  .done {
+    flex-grow: 1;
+    background: var(--sf-done);
+    color: #032d10;
+  }
+  .current {
+    flex-grow: 3;
+    background: var(--sf-link-deep);
+    color: #fff;
+  }
+  .steps.was {
+    visibility: hidden;
+  }
+
+  .boxes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 4px;
+    padding-top: 8px;
+  }
+  .box {
+    display: grid;
+    align-content: center;
+    padding: 0 8px;
+    border-radius: 4px;
+    background: var(--sf-lit);
+    color: var(--sf-label);
+    font-size: 11px;
+    line-height: 13px;
+  }
+  .value {
+    color: var(--sf-ink);
+    font-size: 13px;
+    line-height: 15px;
+  }
+
+  .bar {
+    position: absolute;
+    inset: 182px 0 0;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    background: #fff;
+    box-shadow: 0 -2px 2px rgb(0 0 0 / 0.16);
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 14px;
+    background: rgb(1 118 211 / 0.1);
+    box-shadow: inset 0 -3px var(--sf-accent);
+  }
+  .leaf {
+    color: var(--sf-accent);
+  }
+  .count {
+    display: flex;
+    align-items: center;
+    padding-right: 14px;
+    font-weight: 700;
+  }
+  .mail {
+    white-space: pre;
+  }
+  .reel {
+    width: 1.1ch;
+    margin-right: 0.3em;
+    height: 16px;
+    overflow: hidden;
+  }
+  .strip {
+    display: block;
+    --pose: translateY(calc(var(--changes) * -16px));
+    transform: var(--pose);
+  }
+  .strip i {
+    display: block;
+    font-style: normal;
+  }
+  .panel {
+    position: absolute;
+    top: 36px;
+    left: 10px;
+    width: min(300px, 100% - 20px);
+    height: 146px;
+    border: 1px solid var(--sf-line);
+    border-radius: 4px 4px 0 0;
+    background: #fff;
+    box-shadow: 0 0 6px rgb(0 0 0 / 0.3);
+    visibility: hidden;
+  }
+  .panel > * {
+    margin-inline: 14px;
+  }
+  .panel .head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    margin: 0;
+    padding: 0 13px;
+    border-bottom: 1px solid var(--sf-accent);
+  }
+  .hello {
+    padding: 5px 0 1px;
+    color: #404040;
+    font-size: 19px;
+    line-height: 24px;
+    text-align: center;
+  }
+  .hello b {
+    color: var(--sf-accent);
+  }
+  .label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--sf-label);
+    font-size: 12px;
+  }
+  .input {
+    height: 30px;
+    margin-top: 3px;
+    padding: 0 11px;
+    border: 1px solid var(--sf-box-line);
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 28px;
+  }
+  .typed {
+    display: inline-block;
+    clip-path: inset(0 var(--wipe) 0 0);
+  }
+  .next {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    padding: 4px 16px;
+    border-radius: 4px;
+    background: var(--sf-link);
+    color: #fff;
+  }
+
+  @container (min-width: 480px) {
+    .boxes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .box {
+      padding: 0 11px;
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .value {
+      font-size: 15px;
+      line-height: 19px;
+    }
+  }
+  @container (max-width: 299.98px) {
+    .step {
+      font-size: 11px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel {
+      transform: var(--pose);
+      animation:
+        weedy-panel var(--loop) ease-in-out var(--loops),
+        weedy-over var(--loop) step-end var(--loops);
+    }
+    .typed {
+      animation: weedy-type var(--loop) steps(13) var(--loops);
+    }
+    .next {
+      animation: weedy-press var(--loop) step-end var(--loops);
+    }
+    .steps.was {
+      animation: weedy-was var(--loop) step-end var(--loops);
+    }
+    .steps.now {
+      animation: weedy-now var(--loop) step-end var(--loops);
+    }
+    .box {
+      animation: weedy-lit var(--loop) step-end calc(var(--i) * 0.2s) var(--loops) backwards;
+    }
+    .value {
+      transform: var(--pose);
+      animation:
+        weedy-now var(--loop) step-end calc(var(--i) * 0.2s) var(--loops) backwards,
+        weedy-land var(--loop) ease-out calc(var(--i) * 0.2s) var(--loops) backwards;
+    }
+    .strip {
+      animation: weedy-count var(--loop) var(--loops);
+    }
+    .mail {
+      animation: weedy-mail var(--loop) step-end var(--loops);
+    }
+  }
+  @keyframes weedy-panel {
+    0% {
+      --pose: translateY(148px);
+    }
+    4%,
+    21% {
+      --pose: translateY(0);
+    }
+    25%,
+    99% {
+      --pose: translateY(148px);
+    }
+    100% {
+      --pose: scale(1);
+    }
+  }
+  @keyframes weedy-over {
+    0% {
+      visibility: visible;
+    }
+    25%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes weedy-type {
+    0%,
+    7% {
+      --wipe: 100%;
+    }
+    17%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+  @keyframes weedy-press {
+    0% {
+      background: var(--sf-link);
+    }
+    19%,
+    100% {
+      background: var(--sf-link-deep);
+    }
+  }
+  @keyframes weedy-was {
+    0% {
+      visibility: visible;
+    }
+    27%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes weedy-now {
+    0% {
+      visibility: hidden;
+    }
+    27%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes weedy-lit {
+    0% {
+      background: #fff;
+    }
+    27%,
+    100% {
+      background: var(--sf-lit);
+    }
+  }
+  @keyframes weedy-land {
+    0%,
+    27% {
+      --pose: translateY(5px);
+    }
+    30%,
+    100% {
+      --pose: translateY(0);
+    }
+  }
+  @keyframes weedy-count {
+    0%,
+    26.9% {
+      --pose: translateY(0);
+    }
+    27% {
+      --pose: translateY(-16px);
+      animation-timing-function: steps(6);
+    }
+    42%,
+    100% {
+      --pose: translateY(calc(var(--changes) * -16px));
+    }
+  }
+  @keyframes weedy-mail {
+    0% {
+      visibility: hidden;
+    }
+    46%,
+    100% {
+      visibility: visible;
+    }
+  }
+</style>

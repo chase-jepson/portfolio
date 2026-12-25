@@ -1,0 +1,190 @@
+{
+  "global": [
+    {
+      "id": "G1",
+      "title": "An accessory is not cannabis",
+      "when": [
+        {
+          "field": "sourceCategory",
+          "op": "equals",
+          "value": "Accessories"
+        }
+      ],
+      "then": {
+        "category": "Merch",
+        "subCategory": "Accessory"
+      }
+    },
+    {
+      "id": "G2",
+      "title": "A drink needs two signals",
+      "when": [
+        {
+          "field": "name",
+          "op": "contains",
+          "value": "seltzer, soda, lemonade, punch"
+        },
+        {
+          "field": "name",
+          "op": "contains",
+          "value": "fl oz, 355ml, 12oz can"
+        }
+      ],
+      "then": {
+        "category": "Beverage",
+        "subCategory": "Drink"
+      }
+    },
+    {
+      "id": "G3",
+      "title": "AIO means all-in-one vape",
+      "when": [
+        {
+          "field": "sourceCategory",
+          "op": "equals",
+          "value": "Concentrates"
+        },
+        {
+          "field": "name",
+          "op": "contains",
+          "value": "aio, all in one, all-in-one"
+        }
+      ],
+      "then": {
+        "category": "Cartridge",
+        "subCategory": "All-In-One"
+      }
+    }
+  ],
+  "dipped": {
+    "id": "R1",
+    "title": "Dipped or infused twigs",
+    "when": [
+      {
+        "field": "sourceCategory",
+        "op": "equals",
+        "value": "Buds"
+      },
+      {
+        "field": "name",
+        "op": "contains",
+        "value": "twig"
+      },
+      {
+        "field": "name",
+        "op": "notContains",
+        "value": "twiggy"
+      },
+      {
+        "field": "name",
+        "op": "contains",
+        "value": "infused, dipped"
+      }
+    ],
+    "then": {
+      "category": "Preroll",
+      "subCategory": "Infused"
+    }
+  },
+  "twigs": {
+    "id": "R2",
+    "title": "Twigs are pre-rolls",
+    "when": [
+      {
+        "field": "sourceCategory",
+        "op": "equals",
+        "value": "Buds"
+      },
+      {
+        "field": "name",
+        "op": "contains",
+        "value": "twig"
+      },
+      {
+        "field": "name",
+        "op": "notContains",
+        "value": "twiggy"
+      }
+    ],
+    "then": {
+      "category": "Preroll",
+      "subCategory": "Flower"
+    }
+  },
+  "loose": {
+    "id": "R3",
+    "title": "Loose flower is bulk",
+    "when": [
+      {
+        "field": "sourceCategory",
+        "op": "equals",
+        "value": "Buds"
+      },
+      {
+        "field": "name",
+        "op": "contains",
+        "value": "loose, by the gram"
+      }
+    ],
+    "then": {
+      "category": "Flower",
+      "subCategory": "Bulk Flower"
+    }
+  },
+  "liveResin": {
+    "id": "R4",
+    "title": "Group by extraction method",
+    "when": [
+      {
+        "field": "sourceCategory",
+        "op": "equals",
+        "value": "Concentrates"
+      },
+      {
+        "field": "name",
+        "op": "contains",
+        "value": "live resin"
+      },
+      {
+        "field": "name",
+        "op": "contains",
+        "value": "diamonds"
+      }
+    ],
+    "then": {
+      "category": "Extract",
+      "subCategory": "Live Resin"
+    }
+  },
+  "firstTry": {
+    "id": "DRAFT",
+    "title": "First try: twigs are pre-rolls",
+    "when": [
+      {
+        "field": "sourceCategory",
+        "op": "equals",
+        "value": "Buds"
+      },
+      {
+        "field": "name",
+        "op": "contains",
+        "value": "twig"
+      }
+    ],
+    "then": {
+      "category": "Preroll",
+      "subCategory": "Flower"
+    }
+  },
+  "noBulk": {
+    "when": {
+      "category": "Flower",
+      "subCategory": "Bulk Flower"
+    },
+    "then": {
+      "category": "Flower",
+      "subCategory": "Pre-Pack"
+    },
+    "note": "Your rule set Flower / Bulk Flower. This state does not allow it, so the row imports as Flower / Pre-Pack."
+  }
+}

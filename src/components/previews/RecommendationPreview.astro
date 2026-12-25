@@ -1,0 +1,402 @@
+---
+import { productOf } from '../../demos/recommendation-prototype/data';
+import { priceNow } from '../../demos/recommendation-prototype/engine/profile';
+import { boardOf, startFor, toggleSwitch } from '../../demos/recommendation-prototype/state';
+import { productSketch } from '../../demos/recommendation-prototype/view-board';
+
+const SHOWN = 2;
+const SHORT: Partial<Record<string, string>> = { 'Replenishment Due': 'Restock' };
+const jordan = startFor('jordan');
+
+const cardsOf = (state: typeof jordan) => {
+  const { slots } = boardOf(state);
+  const cards = slots.slice(0, SHOWN).map(({ lane, pick }) => {
+    const product = productOf(pick.id);
+    return { lane, name: product.name, price: priceNow(product), regular: product.price, sketch: productSketch(product) };
+  });
+  return { count: slots.length, cards };
+};
+const boards = [
+  { name: 'off', ...cardsOf(toggleSwitch(jordan, 'guardrails')) },
+  { name: 'on', ...cardsOf(jordan) },
+];
+---
+
+<div class="register">
+  <div class="rules">
+    <b class="shopper">Jordan</b>
+    <span class="says">has never vaped.</span>
+    <span class="rule"><i class="switch"></i>Guardrails</span>
+  </div>
+  <div class="board">
+    <p class="tab">
+      Suggestions <span class="count">{boards.map(({ name, count }) => <span class={name}>{count}</span>)}</span>
+    </p>
+    {
+      boards.map(({ name, cards }) => (
+        <div class:list={['cards', name]}>
+          {cards.map(({ lane, name: product, price, regular, sketch }, index) => (
+            <div class="card" style={`--index:${index}`}>
+              <p class="name">{product}</p>
+              <div class="picture" set:html={sketch} />
+              <div class="facts">
+                <span class:list={['lane', { sale: lane === 'On Sale' }]}>{SHORT[lane] ?? lane}</span>
+                <span class="price">
+                  ${price} {price < regular && <s>${regular}</s>}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .register {
+    --k-green: #a9e079;
+    --k-green-soft: #dbf5b3;
+    --k-green-link: #3e7a18;
+    --k-ink: #0f1709;
+    --k-line: #e6e6e6;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+  }
+
+  .rules {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    height: 48px;
+    padding: 0 14px;
+  }
+  .shopper,
+  .rule {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid var(--ink);
+    border-radius: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 400;
+  }
+  .rule {
+    gap: 7px;
+    margin-left: auto;
+    padding: 0 11px 0 6px;
+    border-color: var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .switch {
+    position: relative;
+    width: 32px;
+    height: 18px;
+    border-radius: 9px;
+    background: var(--k-green);
+  }
+  .switch::before {
+    --pose: translateX(14px);
+
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--k-ink);
+    content: '';
+    transform: var(--pose);
+  }
+  .says {
+    font-size: 15px;
+  }
+
+  .board {
+    position: relative;
+    flex: 1;
+    margin: 0 14px;
+    border: 1px solid #cfc6b8;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    background: #fff;
+    color: #56585a;
+    font-family: Roboto, Arial, sans-serif;
+    overflow: hidden;
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--k-line);
+    color: var(--k-green-link);
+    font-weight: 500;
+  }
+  .count {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--k-green-soft);
+    font-size: 12px;
+  }
+  .count > * {
+    grid-area: 1 / 1;
+  }
+  .cards {
+    position: absolute;
+    inset: 32px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 11px 12px 0;
+  }
+  .card {
+    display: grid;
+    grid-template: 'name name' 30px 'picture facts' 1fr / 84px minmax(0, 1fr);
+    gap: 0 12px;
+    height: 150px;
+    padding: 0 10px;
+    border: 1px solid #dadada;
+    border-radius: 13px;
+    box-shadow: 0 2px 8px #2d2d2d1a;
+  }
+  .off .card {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .name {
+    grid-area: name;
+    align-self: center;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+  }
+  .picture {
+    grid-area: picture;
+    display: grid;
+    place-items: center;
+    height: 70px;
+    border: 1px solid #dadada;
+    border-radius: 10px;
+    background: #f5f5f5;
+  }
+  .picture :global(svg) {
+    width: 38px;
+    height: 38px;
+  }
+  .picture :global(path) {
+    fill: none;
+    stroke: #888;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  .facts {
+    grid-area: facts;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 8px;
+  }
+  .lane {
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: #e5f1df;
+    color: #3f7620;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .lane.sale {
+    background: #fdf0cf;
+    color: #7a5b12;
+  }
+  .price {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .price s {
+    color: #b23a3a;
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .off {
+    visibility: hidden;
+  }
+
+  @container (max-width: 519.98px) {
+    .card {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 0 9px;
+      padding: 0 9px;
+    }
+    .picture {
+      height: 62px;
+    }
+    .picture :global(svg) {
+      width: 30px;
+      height: 30px;
+    }
+    .price {
+      font-size: 15px;
+    }
+  }
+  @container (max-width: 359.98px) {
+    .rules,
+    .cards {
+      padding-inline: 10px;
+    }
+    .rules {
+      gap: 6px;
+    }
+    .says {
+      font-size: 13px;
+    }
+    .shopper {
+      padding-inline: 9px;
+    }
+    .rule {
+      gap: 5px;
+      padding-right: 8px;
+    }
+    .board {
+      margin-inline: 8px;
+    }
+    .cards {
+      gap: 8px;
+    }
+    .card {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'name' 'facts';
+    }
+    .picture {
+      display: none;
+    }
+    .name {
+      font-size: 13px;
+    }
+  }
+
+  @container (max-width: 299.98px) {
+    .rules {
+      gap: 5px;
+      padding-inline: 8px;
+      font-size: 12px;
+    }
+    .says {
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .off {
+      animation: register-off var(--loop) step-end var(--loops);
+    }
+    .on {
+      animation: register-on var(--loop) step-end var(--loops);
+    }
+    .off .card {
+      transform: var(--pose);
+      animation: register-drop var(--loop) ease-in calc(var(--index) * 0.08s) var(--loops) backwards;
+    }
+    .on .card {
+      transform: var(--pose);
+      animation: register-rise var(--loop) ease-out calc(var(--index) * 0.12s) var(--loops) backwards;
+    }
+    .switch {
+      animation: register-switch var(--loop) var(--loops);
+    }
+    .switch::before {
+      animation: register-knob var(--loop) var(--loops);
+    }
+    .rule {
+      animation: register-rule var(--loop) step-end var(--loops);
+    }
+  }
+  @keyframes register-off {
+    0% {
+      visibility: visible;
+    }
+    29%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes register-on {
+    0% {
+      visibility: hidden;
+    }
+    29%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes register-drop {
+    0%,
+    24% {
+      --pose: translateY(0);
+    }
+    28%,
+    100% {
+      --pose: translateY(150px);
+    }
+  }
+  @keyframes register-rise {
+    0%,
+    29% {
+      --pose: translateY(150px);
+    }
+    35%,
+    100% {
+      --pose: translateY(0);
+    }
+  }
+  @keyframes register-switch {
+    0%,
+    22% {
+      background: #d5cec3;
+    }
+    25%,
+    100% {
+      background: var(--k-green);
+    }
+  }
+  @keyframes register-knob {
+    0%,
+    22% {
+      --pose: translateX(0);
+    }
+    25%,
+    100% {
+      transform: translateX(14px);
+    }
+  }
+  @keyframes register-rule {
+    0% {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    24%,
+    100% {
+      border-color: var(--rule);
+      color: var(--ink);
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+@layer kit {
+.k-toast { position: fixed; inset: auto auto 24px 50%; z-index: 20; display: flex; align-items: center; gap: 8px; min-height: 48px; max-width: min(560px, calc(100vw - 32px)); padding: 6px 8px 6px 16px; border: 0; border-radius: 8px; transform: translateX(-50%); background: var(--k-bar-black); box-shadow: var(--k-shadow-panel); color: var(--k-white); font: 400 14px/20px var(--k-font); letter-spacing: var(--k-track-table); }
+.k-toast p { margin: 0; padding: 8px 8px 8px 0; }
+.k-toast .k-icon { color: var(--k-white); }
+.k-toast .k-icon-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.k-toast :focus-visible { outline-color: var(--k-green); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .k-toast { animation: k-toast-in 0.2s ease-out; }
+}
+@keyframes k-toast-in { from { opacity: 0; } }
+
+@media (max-width: 640px) {
+  .k-toast { inset: auto 16px 16px; transform: none; max-width: none; justify-content: space-between; }
+}
+}

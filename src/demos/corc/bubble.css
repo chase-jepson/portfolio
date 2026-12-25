@@ -1,0 +1,101 @@
+.bubble {
+  position: absolute;
+  padding: 12px;
+  overflow-y: auto;
+  border: 1px solid rgb(248 231 202 / 0.24);
+  border-radius: 12px;
+  background: #3a2f28;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  color: var(--corc-text);
+  font-size: 13px;
+  line-height: 18px;
+  cursor: default;
+}
+
+.bubble > .question:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--corc-text);
+  outline-offset: 5px;
+}
+
+.bubble button {
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.bubble .title {
+  font-weight: 600;
+}
+
+.questions {
+  margin: 8px 0 9px;
+}
+
+.bubble .questions button {
+  display: block;
+  width: 100%;
+  padding-block: 5px;
+  line-height: 18px;
+  text-align: left;
+}
+
+.questions button + button {
+  margin-top: 5px;
+}
+
+.bubble .small {
+  color: #cdbf9f;
+  font-size: 11px;
+  line-height: 15px;
+  text-wrap: pretty;
+}
+
+.bubble .reply:not(:empty) {
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+
+.question[data-kind='thinking'] .reply {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #cdbf9f;
+}
+
+.question[data-kind='thinking'] .reply::before {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgb(248 231 202 / 0.25);
+  border-top-color: var(--corc-text);
+  border-radius: 50%;
+  content: '';
+}
+
+.bubble .again {
+  margin: 10px 0 8px;
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubble {
+    animation: bubble-in 200ms ease-out;
+  }
+
+  .question[data-kind='thinking'] .reply::before {
+    animation: turn 900ms linear infinite;
+  }
+}

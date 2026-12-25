@@ -1,0 +1,83 @@
+.f { box-sizing: border-box; color: var(--f-ink); font: 400 16px/24px var(--f-font); --f-font: ui-sans-serif, system-ui, sans-serif; }
+.f *, .f *::before { box-sizing: border-box; }
+:where(.f) :where(h2, h3, h4, h5, p, ul) { margin: 0; padding: 0; }
+.f.pc-page { display: grid; background: #fff; }
+.f button, .f input, .f textarea { font-family: inherit; letter-spacing: inherit; }
+.f button { cursor: pointer; }
+.f button:disabled { cursor: default; }
+.f :focus-visible { outline: 2px solid var(--f-ring, var(--f-main)); outline-offset: 2px; }
+.f-icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.f-export { --f-ink: #282c34; --f-muted: #6b7280; --f-main: #287e48; --f-pale: #ecf9f0; --f-line: #e5e7eb; --f-corner: 4px; --f-font: Inter, system-ui, sans-serif; }
+.f-log { --f-ink: #020817; --f-muted: #64748b; --f-main: #407811; --f-pale: #eaf0e6; --f-line: #e2e8f0; --f-corner: 6px; }
+.f-drawer { --f-ink: #020817; --f-muted: #4b5563; --f-main: #a9e079; --f-ring: #3e7a18; --f-line: #e5e7eb; --f-corner: 6px; --f-font: Roboto, "Roboto Fallback", Arial, sans-serif; }
+
+.f-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 8px 16px; border: 0; border-radius: var(--f-corner); background: var(--f-main); color: #fff; font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.f-button:hover { background: color-mix(in srgb, var(--f-main), #000 12%); }
+.f-button:disabled { opacity: 0.5; }
+.f-button--outline { border: 1px solid var(--f-line); background: #fff; color: var(--f-ink); }
+.f-button--outline:hover { background: #f3f4f6; }
+.f-button--plain { background: transparent; color: var(--f-ink); }
+.f-button--plain:hover { background: #f3f4f6; }
+.f-button--small { height: 36px; padding: 0 12px; }
+
+.f-check { position: relative; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; cursor: pointer; }
+.f-check input { appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border: 1px solid var(--f-box, var(--f-main)); border-radius: var(--f-check-corner, 2px); background: #fff; cursor: inherit; }
+.f-check input:checked { background: var(--f-box, var(--f-main)); }
+.f-check > .f-icon { position: absolute; left: 1px; color: #fff; visibility: hidden; pointer-events: none; }
+.f-check input:checked + .f-icon { visibility: visible; }
+
+.f-pick { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 40px; padding: 8px 12px; border: 1px solid var(--f-line); border-radius: var(--f-corner); background: #fff; color: inherit; font-size: 14px; line-height: 20px; text-align: left; }
+.f-pick > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-pick > .f-icon { opacity: 0.5; }
+.k-menu > .f-option { gap: 8px; min-height: 32px; padding: 6px 8px 6px 12px; font-size: 14px; line-height: 20px; letter-spacing: 0; }
+.k-menu > .f-option .f-icon { visibility: hidden; }
+.k-menu > .f-option[aria-selected="true"] { background: #f3f4f6; }
+.k-menu > .f-option[aria-selected="true"] .f-icon { visibility: visible; }
+
+.f-close { position: absolute; top: 16px; right: 16px; z-index: 3; display: grid; place-items: center; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 2px; background: none; color: inherit; opacity: 0.7; }
+.f-close:hover { opacity: 1; }
+.f-close::after { content: ""; position: absolute; inset: -14px; }
+
+.f-top { grid-area: top; display: flex; align-items: center; min-width: 0; border-bottom: 1px solid var(--f-line); background: #fff; }
+.f-wordmark { flex: none; font-weight: 700; }
+.f-tabs { display: flex; min-width: 0; overflow: hidden; color: var(--f-muted); font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.f-top__end { display: flex; align-items: center; flex: none; margin-left: auto; }
+.f-face { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; }
+.f-rail { grid-area: rail; display: flex; flex-direction: column; justify-content: space-between; align-items: center; border-right: 1px solid var(--f-line); color: var(--f-muted); }
+.f-rail span { display: grid; place-items: center; }
+.f-main { grid-area: main; min-width: 0; overflow: auto; outline-offset: -2px; }
+
+.f-search { position: relative; display: block; flex: none; }
+.f-search .f-icon { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); color: var(--f-muted); }
+.f-search input { width: 100%; border: 1px solid var(--f-line); border-radius: var(--f-corner); background: #fff; color: inherit; font-size: 14px; line-height: 20px; }
+.f-search input::placeholder { color: var(--f-muted); opacity: 1; }
+.f-filters { display: flex; flex-wrap: wrap; }
+.f-filter { display: inline-flex; align-items: center; flex: none; border: 1px solid var(--f-line); background: #fff; color: var(--f-ink); font-size: 14px; line-height: 20px; white-space: nowrap; }
+.f-filter:hover { background: #f3f4f6; }
+
+.f-scroll { overflow-x: auto; }
+.f-table { width: 100%; border-collapse: collapse; text-align: left; }
+.f-table th { color: var(--f-muted); font-size: 14px; line-height: 20px; white-space: nowrap; }
+.f-arrow { position: relative; display: grid; place-items: center; padding: 0; border: 0; background: none; color: inherit; }
+.f-arrow::after { content: ""; position: absolute; inset: -12px; }
+.f-table small { display: block; color: var(--f-muted); font-size: 12px; line-height: 18px; }
+.f-pager { display: flex; align-items: center; }
+
+.f-window, .f-sheet { background: #fff; }
+.f-window { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+.f-sheet { max-width: 100%; border-left: 1px solid var(--f-line); }
+
+@media (max-width: 760px) {
+  .f.pc-page { grid-template: "top" auto "main" minmax(0, 1fr) / minmax(0, 1fr); }
+  .f-rail, .f-side, .f-tabs, .f-org, .f-help, .f-more, .f-face { display: none; }
+  .f-button, .f-pick, .f-filter { min-height: 44px; }
+  .f-search input { min-height: 44px; font-size: 16px; }
+  .f-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .f-pager { flex-wrap: wrap; }
+  .f-pager button { min-width: 44px; min-height: 44px; }
+  .f-check { min-height: 44px; }
+  .k-menu > .f-option { min-height: 44px; }
+  .f-pick { padding: 8px 8px 8px 10px; }
+  .f-close { top: 14px; right: 14px; }
+}

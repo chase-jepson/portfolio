@@ -1,0 +1,174 @@
+---
+import '../css/base.css';
+import '../css/buttons.css';
+import '../css/cards.css';
+import '../css/categories.css';
+import '../css/checks.css';
+import '../css/chips.css';
+import '../css/drawer.css';
+import '../css/editor.css';
+import '../css/fields.css';
+import '../css/filters.css';
+import '../css/help.css';
+import '../css/overlay.css';
+import '../css/panel.css';
+import '../css/rules.css';
+import '../css/stores.css';
+import '../css/walk.css';
+import { CategoryBeverage, CategoryCartridge, CategoryFlower, CategoryMisc, CategoryPreroll, CategoryTincture, CategoryTopical, DrawingPage, DrawingPlay, DrawingPointer, DrawingX } from '../drawings';
+import { IconAdd, IconApparel, IconArrowDropUp, IconCheck, IconChevronLeft, IconChevronRight, IconClose, IconCookie, IconDelete, IconExpandMore, IconHive, IconHorizontalRule, IconLanguage, IconMedication, IconMoreVert, IconUpload, IconVerified } from '../icons';
+---
+
+<section id="stores" class="g-sec">
+<h2>The store table on the migration pages</h2>
+<div class="g-stage"><table class="k-stores"><thead><tr><th scope="col"><input type="checkbox" aria-label="Select all stores"></th><th scope="col">Store</th><th scope="col" style="width:22.5%">Status</th></tr>
+</thead><tbody><tr><td><input type="checkbox" aria-label="Select Ferry Lane" checked></td><td><b>Wickerby - Ferry Lane</b>ferry-lane</td><td><span class="k-ready">Ready</span></td></tr>
+<tr><td><input type="checkbox" aria-label="Select Lookout Road"></td><td><b>Wickerby - Lookout Road</b>lookout-road</td><td><span class="k-ready">Ready</span></td></tr>
+</tbody></table>
+</div>
+</section>
+<section id="categories" class="g-sec">
+<h2>Categories</h2>
+<div class="g-stage"><div class="k-cats" role="group" aria-label="Category"><button type="button" class="k-cat" aria-pressed="true"><span class="k-cat__icon"><IconLanguage /></span><span class="k-cat__name">Global</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><CategoryBeverage /></span><span class="k-cat__name">Beverage</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><CategoryCartridge /></span><span class="k-cat__name">Cartridge</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><IconVerified /></span><span class="k-cat__name">CBD</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><IconCookie /></span><span class="k-cat__name">Edible</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><IconHive /></span><span class="k-cat__name">Extract</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><CategoryFlower /></span><span class="k-cat__name">Flower</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><IconApparel /></span><span class="k-cat__name">Merch</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><CategoryMisc /></span><span class="k-cat__name">Misc</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><IconVerified /></span><span class="k-cat__name">Non-inv</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><IconMedication /></span><span class="k-cat__name">Pill</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><CategoryPreroll /></span><span class="k-cat__name">Preroll</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><CategoryTincture /></span><span class="k-cat__name">Tincture</span></button>
+<button type="button" class="k-cat" aria-pressed="false"><span class="k-cat__icon"><CategoryTopical /></span><span class="k-cat__name">Topical</span></button>
+</div>
+</div>
+<div class="g-stage"><div class="k-card k-card--12 names"><div class="names-top"><h3>Category Names</h3><p>Give each category the name your shoppers know. The new name shows in your menus and reports.</p><div class="names-filters"><button type="button" class="k-filter k-filter--32" aria-haspopup="listbox"><span class="k-count">1</span><span>Status</span><IconExpandMore /></button>
+<button type="button" class="k-applied" aria-label="Remove filter: Active"><span>Active</span><IconClose /></button>
+</div>
+</div>
+<div class="k-names__head"><span>Category</span><span>Display name</span></div>
+<div class="k-names__group">Cannabis</div>
+<div class="k-names__row"><button type="button" class="k-icon-btn" aria-label="More actions for Beverage"><IconMoreVert /></button>
+<div class="k-names__cat"><span class="k-names__icon"><CategoryBeverage /></span><b>Beverage</b><span>6 products</span></div>
+<input class="k-names__input" aria-label="Display name for Beverage" value="Drinks"></div>
+<div class="k-names__row"><button type="button" class="k-icon-btn" aria-label="More actions for Edible"><IconMoreVert /></button>
+<div class="k-names__cat"><span class="k-names__icon"><IconCookie class="names-ic" /></span><b>Edible</b><span>10 products</span></div>
+<input class="k-names__input" aria-label="Display name for Edible" value="Edible"></div>
+<div class="k-names__row"><button type="button" class="k-icon-btn" aria-label="More actions for Flower"><IconMoreVert /></button>
+<div class="k-names__cat"><span class="k-names__icon"><CategoryFlower /></span><b>Flower</b><span>12 products</span></div>
+<input class="k-names__input" aria-label="Display name for Flower" value="Flower"></div>
+</div>
+</div>
+</section>
+<section id="rules" class="g-sec">
+<h2>Rule rows</h2>
+<div class="g-stage"><p class="k-rule-title">Included Product Rules</p><p class="k-rule-note" style="margin:10px 0 16px">A product has to match every rule. One value in a rule is enough.</p><div class="k-rule"><div class="k-field"><select id="r1" disabled><option>Brand</option></select><label for="r1">Filter</label></div>
+<div class="k-multi k-multi--outlined"><span class="k-token"><span>LITTLE COMET</span><button type="button" aria-label="Remove LITTLE COMET"><IconClose /></button>
+</span><span class="k-token"><span>NIGHT MARKET</span><button type="button" aria-label="Remove NIGHT MARKET"><IconClose /></button>
+</span><input id="r1-v" type="text" aria-label="Values for the included rule"></div>
+<button type="button" class="k-icon-btn k-icon-btn--36" aria-label="Delete this rule"><IconDelete /></button>
+</div>
+<div style="margin:16px 0 28px"><button type="button" class="k-btn k-btn--text"><IconAdd />Additional Filter</button>
+</div>
+<p class="k-rule-title">Excluded Product Rules</p><p class="k-rule-note" style="margin:10px 0 16px">A product that matches any of these stays out.</p><div class="k-rule"><div class="k-field is-empty"><select id="r2"><option></option></select><label for="r2">Filter</label></div>
+<div class="k-multi k-multi--outlined"><input id="r2-v" type="text" aria-label="Values for the excluded rule"></div>
+<button type="button" class="k-icon-btn k-icon-btn--36" aria-label="Delete this rule" disabled><IconDelete /></button>
+</div>
+<div style="margin-top:16px"><button type="button" class="k-btn k-btn--text k-btn--danger"><IconAdd />Additional Filter</button>
+</div>
+</div>
+</section>
+<section id="editor" class="g-sec">
+<h2>Discount editor</h2>
+<div class="g-stage g-stage--flush"><div class="k-editor-bar">Edit Discount</div>
+<div class="editor"><button type="button" class="k-btn k-btn--text editor-close"><IconChevronLeft />Close</button>
+<h3 class="k-editor-title"><IconHorizontalRule />Flower Friday 20%</h3><div class="editor-body"><ol class="k-path"><li class="is-now"><button type="button" aria-current="step">Discount Details</button>
+</li>
+<li><button type="button">Select Product Collections</button>
+</li>
+<li><button type="button">Select Stores</button>
+</li>
+<li><button type="button" class="is-hover">Schedule Discount</button>
+</li>
+<li><button type="button">Set Conditions</button>
+</li>
+</ol>
+<div class="k-card editor-card"><h4 class="k-h-panel">Discount Details</h4><div class="stack-16"><div class="k-field"><input id="e-title" type="text" placeholder=" " value="Flower Friday 20%"><label for="e-title">Discount Title *</label></div>
+<div class="k-field"><input id="e-disp" type="text" placeholder=" " value="20% off sealed flower, every Friday"><label for="e-disp">Display Title</label></div>
+<div class="k-field"><textarea id="e-desc" placeholder=" " style="height:75px"></textarea><label for="e-desc">Description</label></div>
+<div class="editor-upload"><button type="button" class="k-upload" style="max-width:414px"><span class="k-upload__dot"><IconUpload /></span><span class="k-upload__name">Choose file</span><span class="k-upload__note">Max file size 10 MB.</span></button>
+</div>
+<div class="editor-switch"><span id="e-only">Display Image Only</span><input type="checkbox" class="k-switch" role="switch" aria-labelledby="e-only"></div>
+<div class="editor-boxes"><label class="k-option"><input type="checkbox" class="k-box" checked>Online store</label><label class="k-option"><input type="checkbox" class="k-box" checked>Register</label><label class="k-option"><input type="checkbox" class="k-box">Menu board</label></div>
+</div>
+</div>
+</div>
+<div class="editor-foot"><button type="button" class="k-btn k-btn--text">Done Editing</button>
+<button type="button" class="k-btn">Next</button>
+</div>
+</div>
+</div>
+</section>
+<section id="help" class="g-sec">
+<h2>Help overlays</h2>
+<div class="g-stage g-stage--center k-dim"><div class="k-help" role="region" aria-label="Help menu">
+  <button type="button" class="k-x" aria-label="Close"><DrawingX /></button>
+  <h3>Welcome to Catalog</h3>
+  <p>This page has every guide, video, and article about the catalog. For the rest of the app, select the All Resources button.</p>
+  <p><b>Pick the way you like to learn:</b></p>
+  <ul class="k-help__key" role="list"><li><DrawingPointer />Walk me through it</li>
+<li><DrawingPlay />Show me a video</li>
+<li><DrawingPage />Let me read about it</li>
+</ul>
+  <table><thead><tr><th scope="col">Task</th><th scope="col">Guide</th><th scope="col">Video</th><th scope="col">Article</th></tr>
+</thead><tbody>
+  <tr><td>Catalog overview</td><td><button type="button" class="k-help__go" aria-label="Guide: Catalog overview"><DrawingPointer /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Video: Catalog overview"><DrawingPlay /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Article: Catalog overview"><DrawingPage /></button>
+</td></tr>
+<tr><td>Add a product</td><td><button type="button" class="k-help__go" aria-label="Guide: Add a product"><DrawingPointer /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Video: Add a product"><DrawingPlay /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Article: Add a product"><DrawingPage /></button>
+</td></tr>
+<tr><td>Edit a product</td><td><button type="button" class="k-help__go" aria-label="Guide: Edit a product"><DrawingPointer /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Video: Edit a product"><DrawingPlay /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Article: Edit a product"><DrawingPage /></button>
+</td></tr>
+<tr><td>Deactivate a product</td><td><button type="button" class="k-help__go" aria-label="Guide: Deactivate a product"><DrawingPointer /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Video: Deactivate a product"><DrawingPlay /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Article: Deactivate a product"><DrawingPage /></button>
+</td></tr>
+<tr><td>Reactivate a product</td><td><button type="button" class="k-help__go" aria-label="Guide: Reactivate a product"><DrawingPointer /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Video: Reactivate a product"><DrawingPlay /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Article: Reactivate a product"><DrawingPage /></button>
+</td></tr>
+<tr><td>Change a price</td><td><button type="button" class="k-help__go" aria-label="Guide: Change a price"><DrawingPointer /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Video: Change a price"><DrawingPlay /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Article: Change a price"><DrawingPage /></button>
+</td></tr>
+<tr><td>Make an automated collection</td><td><button type="button" class="k-help__go" aria-label="Guide: Make an automated collection"><DrawingPointer /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Video: Make an automated collection"><DrawingPlay /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Article: Make an automated collection"><DrawingPage /></button>
+</td></tr>
+<tr><td>Make a manual collection</td><td><button type="button" class="k-help__go" aria-label="Guide: Make a manual collection"><DrawingPointer /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Video: Make a manual collection"><DrawingPlay /></button>
+</td><td><button type="button" class="k-help__go" aria-label="Article: Make a manual collection"><DrawingPage /></button>
+</td></tr>
+  </tbody></table>
+  <button type="button" class="k-overlay-btn k-overlay-btn--outline k-help__all">All Resources</button>
+</div>
+</div>
+<div class="g-stage g-stage--right k-dim"><div class="k-walk" role="region" aria-label="Start a walkthrough"><p>Do you want to start the <b>Add a price tier</b> guide? It takes a minute.</p><div class="k-walk__buttons"><button type="button" class="k-overlay-btn">Proceed</button>
+<button type="button" class="k-overlay-btn k-overlay-btn--outline">Cancel</button>
+</div>
+</div>
+</div>
+<div class="g-stage g-stage--right k-dim"><div class="tip-row"><div class="k-tip" role="region" aria-label="Walkthrough, step 1"><button type="button" class="k-x" aria-label="Close the guide"><DrawingX /></button>
+<p>These are your price tiers. A tier makes each gram cheaper as shoppers buy more. Select <b>Add Price Tier</b> to begin.</p></div>
+<span class="k-spotlight"><button type="button" class="k-btn k-btn--short">Add Price Tier</button>
+</span></div>
+</div>
+</section>

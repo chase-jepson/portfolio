@@ -1,0 +1,31 @@
+---
+import { site } from '../../data/site';
+---
+
+{site.intro.map((paragraph) => <p class="lede">{paragraph}</p>)}
+<div class="links">
+  <a class="tap" href={site.linkedin} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="tap" href={site.github} target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+</div>
+
+<style>
+  .lede {
+    max-width: 480px;
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: 16px;
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .links > a:not(:hover) {
+    text-decoration: none;
+  }
+</style>

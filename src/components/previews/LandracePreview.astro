@@ -1,0 +1,658 @@
+---
+import market from '../../demos/landrace/fixture/market.json';
+import { SOURCE_LABELS, type MarketFixture } from '../../demos/landrace/fixture/types';
+import { competitorsOf, rankSentence, signed, standingOf } from '../../demos/landrace/report/lib/derive';
+import { formatUnitPrice } from '../../demos/landrace/report/lib/format';
+import { formatScore, type DimensionKey } from '../../demos/landrace/report/lib/report';
+import { buildReport } from '../../demos/landrace/score/build-report';
+import { REPORT_NOW } from '../../demos/landrace/score/constants';
+import { buildScrapePayload } from '../../demos/landrace/score/scrape-payload';
+
+const STORE = 'store-01';
+const FIRST_MENU = 5;
+const ROWS = 5;
+const SHORT_LABELS: Record<DimensionKey, string> = {
+  menu_details: 'Details',
+  descriptions_and_photos: 'Descriptions',
+  menu_prices: 'Pricing',
+  menu_breadth: 'Breadth',
+  menu_freshness: 'Freshness',
+};
+const EXTRA: DimensionKey[] = ['menu_details', 'menu_freshness'];
+
+const report = buildReport(market as MarketFixture, STORE, new Date(REPORT_NOW));
+const { homeName, competitors } = buildScrapePayload(market as MarketFixture, STORE);
+const products = (menus: typeof competitors) =>
+  menus.reduce((sum, { totalProducts }) => sum + totalProducts, 0);
+
+const score = report.overall_score;
+const median = report.cohort_median ?? score;
+const best = Math.max(...competitorsOf(report.leaderboard).map((row) => row.overall_score ?? 0));
+const storeCount = report.leaderboard.length;
+const rank = report.rank ?? storeCount;
+const isTied = standingOf(report.leaderboard, rank).tied > 0;
+const dimensions = report.dimensions.map(({ key, home_score, cohort_median }) => ({
+  name: SHORT_LABELS[key!],
+  isExtra: EXTRA.includes(key!),
+  score: home_score ?? 0,
+  median: cohort_median ?? 0,
+}));
+const read = competitors.slice(0, FIRST_MENU);
+const menus = competitors.slice(FIRST_MENU);
+---
+
+<div class="landrace">
+  <div class="report">
+    <p class="done">
+      <b>✓</b> Read {competitors.length} menus <span class="wide">near {homeName}</span> ·{' '}
+      {products(competitors)} products
+    </p>
+    <div class="score-row">
+      <span class="score" style={`--from:0;--to:${formatScore(score)}`}></span>
+      <span class="delta">{signed(score - median)}<span class="wide"> vs nearby median</span></span>
+      <span class="rank">{rankSentence(rank, storeCount, isTied)}</span>
+    </div>
+    <div class="gauge" style={`--score:${score}%;--median:${median}%;--best:${best}%`}>
+      <i class="fill"></i>
+      <i class="tick"></i>
+      <i class="tick best"></i>
+      <span class="invented">Invented data</span>
+      <span class="mark">median {formatScore(median)}</span>
+      <span class="mark best">best nearby {formatScore(best)}</span>
+    </div>
+    <div class="dimensions">
+      {
+        dimensions.map(({ name, isExtra, score, median }, index) => (
+          <div class:list={['dimension', { extra: isExtra }]} style={`--index:${index}`}>
+            <span>{name}</span>
+            <b>{formatScore(score)}</b>
+            <div class="gauge" style={`--score:${score}%;--median:${median}%`}>
+              <i class="fill" />
+              <i class="tick" />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="scan">
+    <p class="store">{homeName}</p>
+    <p class="status">
+      <span>
+        Reading menu{' '}
+        <span class="menu" style={`--from:${FIRST_MENU + 1};--to:${competitors.length}`}></span>{' '}
+        of {competitors.length}
+      </span>
+      <span>
+        <b class="read" style={`--from:${products(read)};--to:${products(competitors)}`}></b>{' '}
+        <span class="roomy">products </span>read
+      </span>
+    </p>
+    <div class="progress"></div>
+    <div class="menus">
+      {
+        menus.map(({ name, source, totalProducts, sampleRows }, index) => (
+          <div class="tile" style={`--index:${index}`}>
+            <p class="name">{name}</p>
+            <p class="meta">
+              <span>{SOURCE_LABELS[source]}</span>
+              <span class="reads">
+                <span class="waiting">waiting</span>
+                <span class="count">{totalProducts} ✓</span>
+              </span>
+            </p>
+            <div class="rows">
+              <ul>
+                {sampleRows.slice(0, ROWS).map((row) => (
+                  <li>
+                    <span>{row.name}</span>
+                    <b>{row.price === null ? 'no price' : formatUnitPrice(row.price)}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  @property --landrace-score {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --landrace-menu {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --landrace-read {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .landrace {
+    --bg-base: #0d0f17;
+    --bg-elevated: #131720;
+    --surface-1: #21242c;
+    --border: rgba(255, 255, 255, 0.06);
+    --border-active: rgba(255, 255, 255, 0.12);
+    --text-primary: #f1f3f8;
+    --text-secondary: #8890a5;
+    --mint: #4dffbb;
+    --mint-glow: rgba(77, 255, 187, 0.25);
+
+    position: relative;
+    height: 100%;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  p,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .report,
+  .scan {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 13px 20px 0;
+  }
+
+  .done {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .done b {
+    color: var(--mint);
+    font-weight: 400;
+  }
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    margin-top: 7px;
+  }
+  .score {
+    --landrace-score: var(--to);
+
+    width: 2ch;
+    counter-reset: score var(--landrace-score);
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 44px;
+  }
+  .score::before {
+    content: counter(score);
+  }
+  .delta {
+    align-self: flex-end;
+    padding-bottom: 7px;
+    color: var(--mint);
+    font-weight: 500;
+    line-height: 18px;
+  }
+  .rank {
+    margin-left: auto;
+    padding: 5px 12px;
+    border: 1px solid var(--mint);
+    border-radius: 10px;
+    background: var(--mint-glow);
+    color: var(--mint);
+    font-weight: 700;
+  }
+  .gauge {
+    position: relative;
+    height: 8px;
+    margin: 8px 0 38px;
+    border-radius: 99px;
+    background: var(--surface-1);
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px 0 0 99px;
+    background: linear-gradient(90deg, rgb(136 144 165 / 0.4) var(--median), var(--mint) 0);
+    clip-path: inset(0 calc(100% - var(--score)) 0 0);
+  }
+  .tick {
+    position: absolute;
+    top: -4px;
+    left: var(--median);
+    width: 1px;
+    height: 16px;
+    background: var(--text-secondary);
+  }
+  .tick.best {
+    left: var(--best);
+    width: 2px;
+    background: var(--mint);
+  }
+  .mark {
+    position: absolute;
+    top: 14px;
+    left: var(--median);
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 14px;
+    transform: translateX(-50%);
+  }
+  .invented {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 14px;
+  }
+  .mark.best {
+    top: 28px;
+    left: clamp(0px, var(--best), 100% - 44px);
+    color: var(--mint);
+  }
+  .dimensions {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 8px;
+  }
+  .dimension {
+    padding: 7px 7px 10px 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-elevated);
+  }
+  .dimension span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 14px;
+  }
+  .dimension b {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+  .dimension .gauge {
+    height: 4px;
+    margin: 5px 0 0;
+  }
+  .dimension .tick {
+    top: -2px;
+    height: 8px;
+  }
+
+  .scan {
+    padding-inline: 20px 0;
+    background: var(--bg-base);
+    visibility: hidden;
+  }
+  .store {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 22px;
+  }
+  .status {
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 20px 5px 0;
+    color: var(--text-secondary);
+  }
+  .menu {
+    --landrace-menu: var(--to);
+
+    counter-reset: menu var(--landrace-menu);
+  }
+  .menu::after {
+    content: counter(menu, two-digits);
+  }
+  .read {
+    --landrace-read: var(--to);
+
+    counter-reset: read var(--landrace-read);
+    color: var(--mint);
+    font-weight: 600;
+  }
+  .read::before {
+    content: counter(read);
+  }
+  .progress {
+    flex: none;
+    height: 4px;
+    margin-right: 20px;
+    border-radius: 99px;
+    background: var(--surface-1);
+    overflow: hidden;
+  }
+  .progress::before {
+    display: block;
+    height: 100%;
+    background: var(--mint);
+    content: '';
+    transform-origin: left;
+  }
+  .menus {
+    display: grid;
+    flex: 1;
+    grid-auto-columns: 152px;
+    grid-auto-flow: column;
+    gap: 10px;
+    min-height: 0;
+    margin-top: 12px;
+  }
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 8px 10px 0;
+    border: 1px solid var(--border-active);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: var(--bg-elevated);
+  }
+  .tile::after {
+    position: absolute;
+    inset: -1px -1px 0;
+    border: 1px solid var(--mint);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    content: '';
+    opacity: 0;
+  }
+  .name {
+    overflow: hidden;
+    font-weight: 600;
+    line-height: 16px;
+    text-overflow: ellipsis;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .reads {
+    display: grid;
+    text-align: right;
+  }
+  .reads > * {
+    grid-area: 1 / 1;
+  }
+  .waiting {
+    opacity: 0;
+  }
+  .count {
+    color: var(--mint);
+  }
+  .rows {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 18px;
+  }
+  li span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  li b {
+    color: var(--text-primary);
+    font-weight: 400;
+  }
+
+  @container (min-width: 600px) {
+    .report > .gauge {
+      margin-bottom: 30px;
+    }
+    .mark.best {
+      top: 14px;
+    }
+  }
+  @container (max-width: 489.98px) {
+    .extra {
+      display: none;
+    }
+    .rank {
+      padding-inline: 9px;
+      font-size: 12px;
+    }
+  }
+  @container (max-width: 439.98px) {
+    .report {
+      padding-inline: 14px;
+    }
+    .wide {
+      display: none;
+    }
+    .scan {
+      padding-left: 14px;
+    }
+    .status,
+    .progress {
+      margin-right: 14px;
+    }
+  }
+  @container (max-width: 319.98px) {
+    .roomy,
+    .delta {
+      display: none;
+    }
+    .dimension {
+      padding-inline: 5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scan {
+      animation: landrace-scan var(--loop) step-end var(--loops);
+    }
+    .menu {
+      animation: landrace-menu var(--loop) linear var(--loops);
+    }
+    .read {
+      animation: landrace-read var(--loop) linear var(--loops);
+    }
+    .progress::before {
+      animation: landrace-progress var(--loop) linear var(--loops);
+    }
+    .tile::after,
+    .waiting,
+    .count,
+    ul {
+      --delay: calc(var(--index) * 0.24s - 1.2s);
+    }
+    .tile::after {
+      animation: landrace-reading var(--loop) var(--delay) steps(1) var(--loops);
+    }
+    .waiting {
+      animation: landrace-waiting var(--loop) var(--delay) steps(1) var(--loops);
+    }
+    .count {
+      animation: landrace-count var(--loop) var(--delay) steps(1) var(--loops);
+    }
+    ul {
+      animation: landrace-rows var(--loop) var(--delay) linear var(--loops);
+    }
+    .done {
+      animation: landrace-done var(--loop) ease-out var(--loops);
+    }
+    .score {
+      animation: landrace-score var(--loop) var(--loops);
+    }
+    .report > .gauge > .fill {
+      animation: landrace-fill var(--loop) var(--loops);
+    }
+    .delta,
+    .mark,
+    .report > .gauge > .tick {
+      animation: landrace-marks var(--loop) var(--loops);
+    }
+    .rank {
+      opacity: var(--fade);
+      transform: var(--pose);
+      animation: landrace-rank var(--loop) var(--loops);
+    }
+    .dimension .fill {
+      animation: landrace-fill var(--loop) calc(var(--index) * 0.1s) var(--loops);
+    }
+  }
+  @keyframes landrace-scan {
+    0% {
+      visibility: visible;
+    }
+    20%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes landrace-menu {
+    0% {
+      --landrace-menu: var(--from);
+    }
+    12%,
+    100% {
+      --landrace-menu: var(--to);
+    }
+  }
+  @keyframes landrace-read {
+    0% {
+      --landrace-read: var(--from);
+    }
+    17%,
+    100% {
+      --landrace-read: var(--to);
+    }
+  }
+  @keyframes landrace-progress {
+    0% {
+      transform: scaleX(0.5);
+    }
+    17%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes landrace-reading {
+    0% {
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    19%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes landrace-waiting {
+    0% {
+      opacity: 1;
+    }
+    15%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes landrace-count {
+    0% {
+      opacity: 0;
+    }
+    19%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes landrace-rows {
+    0%,
+    15% {
+      transform: translateY(100%);
+      animation-timing-function: steps(5);
+    }
+    19%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes landrace-done {
+    0%,
+    20% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    24%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes landrace-score {
+    0%,
+    22% {
+      --landrace-score: var(--from);
+    }
+    35%,
+    100% {
+      --landrace-score: var(--to);
+    }
+  }
+  @keyframes landrace-fill {
+    0%,
+    22% {
+      clip-path: inset(0 100% 0 0);
+    }
+    35%,
+    100% {
+      clip-path: inset(0 calc(100% - var(--score)) 0 0);
+    }
+  }
+  @keyframes landrace-marks {
+    0%,
+    33% {
+      opacity: 0;
+    }
+    37%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes landrace-rank {
+    0%,
+    36% {
+      --fade: 0;
+      --pose: scale(0.8);
+    }
+    39% {
+      --fade: 1;
+      --pose: scale(1.06);
+    }
+    42%,
+    100% {
+      --pose: scale(1);
+    }
+  }
+</style>

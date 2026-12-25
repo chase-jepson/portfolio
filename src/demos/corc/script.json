@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "durationMs": 45000,
+  "accounts": {
+    "Claude · Personal": { "fiveHourPct": 42, "weekPct": 31, "resetMin": 130 },
+    "Claude · Work": { "fiveHourPct": 20, "weekPct": 12, "resetMin": 200 },
+    "Codex · Personal": { "fiveHourPct": 35, "weekPct": 28, "resetMin": 95 }
+  },
+  "panes": [
+    {
+      "id": "a", "provider": "claude", "label": "tidy-date-parser", "account": "Claude · Personal", "ctxPct": 57,
+      "startLines": ["$ pnpm test parser", "12 passed, 2 failed", "Fixing ISO week parsing"],
+      "stages": [
+        {
+          "handoff": [
+            "Goal: Make the date parser accept ISO week dates.",
+            "Done: Ran the parser tests. 12 pass, 2 fail.",
+            "Next: Add the ISO week format, then fix the tests.",
+            "Open question: Should invalid dates throw or return null?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3200, "type": "line", "text": "Edit: handle ISO week dates", "stage": 1 },
+            { "afterMs": 4500, "type": "ctx", "delta": 3 },
+            { "afterMs": 5500, "type": "line", "text": "Fixing the leap-year cases" },
+            { "afterMs": 7500, "type": "ctx", "delta": 3 },
+            { "afterMs": 8500, "type": "line", "text": "14 passed, 0 failed", "stage": 2 },
+            { "afterMs": 10500, "type": "message", "id": "m3", "to": "c", "body": "Leap-year cases fixed. Add a line to the notes.", "ackLine": "Added the parser fix to the notes", "stage": 3 },
+            { "afterMs": 13000, "type": "status", "status": "idle" }
+          ]
+        },
+        {
+          "handoff": [
+            "Goal: Make the date parser accept ISO week dates.",
+            "Done: Added the week format. 12 of 14 tests pass.",
+            "Next: Fix the two failing leap-year cases.",
+            "Open question: Should invalid dates throw or return null?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3200, "type": "line", "text": "Resuming: fix leap-year cases" },
+            { "afterMs": 5500, "type": "ctx", "delta": 3 },
+            { "afterMs": 6500, "type": "line", "text": "14 passed, 0 failed", "stage": 2 },
+            { "afterMs": 8500, "type": "message", "id": "m3", "to": "c", "body": "Leap-year cases fixed. Add a line to the notes.", "ackLine": "Added the parser fix to the notes", "stage": 3 },
+            { "afterMs": 12500, "type": "status", "status": "idle" }
+          ]
+        },
+        {
+          "handoff": [
+            "Goal: Make the date parser accept ISO week dates.",
+            "Done: Added the week format. All 14 tests pass.",
+            "Next: Tell the release notes session.",
+            "Open question: Should invalid dates throw or return null?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3200, "type": "line", "text": "Telling the release notes session" },
+            { "afterMs": 3800, "type": "ctx", "delta": 2 },
+            { "afterMs": 4200, "type": "message", "id": "m3", "to": "c", "body": "Leap-year cases fixed. Add a line to the notes.", "ackLine": "Added the parser fix to the notes", "stage": 3 },
+            { "afterMs": 7000, "type": "status", "status": "idle" }
+          ]
+        },
+        {
+          "handoff": [
+            "Goal: Make the date parser accept ISO week dates.",
+            "Done: Added the week format. All 14 tests pass.",
+            "Next: Nothing left. Ready for a new task.",
+            "Open question: Should invalid dates throw or return null?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3400, "type": "line", "text": "Checked the work: all tests pass" },
+            { "afterMs": 3800, "type": "ctx", "delta": 2 },
+            { "afterMs": 5200, "type": "line", "text": "Ready for a new task" },
+            { "afterMs": 6000, "type": "status", "status": "idle" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b", "provider": "codex", "label": "write-parser-tests", "account": "Codex · Personal", "ctxPct": 31,
+      "startLines": ["Reading test helpers", "Planning 14 test cases"]
+    },
+    {
+      "id": "c", "provider": "claude", "label": "draft-release-notes", "account": "Claude · Work", "ctxPct": 38,
+      "startLines": ["Listing commits since the last tag", "Grouping by type"],
+      "stages": [
+        {
+          "handoff": [
+            "Goal: Draft release notes for version 2.4.",
+            "Done: Listed 31 commits since the last tag.",
+            "Next: Group them by type, then write the sections.",
+            "Open question: Keep the changelog in one file or split by area?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3200, "type": "line", "text": "Grouping 31 commits by type" },
+            { "afterMs": 4400, "type": "ctx", "delta": 2 },
+            { "afterMs": 5800, "type": "line", "text": "Writing the Fixes section", "stage": 1 },
+            { "afterMs": 7600, "type": "ctx", "delta": 3 },
+            { "afterMs": 9000, "type": "line", "text": "Writing the Upgrade section", "stage": 2 },
+            { "afterMs": 12000, "type": "line", "text": "Upgrade section drafted", "stage": 3 },
+            { "afterMs": 13500, "type": "status", "status": "idle" }
+          ]
+        },
+        {
+          "handoff": [
+            "Goal: Draft release notes for version 2.4.",
+            "Done: Grouped 31 commits by type.",
+            "Next: Finish the Fixes section, then Upgrade.",
+            "Open question: Keep the changelog in one file or split by area?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3200, "type": "line", "text": "Resuming: the Fixes section" },
+            { "afterMs": 4800, "type": "ctx", "delta": 3 },
+            { "afterMs": 6200, "type": "line", "text": "Writing the Upgrade section", "stage": 2 },
+            { "afterMs": 8000, "type": "ctx", "delta": 2 },
+            { "afterMs": 9200, "type": "line", "text": "Upgrade section drafted", "stage": 3 },
+            { "afterMs": 10700, "type": "status", "status": "idle" }
+          ]
+        },
+        {
+          "handoff": [
+            "Goal: Draft release notes for version 2.4.",
+            "Done: Wrote the Fixes section.",
+            "Next: Finish the Upgrade section.",
+            "Open question: Keep the changelog in one file or split by area?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3200, "type": "line", "text": "Resuming: the Upgrade section" },
+            { "afterMs": 4800, "type": "ctx", "delta": 3 },
+            { "afterMs": 6200, "type": "line", "text": "Upgrade section drafted", "stage": 3 },
+            { "afterMs": 7700, "type": "status", "status": "idle" }
+          ]
+        },
+        {
+          "handoff": [
+            "Goal: Draft release notes for version 2.4.",
+            "Done: Drafted the Fixes and Upgrade sections.",
+            "Next: Read the draft once more.",
+            "Open question: Keep the changelog in one file or split by area?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3200, "type": "line", "text": "Reading the draft once more" },
+            { "afterMs": 4000, "type": "ctx", "delta": 3 },
+            { "afterMs": 5400, "type": "line", "text": "Draft ready for review", "stage": 4 },
+            { "afterMs": 6400, "type": "status", "status": "idle" }
+          ]
+        },
+        {
+          "handoff": [
+            "Goal: Draft release notes for version 2.4.",
+            "Done: Drafted and checked both sections.",
+            "Next: Nothing left. Ready for review.",
+            "Open question: Keep the changelog in one file or split by area?"
+          ],
+          "resume": [
+            { "afterMs": 1600, "type": "line", "text": "Reading the handoff" },
+            { "afterMs": 3400, "type": "line", "text": "Checked the draft: nothing left" },
+            { "afterMs": 3800, "type": "ctx", "delta": 2 },
+            { "afterMs": 5200, "type": "line", "text": "Ready for review" },
+            { "afterMs": 6000, "type": "status", "status": "idle" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d", "provider": "codex", "label": "review-csv-import", "account": "Codex · Personal", "ctxPct": 44,
+      "startLines": ["Opening the import module", "Reading the row parser"]
+    }
+  ],
+  "events": [
+    { "atMs": 800, "type": "line", "pane": "b", "text": "Adding case: empty string input" },
+    { "atMs": 1200, "type": "line", "pane": "a", "text": "Reading src/parser.ts", "generation": 0 },
+    { "atMs": 2000, "type": "line", "pane": "c", "text": "Writing the Fixes section", "generation": 0, "stage": 1 },
+    { "atMs": 2200, "type": "line", "pane": "d", "text": "Checking quoted commas in rows" },
+    { "atMs": 3000, "type": "ctx", "pane": "a", "delta": 7, "generation": 0 },
+    { "atMs": 3000, "type": "ctx", "pane": "c", "delta": 2, "generation": 0 },
+    { "atMs": 3500, "type": "line", "pane": "b", "text": "Running 14 tests" },
+    { "atMs": 4000, "type": "line", "pane": "a", "text": "Edit: handle ISO week dates", "generation": 0, "stage": 1 },
+    { "atMs": 4500, "type": "status", "pane": "b", "status": "waiting" },
+    { "atMs": 5000, "type": "line", "pane": "d", "text": "Header row detected" },
+    { "atMs": 5200, "type": "status", "pane": "b", "status": "working" },
+    { "atMs": 6000, "type": "ctx", "pane": "a", "delta": 7, "generation": 0 },
+    { "atMs": 6000, "type": "message", "id": "m1", "from": "a", "to": "c", "body": "Use ISO dates in the notes.", "state": "queued", "generation": 0, "ackLine": "Using ISO dates in the notes" },
+    { "atMs": 7000, "type": "message", "id": "m1", "from": "a", "to": "c", "body": "Use ISO dates in the notes.", "state": "delivered", "generation": 0 },
+    { "atMs": 7500, "type": "ctx", "pane": "c", "delta": 3, "generation": 0 },
+    { "atMs": 7800, "type": "line", "pane": "c", "text": "Fixes section half written", "generation": 0 },
+    { "atMs": 9000, "type": "ctx", "pane": "a", "delta": 7, "generation": 0 },
+    { "atMs": 9000, "type": "message", "id": "m1", "from": "a", "to": "c", "body": "Use ISO dates in the notes.", "state": "acknowledged", "generation": 0 },
+    { "atMs": 9500, "type": "line", "pane": "a", "text": "Running parser tests", "generation": 0 },
+    { "atMs": 10000, "type": "usage", "account": "Claude · Personal", "fiveHourPct": 78, "weekPct": 32, "resetMin": 130 },
+    { "atMs": 10500, "type": "line", "pane": "d", "text": "Row 3: missing closing quote" },
+    { "atMs": 11000, "type": "ctx", "pane": "b", "delta": 4 },
+    { "atMs": 11500, "type": "line", "pane": "a", "text": "2 tests still failing", "generation": 0 },
+    { "atMs": 12000, "type": "ctx", "pane": "a", "delta": 7, "generation": 0 },
+    { "atMs": 12000, "type": "rotation", "pane": "a", "rotationId": "scripted-1", "fromGeneration": 0, "phase": "pending" },
+    { "atMs": 13000, "type": "line", "pane": "c", "text": "Checking each fix against its commit", "generation": 0 },
+    { "atMs": 13000, "type": "line", "pane": "d", "text": "Suggesting a fix for row 3" },
+    { "atMs": 15000, "type": "ctx", "pane": "b", "delta": 3 },
+    { "atMs": 15500, "type": "line", "pane": "a", "text": "Reading the leap-year tests", "generation": 0 },
+    { "atMs": 17000, "type": "line", "pane": "c", "text": "Adding a link to each fix", "generation": 0 },
+    { "atMs": 18500, "type": "rotation", "pane": "a", "rotationId": "scripted-1", "fromGeneration": 0, "phase": "awaitingSafePoint" },
+    { "atMs": 19000, "type": "line", "pane": "b", "text": "14 tests written, 13 pass" },
+    { "atMs": 19000, "type": "line", "pane": "a", "text": "Fixing the leap-year cases", "generation": 0 },
+    { "atMs": 21000, "type": "rotation", "pane": "a", "rotationId": "scripted-1", "fromGeneration": 0, "phase": "requestingHandoff" },
+    { "atMs": 21000, "type": "line", "pane": "d", "text": "Review done: 2 comments" },
+    { "atMs": 21500, "type": "line", "pane": "c", "text": "Telling the parser session", "generation": 0 },
+    { "atMs": 21500, "type": "message", "id": "m2", "from": "c", "to": "a", "body": "The notes will mention the week format.", "state": "queued", "generation": 0 },
+    { "atMs": 22500, "type": "message", "id": "m2", "from": "c", "to": "a", "body": "The notes will mention the week format.", "state": "delivered", "generation": 0 },
+    { "atMs": 23000, "type": "rotation", "pane": "a", "rotationId": "scripted-1", "fromGeneration": 0, "phase": "spinningUp" },
+    { "atMs": 23500, "type": "line", "pane": "a", "text": "14 passed, 0 failed", "generation": 0, "stage": 2 },
+    { "atMs": 24500, "type": "message", "id": "m2", "from": "c", "to": "a", "body": "The notes will mention the week format.", "state": "acknowledged", "generation": 0 },
+    { "atMs": 24500, "type": "rotation", "pane": "a", "rotationId": "scripted-1", "fromGeneration": 0, "phase": "seeding" },
+    { "atMs": 26000, "type": "rotation", "pane": "a", "rotationId": "scripted-1", "fromGeneration": 0, "phase": "cutover" },
+    { "atMs": 26500, "type": "line", "pane": "c", "text": "Writing the Upgrade section", "generation": 0, "stage": 2 },
+    { "atMs": 26500, "type": "message", "id": "m4", "from": "a", "to": "c", "body": "Leap-year cases fixed. Add a line to the notes.", "state": "queued", "generation": 0, "ackLine": "Added the parser fix to the notes", "stage": 3 },
+    { "atMs": 27000, "type": "line", "pane": "b", "text": "Fixing the last test" },
+    { "atMs": 27500, "type": "rotation", "pane": "a", "rotationId": "scripted-1", "fromGeneration": 0, "phase": "rotated" },
+    { "atMs": 27500, "type": "message", "id": "m4", "from": "a", "to": "c", "body": "Leap-year cases fixed. Add a line to the notes.", "state": "delivered", "generation": 0 },
+    { "atMs": 29500, "type": "message", "id": "m4", "from": "a", "to": "c", "body": "Leap-year cases fixed. Add a line to the notes.", "state": "acknowledged", "generation": 0 },
+    { "atMs": 30000, "type": "line", "pane": "c", "text": "Upgrade section half written", "generation": 0 },
+    { "atMs": 30000, "type": "line", "pane": "a", "text": "Ready for a new task", "generation": 0 },
+    { "atMs": 32000, "type": "status", "pane": "a", "status": "idle", "generation": 0 },
+    { "atMs": 32000, "type": "line", "pane": "d", "text": "Re-checking after the fix" },
+    { "atMs": 33500, "type": "line", "pane": "c", "text": "Upgrade section drafted", "generation": 0, "stage": 3 },
+    { "atMs": 34000, "type": "line", "pane": "b", "text": "All 14 tests pass" },
+    { "atMs": 36000, "type": "status", "pane": "b", "status": "idle" },
+    { "atMs": 38500, "type": "status", "pane": "c", "status": "idle", "generation": 0 },
+    { "atMs": 38500, "type": "line", "pane": "d", "text": "Fix confirmed. Review done" },
+    { "atMs": 40000, "type": "status", "pane": "d", "status": "idle" }
+  ]
+}

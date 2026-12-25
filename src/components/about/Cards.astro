@@ -1,0 +1,221 @@
+---
+import { BUILD_QUOTE, CARDS } from './cards';
+---
+
+<section class="part light-9" id="ideas" aria-labelledby="ideas-title">
+  <div class="part-in">
+    <div class="head">
+      <div>
+        <span class="eyebrow">9:00 · Work</span>
+        <h2 id="ideas-title">How I think</h2>
+        <p>What would you do? Flip a card for my take.</p>
+      </div>
+      <button class="btn needs-js" type="button" data-flip-all>Flip all</button>
+    </div>
+    <ul class="cards" role="list" data-cards>
+      {
+        CARDS.map(({ moment, motto }) => (
+          <li>
+            <button class="card" type="button" aria-pressed="false">
+              <span class="turn">
+                <span class="face front">
+                  <span class="text">{moment}</span>
+                  <span class="hint" aria-hidden="true">flip</span>
+                </span>
+                <span class="face back">
+                  <span class="visually-hidden">My take: </span>
+                  <span class="text">{motto}</span>
+                </span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <figure class="build-quote" aria-labelledby="build-title">
+      <h3 class="eyebrow" id="build-title">How I build</h3>
+      <blockquote><p>{BUILD_QUOTE}</p></blockquote>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 20px;
+    margin-bottom: 18px;
+  }
+  .head p {
+    margin: 0;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 168px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    perspective: 900px;
+  }
+  .turn {
+    display: grid;
+    height: 100%;
+    min-height: inherit;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .card[aria-pressed='true'] .turn {
+    transform: rotateY(180deg);
+  }
+  .face {
+    grid-area: 1 / 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 24px 26px 34px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper-2);
+    backface-visibility: hidden;
+    transition: opacity 0s 0.113s;
+  }
+  .card[aria-pressed='false'] .back,
+  .card[aria-pressed='true'] .front {
+    opacity: 0;
+  }
+  .front .text {
+    font-size: 20px;
+    line-height: 1.4;
+    text-wrap-style: pretty;
+  }
+  .card:hover .front {
+    border-color: var(--accent);
+  }
+  .hint {
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    color: var(--accent);
+    font: 11px var(--mono);
+  }
+  .back {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    transform: rotateY(180deg);
+  }
+  .back .text {
+    font: italic 27px/1.25 var(--title);
+    text-wrap-style: balance;
+  }
+  :global(html:not([data-js])) .card {
+    height: auto;
+    min-height: 0;
+    cursor: default;
+  }
+  :global(html:not([data-js])) .face {
+    grid-area: auto;
+    padding-bottom: 24px;
+    transform: none;
+    opacity: 1 !important;
+  }
+  :global(html:not([data-js])) .turn {
+    gap: 6px;
+    height: auto;
+  }
+  :global(html:not([data-js])) .hint {
+    display: none;
+  }
+  .build-quote {
+    max-width: 46em;
+    margin: 56px 0 0;
+    padding-left: 24px;
+    border-left: 3px solid var(--accent);
+  }
+  .build-quote h3 {
+    margin-bottom: 10px;
+  }
+  blockquote {
+    margin: 0;
+  }
+  blockquote p {
+    max-width: none;
+    margin: 0;
+    font: italic clamp(21px, 2.4vw, 26px) / 1.4 var(--title);
+  }
+  @media (max-width: 760px) {
+    .build-quote {
+      margin-top: 40px;
+      padding-left: 16px;
+    }
+    ul {
+      gap: 10px;
+    }
+    .face {
+      padding: 16px 14px 30px;
+    }
+    .front .text {
+      font-size: 16px;
+    }
+    .back .text {
+      font-size: 20px;
+    }
+  }
+  @media (max-width: 379.98px) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .card {
+      min-height: 124px;
+    }
+  }
+</style>
+
+<script>
+  import { flipAllLabel } from './cards';
+
+  const list = document.querySelector<HTMLElement>('[data-cards]');
+  const all = document.querySelector<HTMLButtonElement>('[data-flip-all]');
+  const STAGGER_MS = 70;
+  if (list && all) {
+    const cards = [...list.querySelectorAll<HTMLButtonElement>('.card')];
+    const isFlipped = (card: HTMLButtonElement) => card.getAttribute('aria-pressed') === 'true';
+    const set = (card: HTMLButtonElement, flipped: boolean) => {
+      card.setAttribute('aria-pressed', String(flipped));
+      const [shown, gone] = flipped ? ['.back', '.front'] : ['.front', '.back'];
+      card.querySelector(shown)!.removeAttribute('aria-hidden');
+      card.querySelector(gone)!.setAttribute('aria-hidden', 'true');
+      all.textContent = flipAllLabel(cards.map(isFlipped));
+    };
+    cards.forEach((card) => {
+      set(card, false);
+      card.addEventListener('click', () => set(card, !isFlipped(card)));
+    });
+    const isCalm = matchMedia('(prefers-reduced-motion: reduce)');
+    all.addEventListener('click', () => {
+      const flipped = !cards.every(isFlipped);
+      cards.forEach((card, i) => {
+        if (isCalm.matches) set(card, flipped);
+        else setTimeout(() => set(card, flipped), i * STAGGER_MS);
+      });
+    });
+  }
+</script>

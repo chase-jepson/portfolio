@@ -1,0 +1,53 @@
+---
+interface ProjectLink {
+  slug: string;
+  number: string;
+  title: string;
+}
+
+interface Props {
+  prev: ProjectLink;
+  next: ProjectLink;
+}
+
+const { prev, next } = Astro.props;
+---
+
+<nav class="prev-next" aria-label="More projects">
+  <a href={`/work/${prev.slug}/`} rel="prev">
+    <small>← Previous</small>{` ${prev.number} ${prev.title}`}
+  </a>
+  <a class="next" href={`/work/${next.slug}/`} rel="next">
+    <small>Next →</small>{` ${next.number} ${next.title}`}
+  </a>
+</nav>
+
+<style>
+  .prev-next {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 48px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+    font-family: var(--title);
+    font-size: 17px;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  .next {
+    text-align: right;
+  }
+  small {
+    display: block;
+    color: var(--muted);
+    font: 11px/1.8 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

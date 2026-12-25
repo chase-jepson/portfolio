@@ -1,0 +1,74 @@
+---
+import '../css/base.css';
+import '../css/sf-base.css';
+import '../css/sf-panel.css';
+import '../css/sf-tiles.css';
+import { DrawingExpand, DrawingRefresh } from '../drawings';
+import { IconCallFilled, IconEcoFilled, IconEditNoteFilled, IconMinimize, IconOpenInNew } from '../icons';
+---
+
+<section id="salesforce" class="g-sec">
+<h2>Dashboard tiles</h2>
+<div class="g-stage g-stage--sf g-stage--wide"><div class="sf-board"><article class="sf-tile sf-tile--large"><div class="sf-tile__tools"><button type="button" aria-label="Refresh Stores at Risk"><DrawingRefresh /></button>
+<button type="button" aria-label="Expand Stores at Risk"><DrawingExpand /></button>
+</div>
+<h3>Stores at Risk</h3><div class="sf-tile__chart sf-gauge"><svg viewBox="0 0 362 246" role="img" aria-label="Gauge from 0 to 50. The value is 8, in the green zone."><path d="M11.0 190.2A169 169 0 0 1 43.3 90.9" fill="none" stroke="var(--sf-good)" stroke-width="17.6"/><path d="M43.3 90.9A169 169 0 0 1 127.8 29.5" fill="none" stroke="var(--sf-warn)" stroke-width="17.6"/><path d="M127.8 29.5A169 169 0 0 1 349.0 190.2" fill="none" stroke="var(--sf-bad)" stroke-width="17.6"/><path d="M2.2 190.2a8.8 8.8 0 0 0 17.6 0Z" fill="var(--sf-good)"/><path d="M340.2 190.2a8.8 8.8 0 0 0 17.6 0Z" fill="var(--sf-bad)"/><path d="M20.0 190.2 27.4 190.2" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M27.8 140.8 34.9 143.0" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M50.6 96.2 56.5 100.5" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M86.0 60.8 90.3 66.7" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M130.6 38.0 132.8 45.1" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M180.0 30.2 180.0 37.6" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M229.4 38.0 227.2 45.1" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M274.0 60.8 269.7 66.7" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M309.4 96.2 303.5 100.5" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M332.2 140.8 325.1 143.0" stroke="var(--sf-tick)" stroke-width="1.7"/><path d="M340.0 190.2 332.6 190.2" stroke="var(--sf-tick)" stroke-width="1.7"/><text x="51.5" y="190.5">0</text><text x="76.0" y="115.0">10</text><text x="140.3" y="68.3">20</text><text x="219.7" y="68.3">30</text><text x="284.0" y="115.0">40</text><text x="308.5" y="190.5">50</text><path transform="rotate(28.8 180.0 190.2)" d="M180.0 178.2A12 12 0 0 1 180.0 202.2L71.7 190.2Z" fill="var(--sf-ink-chart)"/><text class="sf-gauge__value" x="178.5" y="231.3" style="fill:var(--sf-good)">8</text></svg></div>
+<div class="sf-tile__foot"><a href="#salesforce">View Report (Stores at risk, this quarter)</a><span>As of Jan 15, 2027 9:00 AM</span></div>
+</article>
+<div class="sf-mini"><article class="sf-tile sf-tile--small"><div class="sf-tile__tools"><button type="button" aria-label="Refresh Open Setups"><DrawingRefresh /></button>
+<button type="button" aria-label="Expand Open Setups"><DrawingExpand /></button>
+</div>
+<h3>Open Setups</h3><p class="sf-number">14</p><div class="sf-tile__foot"><a href="#salesforce">View Report (My open setups)</a><span>As of Jan 15, 2027 9:00 AM</span></div>
+</article>
+<article class="sf-tile sf-tile--small"><div class="sf-tile__tools"><button type="button" aria-label="Refresh Avg. Setup Hours"><DrawingRefresh /></button>
+<button type="button" aria-label="Expand Avg. Setup Hours"><DrawingExpand /></button>
+</div>
+<h3>Avg. Setup Hours</h3><p class="sf-tile__sub">Last 90 Days</p><p class="sf-number sf-number--sub">6</p><div class="sf-tile__foot"><a href="#salesforce">View Report (Setup hours)</a><span>As of Jan 15, 2027 9:00 AM</span></div>
+</article>
+<article class="sf-tile sf-tile--small"><div class="sf-tile__tools"><button type="button" aria-label="Refresh Open Payments Cases"><DrawingRefresh /></button>
+<button type="button" aria-label="Expand Open Payments Cases"><DrawingExpand /></button>
+</div>
+<h3>Open Payments Cases</h3><p class="sf-number">9</p><div class="sf-tile__foot"><a href="#salesforce">View Report (Open payments)</a><span>As of Jan 15, 2027 9:00 AM</span></div>
+</article>
+<article class="sf-tile sf-tile--small"><div class="sf-tile__tools"><button type="button" aria-label="Refresh Avg. Days to Launch"><DrawingRefresh /></button>
+<button type="button" aria-label="Expand Avg. Days to Launch"><DrawingExpand /></button>
+</div>
+<h3>Avg. Days to Launch</h3><p class="sf-tile__sub">Last 90 Days</p><p class="sf-number sf-number--sub is-bad">41</p><div class="sf-tile__foot"><a href="#salesforce">View Report (Days to launch)</a><span>As of Jan 15, 2027 9:00 AM</span></div>
+</article>
+</div>
+<article class="sf-tile sf-tile--large"><div class="sf-tile__tools"><button type="button" aria-label="Refresh My setup pipeline"><DrawingRefresh /></button>
+<button type="button" aria-label="Expand My setup pipeline"><DrawingExpand /></button>
+</div>
+<h3>My Setup Pipeline</h3><div class="sf-tile__chart sf-funnel"><svg viewBox="0 0 362 258" role="img" aria-label="Funnel of 41 records: New 14, Assigned 6, Kickoff 9, Implementation 12."><text x="136.4" y="35.2">Record Count: 41</text><path d="M59.2 50.7H215.6L202.5 120.0H72.3Z" fill="var(--sf-series-1)"/><text class="sf-funnel__count" style="font-size:14.5px" x="137.4" y="85.3">14</text><path d="M72.5 121.0H202.3L196.7 150.7H78.1Z" fill="var(--sf-series-2)"/><text class="sf-funnel__count" style="font-size:11px" x="137.4" y="135.8">6</text><path d="M78.3 151.7H196.5L188.1 196.2H86.7Z" fill="var(--sf-series-3)"/><text class="sf-funnel__count" style="font-size:12px" x="137.4" y="173.9">9</text><path d="M86.8 197.2H188.0L176.8 256.6H98.1Z" fill="var(--sf-series-4)"/><text class="sf-funnel__count" style="font-size:12px" x="137.4" y="226.9">12</text></svg></div>
+<ul class="sf-legend" role="list"><li class="sf-legend__title">Status</li>
+<li>New<i style="--swatch:var(--sf-series-1)"></i></li>
+<li>Assigned<i style="--swatch:var(--sf-series-2)"></i></li>
+<li>Kickoff<i style="--swatch:var(--sf-series-3)"></i></li>
+<li>Implementation<i style="--swatch:var(--sf-series-4)"></i></li>
+</ul>
+<div class="sf-tile__foot"><a href="#salesforce">View Report (My open setups)</a><span>As of Jan 15, 2027 9:00 AM</span></div>
+</article>
+</div>
+</div>
+</section>
+<section id="utility" class="g-sec">
+<h2>Utility panel</h2>
+<div class="g-stage g-stage--sf"><div class="util"><section class="sf-panel" aria-label="Weedy panel">
+  <div class="sf-panel__head"><IconEcoFilled /><h3>Weedy</h3><button type="button" aria-label="Minimize"><IconMinimize /></button>
+<button type="button" aria-label="Open in a window"><IconOpenInNew /></button>
+</div>
+  <div class="sf-panel__body"><div class="sf-panel__art">Put weedy.gif here<br>165 px wide</div>
+  <p class="sf-panel__hello">High, I'm <b>Weedy</b>! I'm your personal Implementation assistant and my job is to help you keep your cases up to date.</p>
+  <div class="sf-input"><label for="w-job"><i aria-hidden="true">*</i>What can I help you with?</label><select id="w-job" required><option>--None--</option><option selected>Update case status</option><option>Log an activity</option><option>Set case reminder</option></select></div>
+  <div class="sf-input"><label for="w-case"><i aria-hidden="true">*</i>Case Selection</label><input id="w-case" type="text" required placeholder="Search cases..." value="Marble Otter - Quay Street"></div>
+</div>
+  <div class="sf-panel__foot"><button type="button" class="sf-btn sf-btn--brand">Next</button>
+</div>
+</section>
+<div class="sf-bar" role="toolbar" aria-label="Utility bar"><button type="button" aria-expanded="true"><IconEcoFilled />Weedy</button>
+<button type="button" aria-expanded="false"><IconCallFilled />Contacts</button>
+<button type="button" aria-expanded="false"><IconEditNoteFilled />Notes</button>
+</div>
+</div>
+</div>
+</section>

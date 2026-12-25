@@ -1,0 +1,125 @@
+---
+import { SHOW_CONSULTING } from '../data/consulting-switch';
+import { site } from '../data/site';
+import { getOrdered } from '../lib/projects';
+import CdmxClock from './CdmxClock.astro';
+import ResumeLink from './ResumeLink.astro';
+
+const { pathname } = Astro.url;
+const projects = await getOrdered('project');
+const isProject = pathname === '/projects/' || projects.some(({ id }) => pathname === `/work/${id}/`);
+const current = {
+  work: pathname.startsWith('/work/') && !isProject,
+  projects: isProject,
+  skills: pathname === '/skills/',
+  about: pathname === '/about/',
+  consulting: pathname.startsWith('/consulting/'),
+  search: pathname === '/search/',
+};
+---
+
+<header class="site-header">
+  <a class="name tap" href="/">{site.name}</a>
+  <CdmxClock />
+  <nav aria-label="Primary">
+    <a class="tap" href="/work/" aria-current={current.work ? 'page' : undefined}>Work</a>
+    <a class="tap" href="/projects/" aria-current={current.projects ? 'page' : undefined}>Apps</a>
+    <a class="tap" href="/skills/" aria-current={current.skills ? 'page' : undefined}>AI skills</a>
+    <span class="row-break" aria-hidden="true"></span>
+    <a class="tap" href="/about/" aria-current={current.about ? 'page' : undefined}>About</a>
+    {SHOW_CONSULTING && <a class="tap" href="/consulting/" aria-current={current.consulting ? 'page' : undefined}>Consulting</a>}
+    <a class="search tap" href="/search/" aria-label="Search" aria-current={current.search ? 'page' : undefined}>
+      <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="6.8" cy="6.8" r="5" /><path d="m10.6 10.6 4 4" />
+      </svg>
+    </a>
+    <ResumeLink label="Résumé" />
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    --item-gap: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px var(--item-gap);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .site-header a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .site-header a:hover {
+    color: var(--ink);
+  }
+  .site-header a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .search {
+    justify-content: center;
+  }
+  .search[aria-current='page'] svg {
+    color: var(--accent);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px var(--item-gap);
+  }
+  @media (min-width: 860px) and (max-width: 899.98px) {
+    .site-header {
+      --item-gap: 12px;
+    }
+  }
+  .row-break {
+    display: none;
+  }
+  @media (max-width: 549.98px) {
+    .row-break {
+      display: block;
+      flex-basis: 100%;
+    }
+  }
+  @media (min-width: 1120px) and (not (pointer: coarse)) {
+    .site-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+    .name {
+      justify-self: start;
+    }
+    nav {
+      justify-self: end;
+      column-gap: 12px;
+    }
+  }
+  @media (max-width: 859.98px) {
+    .site-header {
+      justify-content: flex-start;
+    }
+    nav {
+      flex-basis: 100%;
+    }
+  }
+  @media (max-width: 359.98px) {
+    .site-header {
+      --item-gap: 9px;
+    }
+  }
+  @media (max-width: 640px), (pointer: coarse) {
+    nav a { min-width: 44px; }
+    .site-header,
+    nav {
+      row-gap: 0;
+    }
+  }
+</style>

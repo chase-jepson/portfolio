@@ -1,0 +1,231 @@
+---
+import { START, START_CARRIED, START_MESSAGE, viewOf } from '../../lib/connection-map';
+
+const { launch, migration, status } = viewOf(START);
+---
+
+<section class="map" aria-labelledby="map-title" data-map>
+  <h2 id="map-title">One date, four tools</h2>
+  <div class="controls" role="group" aria-label="Change something">
+    <button type="button" data-action="later">Move the launch a week later →</button>
+    <button type="button" data-action="finish">Finish the migration</button>
+    <button type="button" class="quiet" data-action="reset" disabled>Start again</button>
+  </div>
+  <p class="message" role="status" data-message>{START_MESSAGE}</p>
+  <ol class="tools" role="list">
+    <li data-tool="rocketlane">
+      <h3>Rocketlane</h3>
+      <dl><div><dt>Launch</dt><dd data-value="launch">{launch}</dd></div></dl>
+    </li>
+    <li data-tool="salesforce">
+      <h3>Salesforce</h3>
+      <dl>
+        <div><dt>Launch</dt><dd data-value="launch">{launch}</dd></div>
+        <div><dt>Migration, the day before</dt><dd data-value="migration">{migration}</dd></div>
+        <div><dt>Status</dt><dd data-value="status">{status}</dd></div>
+      </dl>
+    </li>
+    <li data-tool="zapier">
+      <h3>Zapier</h3>
+      <dl><div><dt>Carrying</dt><dd data-value="carried">{START_CARRIED}</dd></div></dl>
+    </li>
+    <li data-tool="jira">
+      <h3>Jira</h3>
+      <dl>
+        <div><dt>Migration</dt><dd data-value="migration">{migration}</dd></div>
+        <div><dt>Status</dt><dd data-value="status">{status}</dd></div>
+      </dl>
+    </li>
+  </ol>
+  <p class="note">Simplified from my Treez setup. Its Zapier link is off today. Invented data.</p>
+</section>
+
+<style>
+  .map {
+    margin-top: 36px;
+    padding: 24px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  h2 {
+    font-size: clamp(26px, 3vw, 32px);
+    line-height: 1.2;
+  }
+  p {
+    margin: 0;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .map:not([data-ready]) .controls {
+    visibility: hidden;
+  }
+  button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--accent);
+    background: var(--paper);
+    color: var(--accent);
+    font: 17px/1.3 var(--text);
+    cursor: pointer;
+  }
+  button.quiet {
+    border-color: transparent;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  button:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--paper);
+  }
+  button:disabled {
+    border-color: var(--rule);
+    color: var(--muted);
+    cursor: default;
+  }
+  button.quiet:disabled {
+    border-color: transparent;
+  }
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tools li {
+    position: relative;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .tools li + li::before {
+    position: absolute;
+    top: 24px;
+    right: 100%;
+    width: 29px;
+    color: var(--muted);
+    content: '↔';
+    content: '↔' / '';
+    font: 18px/1 var(--mono);
+    text-align: center;
+  }
+  h3 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  dl {
+    margin: 10px 0 0;
+  }
+  dl div + div {
+    margin-top: 8px;
+  }
+  dt {
+    color: var(--muted);
+    font: 11px/1.4 var(--mono);
+    letter-spacing: 0.04em;
+  }
+  dd {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .tools li.lit {
+    border-color: var(--accent);
+    box-shadow: inset 0 3px var(--accent);
+    animation: arrive 0.45s calc(var(--hop) * 0.32s) backwards;
+  }
+  @keyframes arrive {
+    from {
+      border-color: var(--rule);
+      box-shadow: inset 0 0 var(--accent);
+    }
+  }
+  .message {
+    min-height: 1.5em;
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .note {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  @media (max-width: 900px) {
+    .tools {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tools li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 0 16px;
+      align-items: start;
+    }
+    .tools dl {
+      grid-column: 2;
+      margin: 0;
+    }
+    .tools li + li::before {
+      top: -24px;
+      right: auto;
+      left: 16px;
+      content: '↕';
+      content: '↕' / '';
+    }
+  }
+  @media (max-width: 640px) {
+    .map {
+      padding: 18px 16px;
+    }
+    button {
+      flex: 1 1 100%;
+    }
+    .message {
+      min-height: 4.5em;
+    }
+  }
+</style>
+
+<script>
+  import { START, act, canDo, viewOf, type Action, type Step } from '../../lib/connection-map';
+
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((map) => {
+    const buttons = [...map.querySelectorAll<HTMLButtonElement>('[data-action]')];
+    const tools = [...map.querySelectorAll<HTMLElement>('[data-tool]')];
+    const message = map.querySelector<HTMLElement>('[data-message]')!;
+    let state = START;
+
+    const show = (step: Step) => {
+      const values: Record<string, string> = { ...viewOf(step.state), carried: step.carried };
+      map.querySelectorAll<HTMLElement>('[data-value]').forEach((cell) => {
+        cell.textContent = values[cell.dataset.value!]!;
+      });
+      message.textContent = step.message;
+      tools.forEach((tool) => tool.classList.remove('lit'));
+      void map.offsetWidth;
+      step.route.forEach((name, hop) => {
+        const tool = tools.find(({ dataset }) => dataset.tool === name)!;
+        tool.style.setProperty('--hop', String(hop));
+        tool.classList.add('lit');
+      });
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const step = act(state, button.dataset.action as Action);
+        state = step.state;
+        show(step);
+        buttons.forEach((each) => (each.disabled = !canDo(state, each.dataset.action as Action)));
+        if (button.disabled) buttons.find((each) => !each.disabled)?.focus({ preventScroll: true });
+      }),
+    );
+    map.dataset.ready = '';
+  });
+</script>

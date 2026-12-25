@@ -1,0 +1,1452 @@
+{
+  "P01": {
+    "case": "WD-01",
+    "name": "Record a kickoff call",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-01"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "kickoff",
+        "values": {
+          "kickoff_date": "2030-04-25",
+          "follow_up_email": "send",
+          "projected_go_live": "2030-06-03",
+          "description": "First store. Opens after the final inspection.",
+          "activity_note": "Kickoff done. Two managers, one shared calendar."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P02": {
+    "case": "WD-01",
+    "name": "The store system arrives",
+    "today": "2030-05-07",
+    "starts_after": "P01",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-01"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "implementation",
+        "values": {
+          "store_address": "marble-otter-quay-street",
+          "delivery_date": "2030-05-06",
+          "created_email": "edit",
+          "projected_go_live": "2030-05-28",
+          "description": "First store. Inspection passed.",
+          "activity_note": "Store system is ready. Launch moves up."
+        }
+      },
+      {
+        "screen": "implementation_email",
+        "values": {
+          "message": "sent"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P03": {
+    "case": "WD-01",
+    "name": "Opening day",
+    "today": "2030-05-28",
+    "starts_after": "P02",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-01"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "live",
+        "values": {
+          "actual_date": "2030-05-28",
+          "congrats_email": "send",
+          "deployment_type": "Remote",
+          "business_type": "Dispensary / Retailer",
+          "certified_contact": "Pat Lindqvist",
+          "description": "First store. Open.",
+          "activity_note": "Live at 9:00. First sale at 9:04.",
+          "win_story": "They trained the whole counter in one afternoon."
+        }
+      },
+      {
+        "screen": "shipping_address",
+        "values": {
+          "street": "12 Example Way",
+          "city": "Quay Harbor",
+          "zip": "00000",
+          "state": "CA"
+        }
+      },
+      {
+        "screen": "license",
+        "values": {
+          "license": "found"
+        }
+      },
+      {
+        "screen": "license_done",
+        "values": {}
+      },
+      {
+        "screen": "integrations",
+        "values": {
+          "action": "add"
+        }
+      },
+      {
+        "screen": "integrations_add",
+        "values": {
+          "integration": "Online menu",
+          "more": true
+        }
+      },
+      {
+        "screen": "integrations_add",
+        "values": {
+          "integration": "Loyalty",
+          "more": false
+        }
+      },
+      {
+        "screen": "integrations",
+        "values": {
+          "action": "done"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P04": {
+    "case": "WD-01",
+    "name": "Close it with a good rating",
+    "today": "2030-06-10",
+    "starts_after": "P03",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-01"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "survey",
+        "values": {
+          "account_tier": "SMB",
+          "success": "4",
+          "team_ready": "4",
+          "customer_ready": "5",
+          "hours": 22,
+          "issues": 1,
+          "challenges": "None. It is a new store.",
+          "gaps": "They wanted the training videos earlier."
+        }
+      },
+      {
+        "screen": "good_launch",
+        "values": {
+          "story": "Everyone practiced on a test store for a week."
+        }
+      },
+      {
+        "screen": "churn_risk",
+        "values": {
+          "risk": "0 - No Risk"
+        }
+      },
+      {
+        "screen": "handoff_survey",
+        "values": {
+          "rating": "5",
+          "did_well": "Joined every call.",
+          "could_improve": "Nothing this time."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P05": {
+    "case": "WD-02",
+    "name": "Ask for a store system",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "store_request",
+          "case": "WD-02"
+        }
+      },
+      {
+        "screen": "store_request",
+        "values": {
+          "request": "new",
+          "due_date": "2030-04-29",
+          "store_name": "Wrenfold - Old Mill",
+          "store_address": "wrenfold-old-mill",
+          "city": "Old Mill",
+          "state": "CA",
+          "timezone": "Pacific",
+          "shared_catalog": true,
+          "shared_discounts": true,
+          "notes": "Copy the settings from the Harborview store"
+        }
+      }
+    ]
+  },
+  "P06": {
+    "case": "WD-02",
+    "name": "Log a recorded call",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "log_activity",
+          "case": "WD-02"
+        }
+      },
+      {
+        "screen": "log_activity",
+        "values": {
+          "date": "2030-04-26",
+          "type": "Call",
+          "link_call": "yes",
+          "call": "Old Mill weekly check-in",
+          "description": "New store for a group we already serve. Same settings as Harborview."
+        }
+      },
+      {
+        "screen": "recorded_call",
+        "values": {
+          "brief": "The hardware shipped. The owner asked about training times.",
+          "highlights": "Send the training calendar by Tuesday."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P07": {
+    "case": "WD-02",
+    "name": "Create the project in the project tool",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "project",
+          "case": "WD-02",
+          "project_start": "2030-04-26"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P08": {
+    "case": "WD-03",
+    "name": "Move the launch date",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "projected",
+          "case": "WD-03"
+        }
+      },
+      {
+        "screen": "projected_date",
+        "values": {
+          "date": "2030-05-21",
+          "delay_reason": "Inventory Import Issues",
+          "probability": "60%",
+          "activity_note": "Recounting the back room first.",
+          "description": "Moving from another system. 2,400 products to bring over."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P09": {
+    "case": "WD-03",
+    "name": "Set a reminder",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "reminder",
+          "case": "WD-03"
+        }
+      },
+      {
+        "screen": "reminder",
+        "values": {
+          "date": "2030-04-30",
+          "note": "Ask for the new stock count"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P10": {
+    "case": "WD-04",
+    "name": "Record a launch that ran late",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-04"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "live",
+        "values": {
+          "actual_date": "2030-04-24",
+          "late_reason": "The state inspector came two days late.",
+          "congrats_email": "skip",
+          "deployment_type": "Remote",
+          "business_type": "Dispensary / Retailer",
+          "description": "Single store. Two checkout stations.",
+          "activity_note": "Open since Wednesday."
+        }
+      },
+      {
+        "screen": "shipping_address",
+        "values": {
+          "street": "4 Example Wharf",
+          "city": "Gannet Point",
+          "zip": "00000",
+          "state": "MA"
+        }
+      },
+      {
+        "screen": "license",
+        "values": {
+          "license": "none",
+          "info": "license",
+          "license_id": "DEMO-4471"
+        }
+      },
+      {
+        "screen": "license_done",
+        "values": {}
+      },
+      {
+        "screen": "integrations",
+        "values": {
+          "action": "done"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P11": {
+    "case": "WD-04",
+    "name": "Take a tool off the list",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "integrations",
+          "case": "WD-04"
+        }
+      },
+      {
+        "screen": "integrations",
+        "values": {
+          "action": "remove"
+        }
+      },
+      {
+        "screen": "integrations_remove",
+        "values": {
+          "integrations": [
+            "Online menu"
+          ]
+        }
+      },
+      {
+        "screen": "integrations",
+        "values": {
+          "action": "done"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P12": {
+    "case": "WD-05",
+    "name": "Close it with a bad rating",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-05"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "survey",
+        "values": {
+          "account_tier": "Mid Market",
+          "success": "3",
+          "team_ready": "3",
+          "customer_ready": "2",
+          "hours": 61,
+          "issues": 14,
+          "challenges": "Labels and printers.",
+          "gaps": "They expected help on site."
+        }
+      },
+      {
+        "screen": "bad_launch",
+        "values": {
+          "shortfalls": "The label printers were set up after opening."
+        }
+      },
+      {
+        "screen": "churn_risk",
+        "values": {
+          "risk": "2 - Med Risk",
+          "risk_notes": "Upset about the labels. Call this week."
+        }
+      },
+      {
+        "screen": "handoff_survey",
+        "values": {
+          "rating": "4",
+          "did_well": "Took over the label problem.",
+          "could_improve": "Join the first-week calls."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P13": {
+    "case": "WD-05",
+    "name": "Open the account menu",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "account",
+          "account": "Wandering Fig"
+        }
+      }
+    ]
+  },
+  "P14": {
+    "case": "WD-06",
+    "name": "Try to pause a store that is still on",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-06"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "on_hold",
+          "store_paused": "no"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P15": {
+    "case": "WD-06",
+    "name": "Ask for the pause",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "store_request",
+          "case": "WD-06"
+        }
+      },
+      {
+        "screen": "store_request",
+        "values": {
+          "request": "pause",
+          "due_date": "2030-04-26",
+          "store_name": "Sleepy Anvil Dispensary",
+          "store_address": "sleepy-anvil"
+        }
+      }
+    ]
+  },
+  "P16": {
+    "case": "WD-06",
+    "name": "Then put it on hold",
+    "today": "2030-04-29",
+    "starts_after": "P15",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-06"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "on_hold",
+          "store_paused": "paused",
+          "reason": "Scheduled Future Date",
+          "notes": "Back after the summer season.",
+          "activity_note": "Paused until September.",
+          "reminder_date": "2030-05-29"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P17": {
+    "case": "WD-07",
+    "name": "Bring it back from hold",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-07"
+        }
+      },
+      {
+        "screen": "on_hold",
+        "values": {
+          "status": "return",
+          "projected_go_live": "2030-06-17",
+          "delay_reason": "Store build-out",
+          "contact_status": "In contact",
+          "activity_note": "Power is on. Back to work.",
+          "related": false
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P18": {
+    "case": "WD-07",
+    "name": "Update three stores at once",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-07"
+        }
+      },
+      {
+        "screen": "on_hold",
+        "values": {
+          "status": "on_hold",
+          "reason": "Location Build",
+          "notes": "Power comes on May 10.",
+          "contact_status": "In contact",
+          "reminder_date": "2030-05-10",
+          "activity_note": "Called the builder about all three.",
+          "related": true,
+          "related_cases": [
+            "WD-07-B",
+            "WD-07-C"
+          ]
+        }
+      },
+      {
+        "screen": "on_hold_related",
+        "values": {
+          "reason": "Location Build",
+          "notes": "Same builder as Mill End.",
+          "contact_status": "In contact",
+          "reminder_date": "2030-05-10",
+          "activity_note": "Called the builder about all three."
+        }
+      },
+      {
+        "screen": "on_hold_related",
+        "values": {
+          "reason": "Licensing",
+          "notes": "State hearing in June.",
+          "contact_status": "In contact",
+          "reminder_date": "2030-06-14",
+          "activity_note": "Called the builder about all three."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P19": {
+    "case": "WD-08",
+    "name": "Ask sales for help",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-08"
+        }
+      },
+      {
+        "screen": "on_hold",
+        "values": {
+          "status": "on_hold",
+          "reason": "MIA - Need AE",
+          "notes": "No reply since January.",
+          "contact_status": "Can't reach - escalated",
+          "reminder_date": "2030-05-26",
+          "activity_note": "Three months without an answer.",
+          "related": false
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P20": {
+    "case": "WD-08",
+    "name": "They answered. Start again.",
+    "today": "2030-05-13",
+    "starts_after": "P19",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-08"
+        }
+      },
+      {
+        "screen": "on_hold",
+        "values": {
+          "status": "return",
+          "contact_status": "In contact",
+          "intro_email": "edit",
+          "activity_note": "New manager. Wants a kickoff next week.",
+          "related": false
+        }
+      },
+      {
+        "screen": "intro_email",
+        "values": {
+          "message": "sent"
+        }
+      }
+    ]
+  },
+  "P21": {
+    "case": "WD-08",
+    "name": "They never answered. Close it.",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "churn",
+          "case": "WD-08"
+        }
+      },
+      {
+        "screen": "churn_case",
+        "values": {
+          "date": "2030-04-26",
+          "reason": "Shop Not Open",
+          "notes": "No reply in three months."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P22": {
+    "case": "WD-09",
+    "name": "Move a payments case",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-09"
+        }
+      },
+      {
+        "screen": "update_status_payments",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "payments_implementation",
+        "values": {
+          "pay_product": "Debit",
+          "activity_note": "Setup call is Monday at 10."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P23": {
+    "case": "WD-09",
+    "name": "Payments go live",
+    "today": "2030-05-06",
+    "starts_after": "P22",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-09"
+        }
+      },
+      {
+        "screen": "update_status_payments",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "payments_live",
+        "values": {
+          "actual_date": "2030-05-06",
+          "activity_note": "First payment went through."
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P24": {
+    "case": "WD-09",
+    "name": "Put a payments case on hold",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-09"
+        }
+      },
+      {
+        "screen": "update_status_payments",
+        "values": {
+          "new_status": "on_hold",
+          "reason": "Hardware",
+          "notes": "One terminal arrived broken.",
+          "activity_note": "Waiting for a new terminal.",
+          "reminder_date": "2030-05-03"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P25": {
+    "case": "WD-10",
+    "name": "Try to move a case that nobody owns",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-10"
+        }
+      },
+      {
+        "screen": "update_status_new",
+        "values": {}
+      }
+    ]
+  },
+  "P26": {
+    "case": "WD-10",
+    "name": "Assign it",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "assign_store",
+          "store_cases": [
+            "WD-10"
+          ]
+        }
+      },
+      {
+        "screen": "assign_store_cases",
+        "values": {
+          "manager": "Sam Okoro",
+          "first_case": "WD-10"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P27": {
+    "case": "WD-10",
+    "name": "Ask for a store before it has a subscription",
+    "today": "2030-04-29",
+    "starts_after": "P26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "store_request",
+          "case": "WD-10"
+        }
+      },
+      {
+        "screen": "pick_subscription",
+        "values": {
+          "subscription": "North Pier Cannabis"
+        }
+      },
+      {
+        "screen": "store_request",
+        "values": {
+          "request": "new",
+          "due_date": "2030-05-06",
+          "store_name": "North Pier Cannabis",
+          "store_address": "north-pier",
+          "city": "North Pier",
+          "state": "NJ",
+          "timezone": "Eastern"
+        }
+      }
+    ]
+  },
+  "P28": {
+    "case": "WD-03",
+    "name": "Hand it to someone else",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "reassign",
+          "case": "WD-03"
+        }
+      },
+      {
+        "screen": "reassign",
+        "values": {
+          "manager": "June Abara"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P29": {
+    "case": "WD-06",
+    "name": "Write an email",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "send_email",
+          "case": "WD-06"
+        }
+      },
+      {
+        "screen": "email",
+        "values": {
+          "message": "sent"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P30": {
+    "case": "WD-05",
+    "name": "Read the history",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "view_activity",
+          "case": "WD-05"
+        }
+      },
+      {
+        "screen": "case_activity",
+        "values": {}
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P33": {
+    "case": "WD-01",
+    "name": "Record the kickoff in your own words",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-01"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "kickoff",
+        "values": {
+          "kickoff_date": "2030-04-26",
+          "follow_up_email": "edit",
+          "projected_go_live": "2030-06-03",
+          "activity_note": "Kickoff done. They asked about parking for the delivery van."
+        }
+      },
+      {
+        "screen": "kickoff_email",
+        "values": {
+          "message": "sent"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P34": {
+    "case": "WD-04",
+    "name": "Write a personal congratulations",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "update_status",
+          "case": "WD-04"
+        }
+      },
+      {
+        "screen": "update_status",
+        "values": {
+          "new_status": "advance"
+        }
+      },
+      {
+        "screen": "live",
+        "values": {
+          "actual_date": "2030-04-24",
+          "late_reason": "The state inspector came two days late.",
+          "congrats_email": "edit",
+          "activity_note": "Open since Wednesday."
+        }
+      },
+      {
+        "screen": "live_email",
+        "values": {
+          "message": "sent"
+        }
+      },
+      {
+        "screen": "shipping_address",
+        "values": {
+          "street": "4 Example Wharf",
+          "city": "Gannet Point",
+          "zip": "00000",
+          "state": "MA"
+        }
+      },
+      {
+        "screen": "license",
+        "values": {
+          "license": "found"
+        }
+      },
+      {
+        "screen": "license_done",
+        "values": {}
+      },
+      {
+        "screen": "integrations",
+        "values": {
+          "action": "done"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P31": {
+    "name": "Assign a payments case",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "assign_payments",
+          "payment_cases": [
+            "PAY-01"
+          ]
+        }
+      },
+      {
+        "screen": "assign_payment_cases",
+        "values": {
+          "manager": "Robin Vale"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "P32": {
+    "name": "Start over",
+    "today": "2030-04-26",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "refresh"
+        }
+      },
+      {
+        "screen": "done",
+        "values": {}
+      }
+    ]
+  },
+  "CS1": {
+    "account": "AC-01",
+    "name": "Log a store visit, with a photo",
+    "today": "2030-06-14",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "log_activity",
+          "account": "AC-01"
+        }
+      },
+      {
+        "screen": "log_activity",
+        "values": {
+          "date": "2030-06-13",
+          "type": "Meeting",
+          "subtype_meeting": "On-site Visit",
+          "create_contact": false,
+          "related_contact": "CO-01",
+          "link_call": "no",
+          "summary": "First visit. The counter runs well. They want a second label printer.",
+          "upload": "yes"
+        }
+      },
+      {
+        "screen": "upload_files",
+        "values": {
+          "files": [
+            "counter.jpg"
+          ]
+        }
+      },
+      {
+        "screen": "activity_done",
+        "values": {}
+      }
+    ]
+  },
+  "CS2": {
+    "account": "AC-02",
+    "name": "Reuse a recorded call, and add a new person",
+    "today": "2030-06-14",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "log_activity",
+          "account": "AC-02"
+        }
+      },
+      {
+        "screen": "log_activity",
+        "values": {
+          "date": "2030-06-14",
+          "type": "Call",
+          "subtype_call": "Outbound Phone Call",
+          "create_contact": true,
+          "link_call": "yes",
+          "call": "CA-01",
+          "upload": "no"
+        }
+      },
+      {
+        "screen": "recorded_call",
+        "values": {
+          "brief": "Noor runs the floor now. The team wants a refresher on returns.",
+          "highlights": "Next step: send the returns video. Book 30 minutes for June 24."
+        }
+      },
+      {
+        "screen": "create_contact",
+        "values": {
+          "account": "AC-02",
+          "first_name": "Noor",
+          "last_name": "Haddad",
+          "email": "noor@velvet-teapot.example",
+          "job_title": "Floor lead"
+        }
+      },
+      {
+        "screen": "activity_done",
+        "values": {}
+      }
+    ]
+  },
+  "CS3": {
+    "account": "AC-03",
+    "name": "Log an email from someone who changed jobs",
+    "today": "2030-06-21",
+    "starts_after": "CS2",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "log_activity",
+          "account": "AC-03"
+        }
+      },
+      {
+        "screen": "log_activity",
+        "values": {
+          "date": "2030-06-21",
+          "type": "Email",
+          "subtype_email": "Inbound Email",
+          "create_contact": true,
+          "link_call": "no",
+          "summary": "Noor moved here from Velvet Teapot. Wants the same reports.",
+          "upload": "no"
+        }
+      },
+      {
+        "screen": "create_contact",
+        "values": {
+          "account": "AC-03",
+          "first_name": "Noor",
+          "last_name": "Haddad",
+          "email": "noor@little-comet.example",
+          "job_title": "Store manager"
+        }
+      },
+      {
+        "screen": "lead_exists",
+        "values": {},
+        "press": "back"
+      },
+      {
+        "screen": "create_contact",
+        "values": {
+          "account": "AC-03",
+          "first_name": "Noor",
+          "last_name": "Haddad",
+          "email": "noor@velvet-teapot.example",
+          "job_title": "Store manager"
+        }
+      },
+      {
+        "screen": "contact_exists",
+        "values": {
+          "account": "AC-03",
+          "first_name": "Noor",
+          "last_name": "Haddad",
+          "email": "noor@little-comet.example",
+          "job_title": "Store manager"
+        }
+      },
+      {
+        "screen": "activity_done",
+        "values": {}
+      }
+    ]
+  },
+  "CS4": {
+    "account": "AC-01",
+    "name": "Rate the handoff, the other half",
+    "today": "2030-06-14",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "handoff_survey",
+          "survey_case": "HO-01"
+        }
+      },
+      {
+        "screen": "handoff_survey",
+        "values": {
+          "rating": "5",
+          "did_well": "Told me about the printer before I had to ask.",
+          "could_improve": "Send the store’s opening hours too."
+        }
+      },
+      {
+        "screen": "survey_done",
+        "values": {}
+      }
+    ]
+  },
+  "CS5": {
+    "account": "AC-04",
+    "name": "Pause a store for a remodel, then set a reminder",
+    "today": "2030-06-14",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "refresh"
+        }
+      },
+      {
+        "screen": "home",
+        "values": {
+          "option": "store_request",
+          "account": "AC-04"
+        }
+      },
+      {
+        "screen": "pick_subscription",
+        "values": {
+          "subscription": "AC-04-S1"
+        }
+      },
+      {
+        "screen": "store_request",
+        "values": {
+          "request": "pause",
+          "due_date": "2030-06-17",
+          "store_name": "Quiet Harbor",
+          "store_address": "quiet-harbor"
+        }
+      },
+      {
+        "screen": "home",
+        "values": {
+          "option": "reminder"
+        }
+      },
+      {
+        "screen": "reminder",
+        "values": {
+          "date": "2030-06-28",
+          "note": "Quiet Harbor reopens Monday. Ask for the restart."
+        }
+      },
+      {
+        "screen": "reminder_done",
+        "values": {}
+      }
+    ]
+  },
+  "CS6": {
+    "account": "AC-05",
+    "name": "Raise the risk on an unhappy customer",
+    "today": "2030-06-14",
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "account",
+          "account": "AC-05"
+        }
+      },
+      {
+        "screen": "account_menu",
+        "values": {
+          "option": "projected_churn"
+        }
+      },
+      {
+        "screen": "projected_churn",
+        "values": {
+          "risk": "3 - High Risk",
+          "date_required": "2030-08-31",
+          "preventable": true,
+          "churned_to": "Another system",
+          "reason": "Product Shortfall",
+          "notes": "Labels fail twice a week. They booked a demo with someone else.",
+          "choose_stores": "no"
+        }
+      },
+      {
+        "screen": "projected_churn_done",
+        "values": {}
+      }
+    ]
+  },
+  "CS7": {
+    "account": "AC-05",
+    "name": "Bonus: the November 2022 menu",
+    "today": "2030-06-14",
+    "demo": {
+      "menu": "november_2022"
+    },
+    "answers": [
+      {
+        "screen": "home",
+        "values": {
+          "option": "churn_notes",
+          "account": "AC-05"
+        }
+      },
+      {
+        "screen": "churn_notes",
+        "values": {
+          "note": "Labels fixed on Tuesday. The owner thanked us."
+        }
+      },
+      {
+        "screen": "churn_note_done",
+        "values": {}
+      }
+    ]
+  }
+}

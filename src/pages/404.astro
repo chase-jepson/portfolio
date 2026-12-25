@@ -1,0 +1,89 @@
+---
+import OffTheMap from '../components/OffTheMap.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { displayNumber, getOrdered } from '../lib/projects';
+import { site } from '../data/site';
+
+const projects = (await getOrdered('project')).map(({ id, data }, index) => ({
+  href: `/work/${id}/`,
+  number: displayNumber(index),
+  title: data.title,
+}));
+---
+
+<BaseLayout title={`Off the map · ${site.name}`} description="That page does not exist." schema={null} isIndexed={false}>
+  <p class="label">404</p>
+  <h1 class="page-title">Off the map</h1>
+  <p class="note">I couldn’t find that page. It may have moved, or the link may be wrong.</p>
+  <p class="home">
+    <a class="tap" href="/">← Back to Home</a>
+    <a class="tap" href="/work/">See my work →</a>
+  </p>
+  <OffTheMap />
+
+  <h2>Apps</h2>
+  <ul role="list">
+    {
+      projects.map(({ href, number, title }) => (
+        <li>
+          <a href={href}>
+            <span class="number">{number}</span> {title}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .label,
+  h2 {
+    margin: 0;
+    color: var(--muted);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin-top: 14px;
+  }
+  .note {
+    max-width: 540px;
+    margin: 14px 0 0;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .home {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin: 18px 0 0;
+  }
+  h2 {
+    margin-top: 40px;
+    padding: 8px 0;
+    border-top: 1px solid var(--ink);
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--title);
+    text-decoration: none;
+  }
+  li a:hover {
+    text-decoration: underline;
+  }
+  .number {
+    margin-right: 12px;
+    color: var(--muted);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+  }
+</style>

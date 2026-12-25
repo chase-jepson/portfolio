@@ -1,0 +1,30 @@
+---
+import '../../../styles/tokens.css';
+import '../../../demos/kit/css/base.css';
+import '../../../demos/winston-adoption/look/site.css';
+import '../../../demos/winston-adoption/look/banner.css';
+import '../../../demos/winston-adoption/look/winston.css';
+import KitFonts from '../../../demos/kit/KitFonts.astro';
+import { App } from '../../../demos/winston-adoption/ui/App.tsx';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Winston adoption: demo (invented data)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <KitFonts weights={[400, 500, 700]} />
+  </head>
+  <body>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. With it on, the banner turns its slides, a switch changes which slide opens the page,
+        two popups record each button in a simulated log, and the starter tasks write their requests into a chat.
+      </p>
+    </noscript>
+    <App client:load />
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+import '../../../styles/tokens.css';
+import '../../../demos/migration-timeline/shell.css';
+import { App } from '../../../demos/migration-timeline/App.tsx';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>How I built a migration system: demo</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. It has a map of my Parabola template, with 185 steps in 25 cards, and five exercises about
+        moving a store’s data.
+      </p>
+    </noscript>
+    <App client:load />
+  </body>
+</html>

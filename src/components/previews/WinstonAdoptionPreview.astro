@@ -1,0 +1,469 @@
+---
+const ARROW = 'M3 10h13M11 5l5 5-5 5';
+const TOPICS = [
+  { title: 'Sales', path: 'M4 16V9m6 7V5m6 11V2M2 18h17' },
+  { title: 'Brands', path: 'm10 2 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L2.2 7.7l5.4-.8L10 2Z' },
+  { title: 'Discounts', path: 'M3 3h7l7 7-7 7-7-7V3ZM7 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2' },
+  { title: 'Stock', path: 'm3 6 7-4 7 4v9l-7 4-7-4V6Zm0 0 7 4 7-4M10 10v9M6.5 4l7 4' },
+];
+---
+
+<div class="recap">
+  <div class="stage">
+    <div class="tiles">{Array.from({ length: 6 }, () => <i />)}</div>
+    <div class="corner">
+      <p>Sales vs. last year</p>
+      <p class="grew">+8% <span class="bars"><i></i><i></i></span></p>
+      <p class="open">See my recap <svg viewBox="0 0 20 20"><path d={ARROW}></path></svg></p>
+    </div>
+    <i class="veil"></i>
+    <div class="flight">
+      <div class="popup">
+        <p class="logo">Winston <svg class="close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"></path></svg></p>
+        <p class="title">How did your <u>Green Wednesday</u> go?</p>
+        <ul class="topics">
+          {TOPICS.map(({ title, path }) => <li><svg viewBox="0 0 20 20"><path d={path} /></svg>{title}</li>)}
+        </ul>
+        <p class="main">See my recap <svg viewBox="0 0 20 20"><path d={ARROW}></path></svg></p>
+      </div>
+    </div>
+    <div class="hand"><svg viewBox="0 0 20 24"><path d="M2 1.5v17l4.4-4 3 7 3.2-1.4-3-6.8h6Z"></path></svg></div>
+  </div>
+  <p class="log">
+    <span class="views">Popup views <b><span class="one">1</span><span class="two">2</span></b></span>
+    <span class="clicks">Corner card clicks <b><span class="none">0</span><span class="some">1</span></b></span>
+  </p>
+</div>
+
+<style>
+  .recap {
+    --navy: #1b2942;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--navy);
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  p,
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+  svg {
+    display: block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .stage {
+    position: relative;
+    flex: 1;
+    background: #f3f4f2;
+    overflow: hidden;
+  }
+  .tiles {
+    position: absolute;
+    inset: 14px 14px -20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .tiles i {
+    border: 1px solid #dfe2dc;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .veil {
+    position: absolute;
+    inset: 0;
+    background: rgb(20 26 34 / 0.5);
+  }
+
+  .corner {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    grid-template-rows: auto 1fr 28px;
+    width: 128px;
+    height: 88px;
+    border: 1px solid #d7ddcf;
+    border-radius: 11px;
+    background: #fffaf2;
+    box-shadow: 0 6px 18px rgb(30 45 79 / 0.2);
+    overflow: hidden;
+  }
+  .corner p {
+    padding: 0 10px;
+  }
+  .corner p:first-child {
+    padding-top: 8px;
+    color: #5e665f;
+    font-size: 11px;
+  }
+  .corner .grew {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #0e4f3b;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  .bars i {
+    width: 13px;
+    height: 21px;
+    border-radius: 2px 2px 0 0;
+    background: #d5ddcf;
+  }
+  .bars i + i {
+    height: 24px;
+    background: #0e4f3b;
+  }
+  .corner .open {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0e4f3b;
+    color: #fffaf2;
+    font-weight: 800;
+  }
+
+  .flight {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transform-origin: calc(100% - 76px) calc(100% - 56px);
+  }
+  .popup {
+    width: min(360px, 100% - 36px);
+    padding: 11px 16px 14px;
+    border-radius: 14px;
+    background: #fffaf2;
+    box-shadow: 0 12px 36px #0004;
+    color: #1e2d4f;
+  }
+  .logo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .close {
+    width: 18px;
+    height: 18px;
+    color: #53636b;
+  }
+  .title {
+    margin-top: 5px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  u {
+    text-decoration: underline 2.5px #e9bb64;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 3px;
+  }
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 11px 0;
+    list-style: none;
+  }
+  .topics li {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 6px 0;
+    border: 1px solid #e8e5dd;
+    border-radius: 8px;
+    background: #fffefd;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .topics svg {
+    color: #0e4f3b;
+  }
+  .main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 32px;
+    border-radius: 16px;
+    background: #0e4f3b;
+    color: #fffaf2;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .hand {
+    --close-x: calc(50% + min(180px, 50% - 18px) - 25px);
+    --close-y: calc(50% - 63px);
+    --pose: translate(calc(100% - 46px), calc(100% - 38px));
+
+    position: absolute;
+    inset: 0;
+    transform: var(--pose);
+  }
+  .hand svg {
+    width: 20px;
+    height: 24px;
+    fill: #1d1b18;
+    stroke: #fff;
+    stroke-width: 1.5;
+  }
+
+  .log {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    height: 34px;
+    padding: 0 16px;
+    border-top: 1px solid var(--rule);
+    background: var(--paper-2);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 14px;
+  }
+  .log > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .log b {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .log .clicks b {
+    background: var(--accent);
+  }
+  .log b > * {
+    grid-area: 1 / 1;
+  }
+  .one,
+  .none {
+    visibility: hidden;
+  }
+
+  @container (max-width: 359.98px) {
+    .popup {
+      width: calc(100% - 24px);
+      padding-inline: 12px;
+    }
+    .hand {
+      --close-x: calc(100% - 33px);
+    }
+    .title {
+      font-size: 17px;
+    }
+    .log {
+      padding-inline: 12px;
+      font-size: 13px;
+    }
+  }
+  @container (max-width: 339.98px) {
+    .title {
+      font-size: 15px;
+    }
+  }
+  @container (max-width: 309.98px) {
+    .popup {
+      width: calc(100% - 16px);
+      padding-inline: 10px;
+    }
+    .hand {
+      --close-x: calc(100% - 27px);
+    }
+    .title {
+      font-size: 14px;
+      letter-spacing: -0.04em;
+    }
+    .topics {
+      gap: 4px;
+    }
+    .topics li {
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .log {
+      padding-inline: 10px;
+      font-size: 12px;
+    }
+    .log > span {
+      gap: 5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .veil {
+      opacity: var(--fade);
+      animation: recap-veil var(--loop) var(--loops);
+    }
+    .flight {
+      opacity: var(--fade);
+      transform: var(--pose);
+      animation: recap-flight var(--loop) var(--loops);
+    }
+    .corner {
+      transform: var(--pose);
+      animation: recap-corner var(--loop) var(--loops);
+    }
+    .hand {
+      animation: recap-hand var(--loop) ease-in-out var(--loops);
+    }
+    .hand svg {
+      transform: var(--pose);
+      transform-origin: 2px 2px;
+      animation: recap-press var(--loop) var(--loops);
+    }
+    .one,
+    .none {
+      animation: recap-before var(--loop) step-end var(--loops);
+    }
+    .two,
+    .some {
+      animation: recap-after var(--loop) step-end var(--loops);
+    }
+  }
+  @keyframes recap-veil {
+    0%,
+    11% {
+      --fade: 1;
+    }
+    16%,
+    32% {
+      --fade: 0;
+    }
+    37%,
+    100% {
+      --fade: 1;
+    }
+  }
+  @keyframes recap-flight {
+    0%,
+    11% {
+      --fade: 1;
+      --pose: scale(1);
+      animation-timing-function: ease-in;
+    }
+    16% {
+      --fade: 1;
+    }
+    17% {
+      --fade: 0;
+      --pose: scale(0.3);
+    }
+    32% {
+      --fade: 0;
+      --pose: scale(0.3);
+      animation-timing-function: ease-out;
+    }
+    33% {
+      --fade: 1;
+    }
+    38%,
+    100% {
+      --fade: 1;
+      --pose: scale(1);
+    }
+  }
+  @keyframes recap-corner {
+    0%,
+    16% {
+      --pose: scale(1);
+    }
+    18% {
+      --pose: scale(1.09);
+    }
+    21%,
+    30.5% {
+      --pose: scale(1);
+    }
+    32% {
+      --pose: scale(0.94);
+    }
+    34%,
+    100% {
+      --pose: scale(1);
+    }
+  }
+  @keyframes recap-press {
+    0%,
+    9.5% {
+      --pose: scale(1);
+    }
+    11% {
+      --pose: scale(0.75);
+    }
+    13%,
+    30.5% {
+      --pose: scale(1);
+    }
+    32% {
+      --pose: scale(0.75);
+    }
+    34%,
+    100% {
+      --pose: scale(1);
+    }
+  }
+  @keyframes recap-before {
+    0% {
+      visibility: visible;
+    }
+    32%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes recap-after {
+    0% {
+      visibility: hidden;
+    }
+    32%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes recap-hand {
+    0%,
+    2% {
+      --pose: translate(62%, 70%);
+    }
+    9%,
+    13% {
+      --pose: translate(var(--close-x), var(--close-y));
+    }
+    27%,
+    100% {
+      --pose: translate(calc(100% - 46px), calc(100% - 38px));
+    }
+  }
+</style>

@@ -1,0 +1,322 @@
+---
+import { byEmployer, career, demoOf, period } from '../../data/career';
+import { getAllEntries } from '../../lib/projects';
+import RolePreview from './career/RolePreview.astro';
+
+const pages = new Set((await getAllEntries()).map(({ id }) => id));
+const newest = career.at(-1)!.id;
+---
+
+<section class="part light-9" id="career" aria-labelledby="career-title">
+  <div class="part-in">
+    <span class="eyebrow">11:00</span>
+    <h2 id="career-title">Stockroom to AI</h2>
+
+    <ol class="career" role="list" data-career>
+      {
+        byEmployer(career).map(({ company, stops }) => {
+          const isGroup = stops.length > 1;
+          const Items = isGroup ? 'ol' : Fragment;
+          return (
+            <li class:list={['employer', { group: isGroup }]}>
+              {isGroup && <p class="company">{company}</p>}
+              <Items {...(isGroup && { role: 'list', class: 'stops' })}>
+                {stops.map((stop) => {
+                  const demo = demoOf(stop, pages);
+                  const isOpen = stop.id === newest;
+                  const Item = isGroup ? 'li' : 'div';
+                  const facts = (
+                    <>
+                      <span class="title">{stop.title}</span>{' '}
+                      <span class="when">
+                        {!isGroup && <><span class="name">{stop.company}</span> · </>}<span class="period">{period(stop)}</span>
+                      </span>
+                    </>
+                  );
+                  return (
+                    <Item class:list={['stop', { newest: isOpen }]} data-open={isOpen ? '' : undefined}>
+                      <h3 class="stop-head">
+                        <span class="tab">{facts}</span>
+                      </h3>
+                      <div class="stop-body" id={`stop-${stop.id}`}>
+                        {stop.place && <p class="city">{stop.place}</p>}
+                        <p class="line">{stop.line}</p>
+                        {demo && (
+                          <a class="demo" href={`/work/${demo.slug}/`}>
+                            <RolePreview slug={demo.slug} />
+                            <span class="demo-label">
+                              {demo.label} <span aria-hidden="true">→</span>
+                            </span>
+                          </a>
+                        )}
+                      </div>
+                    </Item>
+                  );
+                })}
+              </Items>
+            </li>
+          );
+        })
+      }
+    </ol>
+    <p class="press">
+      In MJBizDaily: <a href="https://mjbizdaily.com/news/what-cannabis-retailers-need-to-do-to-prepare-for-the-4-20-rush/615471/" target="_blank" rel="noopener">preparing dispensaries for 4/20<span class="sr-only"> (opens in a new tab)</span></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .career,
+  .stops {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .career {
+    margin-top: 26px;
+    padding-left: 26px;
+    border-left: 2px solid var(--ink);
+  }
+  .press {
+    margin: 18px 0 0;
+  }
+  .press a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .company {
+    margin: 0 0 14px;
+    font: 30px/1.2 var(--title);
+  }
+  .stop {
+    position: relative;
+    padding: 0 0 26px;
+  }
+  .stop-head {
+    margin: 0;
+    font: inherit;
+  }
+  .stop-head::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: -34px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  .newest .stop-head::before {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .title,
+  .when {
+    display: block;
+  }
+  .title {
+    font-size: 18px;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .when {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .period {
+    white-space: nowrap;
+  }
+  .stop-body p {
+    margin: 0;
+  }
+  .stop-body .city {
+    margin-top: 6px;
+    color: var(--muted);
+    font: 12px/1.6 var(--mono);
+  }
+  .stop-body .line {
+    margin-top: 6px;
+  }
+  .demo {
+    display: block;
+    margin-top: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .demo-label {
+    display: inline-block;
+    line-height: 44px;
+    text-decoration: underline;
+  }
+
+  .tab {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+  }
+
+  :global(html[data-js]) .tab {
+    position: relative;
+    min-height: 44px;
+    padding: 8px 0;
+    cursor: pointer;
+  }
+  :global(html[data-js]) .stop-head::before {
+    top: 13px;
+  }
+  @media (max-width: 899.98px) {
+    :global(html[data-js]) .stop {
+      padding: 0;
+    }
+    :global(html[data-js]) .company {
+      margin: 14px 0 2px;
+    }
+    :global(html[data-js]) .tab {
+      padding-right: 30px;
+    }
+    :global(html[data-js]) .tab::before,
+    :global(html[data-js]) .tab::after {
+      content: '';
+      position: absolute;
+      top: 19px;
+      right: 4px;
+      width: 13px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+    :global(html[data-js]) .stop:not([data-open]) .tab::after {
+      transform: rotate(90deg);
+    }
+    :global(html[data-js]) .stop-body {
+      display: none;
+      padding: 0 0 20px;
+    }
+    :global(html[data-js]) .stop[data-open] .stop-body {
+      display: block;
+    }
+  }
+
+  @media (min-width: 900px) {
+    :global(html[data-js]) .career {
+      display: grid;
+      grid-template-columns: minmax(0, 354px) minmax(0, 1fr);
+      padding: 0;
+      border: 0;
+    }
+    :global(html[data-js]) :is(.employer, .stops, .stop) {
+      display: contents;
+    }
+    :global(html[data-js]) .company {
+      grid-column: 1;
+      margin: 0;
+      padding: 12px 0 4px 24px;
+      border-left: 2px solid var(--accent);
+      font-size: 26px;
+      line-height: 1.1;
+    }
+    :global(html[data-js]) .stop-head {
+      position: relative;
+      grid-column: 1;
+      border-left: 2px solid var(--ink);
+    }
+    :global(html[data-js]) .group .stop-head {
+      border-color: var(--accent);
+    }
+    :global(html[data-js]) .stop-head::before {
+      left: -8px;
+    }
+    :global(html[data-js]) .stop .stop-head::before {
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+    :global(html[data-js]) .stop[data-open] .stop-head::before {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    :global(html[data-js]) .tab {
+      padding: 8px 6px 8px 24px;
+    }
+    :global(html[data-js]) .tab:hover .title,
+    :global(html[data-js]) .stop[data-open] .title {
+      color: var(--accent);
+    }
+    :global(html[data-js]) .stop-body {
+      visibility: hidden;
+      position: sticky;
+      top: 84px;
+      grid-area: 1 / 2 / span 10 / 3;
+      align-self: start;
+      min-height: 390px;
+      margin-left: 20px;
+      padding: 26px 30px 16px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: var(--paper-2);
+    }
+    :global(html[data-js]) .stop[data-open] .stop-body {
+      visibility: visible;
+    }
+    :global(html[data-js]) .stop-body .city {
+      margin: 0 0 10px;
+    }
+    :global(html[data-js]) .stop-body .line {
+      margin-top: 0;
+      font: 25px/1.3 var(--title);
+    }
+    :global(html[data-js]) .demo {
+      --scene: var(--paper);
+      margin-top: 22px;
+    }
+  }
+</style>
+
+<script>
+  import { nextIndex } from './timeline';
+
+  const root = document.querySelector<HTMLElement>('[data-career]');
+  if (root) {
+    const stops = [...root.querySelectorAll<HTMLElement>('.stop')];
+    const tabs = stops.map((stop) => {
+      const text = stop.querySelector<HTMLElement>('.tab')!;
+      const button = document.createElement('button');
+      for (const { name, value } of text.attributes) button.setAttribute(name, value);
+      button.type = 'button';
+      button.setAttribute('aria-expanded', String(stop.hasAttribute('data-open')));
+      button.setAttribute('aria-controls', stop.querySelector('.stop-body')!.id);
+      button.append(...text.childNodes);
+      text.replaceWith(button);
+      return button;
+    });
+    const set = (index: number, isOpen: boolean) => {
+      stops[index].toggleAttribute('data-open', isOpen);
+      tabs[index].setAttribute('aria-expanded', String(isOpen));
+    };
+    const isOpen = (index: number) => stops[index].hasAttribute('data-open');
+    const select = (index: number) => stops.forEach((_, i) => set(i, i === index));
+    const WIDE = matchMedia('(min-width: 900px)');
+    WIDE.addEventListener('change', () => {
+      const last = stops.findLastIndex((_, i) => isOpen(i));
+      if (WIDE.matches) select(last === -1 ? stops.length - 1 : last);
+    });
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => (WIDE.matches ? select(index) : set(index, !isOpen(index))));
+      tab.addEventListener('keydown', (event) => {
+        const target = nextIndex(index, event.key, tabs.length, false);
+        if (target === null) return;
+        event.preventDefault();
+        if (WIDE.matches) select(target);
+        tabs[target].focus();
+      });
+    });
+  }
+</script>

@@ -1,0 +1,529 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+import { CHAPTERS, idOf, placesOf } from './map/places';
+import { firstSlide, slidesOf } from './map/slides';
+import { story } from './story';
+
+const chapters = CHAPTERS.map((chapter) => {
+  const slides = slidesOf(chapter);
+  return { chapter, places: placesOf(chapter), slides, first: firstSlide(slides), hasPhotos: slides.some(({ photo }) => photo) };
+});
+---
+
+<section class="part light-23" id="map" aria-labelledby="map-title">
+  <div class="part-in">
+    <span class="eyebrow">23:00</span>
+    <h2 id="map-title">Where I’ve been</h2>
+
+    <div class="atlas" data-atlas>
+      <div class="tabs needs-js" role="tablist" aria-label="Where I’ve been">
+        {
+          CHAPTERS.map(({ id, title }, i) => (
+            <button class="tab" type="button" role="tab" id={`tab-${id}`} aria-controls={`chapter-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              {title}
+            </button>
+          ))
+        }
+      </div>
+      <div class="chapters">
+        {
+          chapters.map(({ chapter, places, slides, first, hasPhotos }, i) => (
+            <div class="chapter" id={`chapter-${chapter.id}`} role="tabpanel" aria-labelledby={`tab-${chapter.id}`} data-open={i === 0 ? '' : undefined}>
+              <h3 class="chapter-title">{chapter.title}</h3>
+              <p class="lede">{chapter.lede}</p>
+              <div class="frame needs-js" aria-hidden="true" data-frame>
+                <canvas />
+                <div class="pins" data-pins />
+                <svg class="moves" data-moves />
+                <span class="credit">Map data: Natural Earth</span>
+              </div>
+              <div class="index needs-js">
+                {chapter.groups.map(({ title, places: grouped }) => (
+                  <div>
+                    {title && <p class="eyebrow">{title}</p>}
+                    <ul role="list">
+                      {grouped.map((place) => (
+                        <li>
+                          <button class="place" type="button" data-place={places.indexOf(place)} aria-current={place === slides[first]!.place ? 'true' : 'false'}>
+                            <span>{place.name}</span>
+                            {place.years && <span class="years">{place.years}</span>}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <div class="show" role="group" aria-label="Places, one at a time" data-show data-photos={hasPhotos ? '' : undefined}>
+                <div class="controls needs-js">
+                  <button class="btn arrow" type="button" aria-label="Previous place" data-step="-1">←</button>
+                  <button class="btn arrow" type="button" aria-label="Next place" data-step="1">→</button>
+                  <span class="count" data-count>{`${first + 1} / ${slides.length}`}</span>
+                  <span class="visually-hidden" aria-live="polite" data-live />
+                </div>
+                <ol class="slides" role="list">
+                  {slides.map(({ place, photo }, s) => (
+                    <li class="slide" data-slide={places.indexOf(place)} data-current={s === first ? '' : undefined} data-id={idOf(place)}>
+                      {photo && (
+                        <div class="slide-photo">
+                          <PhotoSlot photo={photo} sizes="(min-width: 760px) 340px, 100vw" />
+                        </div>
+                      )}
+                      <div class="words">
+                        <h4>{place.name}</h4>
+                        {(place.years || place.region) && <p class="where">{[place.region, place.years].filter(Boolean).join(' · ')}</p>}
+                        {place.memories.map(({ id, line }) => {
+                          const { moment } = story.places[id];
+                          return (
+                            <>
+                              {line && <p>{line}</p>}
+                              {moment.status === 'final' && <p class="moment">{moment.text}</p>}
+                            </>
+                          );
+                        })}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p class="next"><em>Where next?</em> Europe. One day, Japan.</p>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 16px;
+  }
+  .tab {
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .tab:hover {
+    color: var(--ink);
+  }
+  .tab[aria-selected='true'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .lede {
+    margin: 0 0 14px;
+  }
+  .frame {
+    position: relative;
+    grid-area: map;
+    height: 420px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--paper-2) 45%, var(--paper));
+    cursor: pointer;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .credit {
+    position: absolute;
+    right: 8px;
+    bottom: 5px;
+    padding: 0 3px;
+    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    color: var(--muted);
+    font: 10px var(--mono);
+  }
+  .moves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+  }
+  .moves :global(path) {
+    stroke-dasharray: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .frame {
+      --beat: 90ms;
+    }
+    .frame:has(.moves :global(path)) {
+      --beat: 380ms;
+    }
+    .frame[data-play] .pins :global(.dot) {
+      animation: pop 0.45s calc(var(--turn) * var(--beat)) cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+    }
+    .frame[data-play] .pins :global(.name) {
+      animation: appear 0.3s calc(var(--turn) * var(--beat) + 0.1s) backwards;
+    }
+    .frame[data-play] .moves :global(path) {
+      animation: travel var(--beat) calc(var(--turn) * var(--beat)) linear backwards;
+    }
+    .pins :global([data-current] .dot::after) {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: ring 1.3s 0.2s ease-out 3;
+    }
+  }
+  @keyframes pop {
+    from {
+      scale: 0;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes travel {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes ring {
+    from {
+      opacity: 1;
+      scale: 0.8;
+    }
+    to {
+      opacity: 0;
+      scale: 3.2;
+    }
+  }
+  .pins :global(> *) {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .pins :global(.dot) {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+  .pins :global(.name) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0 3px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--paper) 72%, transparent);
+    color: var(--ink);
+    font: 11px/1.35 var(--mono);
+    white-space: nowrap;
+  }
+  .pins :global(.right .name) {
+    transform: translate(8px, -50%);
+  }
+  .pins :global(.left .name) {
+    transform: translate(calc(-100% - 8px), -50%);
+  }
+  .pins :global(.above .name) {
+    transform: translate(-50%, calc(-100% - 7px));
+  }
+  .pins :global(.below .name) {
+    transform: translate(-50%, 7px);
+  }
+  .pins :global([data-current].pin) {
+    z-index: 1;
+  }
+  .pins :global([data-current] .dot) {
+    background: var(--accent);
+    box-shadow:
+      0 0 0 3px var(--paper),
+      0 0 0 5px var(--accent);
+  }
+  .pins :global([data-current] .name) {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .pins :global(.right[data-current] .name) {
+    transform: translate(11px, -50%);
+  }
+  .pins :global(.left[data-current] .name) {
+    transform: translate(calc(-100% - 11px), -50%);
+  }
+  .pins :global(.above[data-current] .name) {
+    transform: translate(-50%, calc(-100% - 10px));
+  }
+  .pins :global(.below[data-current] .name) {
+    transform: translate(-50%, 10px);
+  }
+  .pins :global(.view-title) {
+    color: var(--muted);
+    font: 10px/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pins :global(.outline) {
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+  }
+  .pins :global(.outline[data-current]) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .index {
+    grid-area: index;
+  }
+  .index ul,
+  .slides {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .index .eyebrow {
+    margin: 0 0 2px;
+  }
+  .index div + div {
+    margin-top: 12px;
+  }
+  .place {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    min-height: 36px;
+    padding: 5px 10px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+  .place:hover,
+  .place[aria-current='true'] {
+    background: var(--paper-2);
+  }
+  .place[aria-current='true'] {
+    box-shadow: inset 3px 0 0 var(--accent);
+    color: var(--accent);
+  }
+  .years {
+    color: var(--muted);
+    font: 12px var(--mono);
+    white-space: nowrap;
+  }
+  .show {
+    grid-area: show;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .arrow {
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .count {
+    min-width: 9ch;
+    white-space: nowrap;
+    margin-left: 6px;
+    color: var(--muted);
+    font: 12px var(--mono);
+  }
+  h4 {
+    margin: 0;
+    font: 400 30px/1.15 var(--title);
+  }
+  .words p {
+    margin: 6px 0 0;
+  }
+  .words .where {
+    margin-top: 4px;
+    color: var(--muted);
+    font: 12px/1.6 var(--mono);
+  }
+  .moment {
+    font-style: italic;
+  }
+  .next {
+    margin: 30px 0 0;
+  }
+
+  .chapter-title {
+    margin: 26px 0 4px;
+    font-size: 26px;
+  }
+  .slide {
+    margin: 0 0 18px;
+  }
+  .slide h4 {
+    font-size: 21px;
+  }
+  .slide-photo {
+    max-width: 420px;
+    margin-bottom: 8px;
+  }
+
+  :global(html[data-js] .part:not([data-plain])) {
+    .chapters,
+    .slides {
+      display: grid;
+    }
+    .chapter,
+    .slide {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+    .chapter {
+      display: grid;
+      grid-template:
+        'lede lede' auto
+        'map index' auto
+        'show show' auto / minmax(0, 1.6fr) minmax(0, 1fr);
+      align-content: start;
+      column-gap: 24px;
+    }
+    .chapter:not([data-open]),
+    .slide:not([data-current]) {
+      visibility: hidden;
+    }
+    .chapter:not([data-open]) .slide-photo :global(img),
+    .slide:not([data-current]) .slide-photo :global(img) {
+      display: none;
+    }
+    .chapter-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .lede {
+      grid-area: lede;
+    }
+    .show {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 18px;
+      touch-action: pan-y;
+    }
+    .slide {
+      display: flex;
+      gap: 24px;
+      margin: 0;
+    }
+    .slide h4 {
+      font-size: 30px;
+    }
+    .slide-photo {
+      flex: 0 1 min(340px, 52%);
+      min-width: 0;
+      margin: 0;
+    }
+    .controls {
+      align-self: start;
+    }
+  }
+  @media (max-width: 760px) {
+    :global(html[data-js] .part:not([data-plain])) {
+      .chapter {
+        grid-template:
+          'lede' auto
+          'map' auto
+          'show' auto
+          'index' auto / minmax(0, 1fr);
+      }
+      .show {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .slide {
+        flex-direction: column;
+        gap: 0;
+        scroll-margin-top: 64px;
+      }
+      .words {
+        display: contents;
+      }
+      .slide h4,
+      .words .where {
+        order: -1;
+      }
+      .slide-photo {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        margin: 10px 0 4px;
+      }
+      .slide h4 {
+        font-size: 26px;
+      }
+    }
+    .frame {
+      height: 360px;
+    }
+    .index {
+      margin-top: 16px;
+    }
+    .index ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+    }
+    .place {
+      min-height: 44px;
+      align-items: center;
+    }
+    .index .years {
+      display: none;
+    }
+    .tabs {
+      gap: 5px;
+    }
+    .tab {
+      padding: 6px 8px;
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 359.98px) {
+    .pins :global(.name) {
+      font-size: 10px;
+    }
+  }
+  @media (max-width: 960px), (pointer: coarse) {
+    .place {
+      min-height: 44px;
+    }
+  }
+</style>

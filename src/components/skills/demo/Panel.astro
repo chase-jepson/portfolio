@@ -1,0 +1,50 @@
+---
+import { reachable, type Scene } from './scene';
+import Transcript from './Transcript.astro';
+import type { Line } from './transcripts';
+
+interface Props {
+  id: string;
+  title: string;
+  isFirst?: boolean;
+  scene: Scene;
+  outcome: string;
+  notes: readonly string[];
+  source: string;
+  lines: readonly Line[];
+}
+const { id, title, isFirst, scene, outcome, notes, source, lines } = Astro.props;
+const start = scene.steps[scene.start]!;
+const steps = reachable(scene).map((step) => scene.steps[step]!);
+const statuses = [...new Set(steps.map(({ status }) => status))];
+const slots = Array.from({ length: Math.max(...steps.map(({ actions }) => actions.length)) }, (_, index) => start.actions[index]);
+---
+
+<div class="panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={id} data-panel={id} data-shown={isFirst ? '' : undefined}>
+  <div class="stage">
+    <h3>{title}</h3>
+    <div class="picture"><slot /></div>
+    <div class="result">
+      <div class="status" data-tone={start.tone ?? ''}>
+        <p role="status" data-status>{start.status}</p>
+        {statuses.map((status) => <p class="room" aria-hidden="true">{status}</p>)}
+      </div>
+      <div class="actions">
+        {slots.map((action) => (
+          <button type="button" data-action disabled data-empty={action ? undefined : ''}>{action?.label}</button>
+        ))}
+      </div>
+      <p class="outcome">{outcome}</p>
+    </div>
+  </div>
+  <details>
+    <summary>How it works</summary>
+    <div class="how">
+      <ul>{notes.map((note) => <li>{note}</li>)}</ul>
+      <div>
+        <Transcript label={`What the terminal shows for /${id}`} lines={lines} />
+        <p class="source">{source}</p>
+      </div>
+    </div>
+  </details>
+</div>

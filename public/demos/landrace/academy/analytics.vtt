@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.560
+Before any chart goes on any dashboard, stop and answer two questions in writing.
+
+00:00:05.960 --> 00:00:09.000
+First: what decision does this chart actually inform.
+
+00:00:09.700 --> 00:00:14.120
+Second: what action does it trigger when the metric crosses a documented threshold.
+
+00:00:14.740 --> 00:00:16.380
+Both answers have to be specific.
+
+00:00:17.020 --> 00:00:19.360
+Do not say helps the GM understand the business.
+
+00:00:19.820 --> 00:00:20.760
+That is not a decision.
+
+00:00:21.480 --> 00:00:25.680
+Say tells the GM whether to move a budtender from the back to the register four when the
+
+00:00:25.680 --> 00:00:26.860
+queue crosses three deep.
+
+00:00:26.860 --> 00:00:28.420
+That is a decision.
+
+00:00:28.420 --> 00:00:30.520
+Do not say lets the owner monitor margin.
+
+00:00:30.520 --> 00:00:32.000
+That is not an action.
+
+00:00:32.000 --> 00:00:37.440
+Say if cash-effective margin drops below 12 percent for two consecutive months on adult-use,
+
+00:00:37.440 --> 00:00:42.680
+the owner reopens vendor cost negotiation with the top three concentrate suppliers within 14 days.
+
+00:00:42.680 --> 00:00:44.480
+That is an action.
+
+00:00:44.480 --> 00:00:47.760
+Both answers together fit on one line in the chart's metadata.
+
+00:00:47.760 --> 00:00:52.880
+Here is the rule and it is hard: any chart whose designer cannot write that line in under
+
+00:00:52.880 --> 00:00:55.560
+30 seconds is a chart that gets cut at the next quarterly pruning.
+
+00:00:55.560 --> 00:00:58.000
+The 30-second test is not arbitrary.
+
+00:00:58.000 --> 00:01:03.260
+It is the speed at which a competent operator can recall the decision context for a chart they
+
+00:01:03.260 --> 00:01:03.460
+own.
+
+00:01:03.460 --> 00:01:06.160
+If the owner has to think about it for two minutes,
+
+00:01:06.160 --> 00:01:09.240
+then the owner does not own a decision attached to that chart.
+
+00:01:09.240 --> 00:01:12.720
+This gate sits upstream of every other design choice.
+
+00:01:12.720 --> 00:01:19.760
+Chart type, color, layout, refresh cadence, distribution channel: all of it follows from the decision-and-action pair.
+
+00:01:19.760 --> 00:01:25.500
+The dashboard designer who picks chart type first and decision second is designing backward and produces a surface
+
+00:01:25.500 --> 00:01:28.400
+that gets glanced at for two weeks then ignored.
+
+00:01:28.400 --> 00:01:32.360
+Picking a stacked bar because the data is categorical is a chart-shape decision.
+
+00:01:32.360 --> 00:01:38.100
+Picking a stacked bar because the GM needs to see whether the category mix shift on flower is
+
+00:01:38.100 --> 00:01:40.140
+structural or seasonal is a decision-shape decision.
+
+00:01:40.140 --> 00:01:45.020
+Same chart, but only one of the two survives the next pruning.
+
+00:01:45.020 --> 00:01:50.220
+Here is how you implement this in practice: every chart on every dashboard carries a one-line subtitle that
+
+00:01:50.220 --> 00:01:51.180
+reads Decision: X.
+
+00:01:51.180 --> 00:01:55.240
+Action: when this metric crosses Y, the owner does Z.
+
+00:01:55.660 --> 00:01:56.900
+The subtitle is not decoration.
+
+00:01:57.020 --> 00:01:59.220
+It is the chart's reason for existing.
+
+00:01:59.220 --> 00:02:04.340
+A chart that cannot carry a subtitle of that specificity should not be on the dashboard.
+
+00:02:04.340 --> 00:02:07.600
+The owner field is a named human, not a job title.
+
+00:02:07.600 --> 00:02:08.380
+Buyer is a role.
+
+00:02:08.380 --> 00:02:12.260
+Maria, the lead Buyer at the flagship store is an owner.
+
+00:02:12.260 --> 00:02:15.780
+When the metric moves and nothing happens, the failure is traceable to a name.

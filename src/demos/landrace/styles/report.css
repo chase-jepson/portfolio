@@ -1,0 +1,88 @@
+@import 'tailwindcss' source(none);
+@source '../**/*.tsx';
+@source '../app/DemoBar.astro';
+@source not inline('shadow');
+@source not inline('outline');
+@source not inline('table');
+
+@custom-variant wide (@media (min-width: 55rem));
+@custom-variant snug (@media (55rem <= width < 58.75rem));
+@custom-variant tall (@media (min-width: 64rem) and (min-height: 44rem));
+@custom-variant short (@media (max-height: 41rem));
+
+:root {
+  color-scheme: dark;
+  --bg-base: #0d0f17;
+  --bg-elevated: #131720;
+  --surface-1: #21242c;
+  --surface-2: #2a2e38;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-active: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --text-primary: #f1f3f8;
+  --text-secondary: #8890a5;
+  --text-muted: #858ba0;
+  --mint: #4dffbb;
+  --mint-soft: rgba(77, 255, 187, 0.12);
+  --mint-dim: rgba(77, 255, 187, 0.06);
+  --mint-glow: rgba(77, 255, 187, 0.25);
+  --warning: #f5a124;
+  --wrong: #fb2c36;
+  --radius-input: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+  --shadow-button:
+    rgba(255, 255, 255, 0.3) 0 1px 0 inset, rgba(77, 255, 187, 0.25) 0 4px 16px, rgba(0, 0, 0, 0.24) 0 2px 6px;
+  --shadow-hover: rgba(0, 0, 0, 0.4) 0 12px 40px, rgba(0, 0, 0, 0.3) 0 4px 12px;
+  --bar-height: 2.75rem;
+  --bar-in-scan: var(--bar-height);
+  @media (max-height: 33rem) {
+    --bar-in-scan: 0px;
+  }
+  --report-tabbar-height: 3.25rem;
+}
+
+@theme inline {
+  --color-bg-base: var(--bg-base);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-active: var(--border-active);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-mint-dim: var(--mint-dim);
+  --color-mint-glow: var(--mint-glow);
+  --color-warning: var(--warning);
+  --color-wrong: var(--wrong);
+  --z-sticky: 10;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+:root {
+  --picker-text: 32.5rem;
+  @variant short {
+    --picker-text: 30.75rem;
+  }
+  @variant tall {
+    --picker-text: 36.25rem;
+  }
+  --row-padding: clamp(0.375rem, calc((100vh - var(--bar-height) - var(--picker-text)) / 10), 1rem);
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "31a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b42",
+    "es": "Estación",
+    "en": "Station (metro stop)",
+    "blank": null,
+    "answer": null,
+    "note": "CDMX metro has 195 stations across 12 lines. Each station has a unique icon/logo so even non-Spanish speakers can navigate. Learn your key stations visually.",
+    "phonetic": "es-ta-SION",
+    "register": "both"
+  },
+  {
+    "id": "41a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b43",
+    "es": "¿Cuánto me cobra a...?",
+    "en": "How much to...? (taxi fare)",
+    "blank": "Buenas, ¿___ la Roma Norte?",
+    "answer": "cuánto me cobra a",
+    "note": "Always ask the price BEFORE getting in a taxi that doesn't use a meter. Uber and DiDi show prices upfront. For street taxis, negotiate first or insist on the meter ('taxímetro').",
+    "phonetic": "KUAN-to ME KO-bra A",
+    "register": "both"
+  },
+  {
+    "id": "51a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b44",
+    "es": "¿Por dónde queda...?",
+    "en": "How do I get to...? / Where is...?",
+    "blank": "Disculpe, ¿___ la estación de metro Insurgentes?",
+    "answer": "por dónde queda",
+    "note": "Most natural way to ask for directions in CDMX. More colloquial than '¿Dónde está?' 'Quedar' in this context means 'to be located.'",
+    "phonetic": "POR DON-de KE-da",
+    "register": "both"
+  },
+  {
+    "id": "61a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b45",
+    "es": "Marchanta / Marchante",
+    "en": "Customer / Buyer (market address)",
+    "blank": "¡Pásele, ___! ¿Qué le damos hoy?",
+    "answer": "marchanta",
+    "note": "Vendors call customers 'marchanta' (female) or 'marchante' (male) in markets and tianguis. It's a warm, commercial address. Shows they want your business.",
+    "phonetic": "mar-CHAN-ta / mar-CHAN-te",
+    "register": "casual"
+  },
+  {
+    "id": "393e62ae-8c85-55dd-8a98-06727a9ae641",
+    "es": "Pedí un Uber",
+    "en": "I ordered an Uber",
+    "blank": "Ya ___, llega en 5 minutos.",
+    "answer": "pedí un Uber",
+    "note": "Uber and DiDi are the main ride apps in CDMX. 'Pedí' = I ordered.",
+    "phonetic": "pe-DI UN U-ber",
+    "register": "casual"
+  },
+  {
+    "id": "4acef99e-9e24-5471-825f-2dac79d4e54d",
+    "es": "Derecho",
+    "en": "Straight ahead",
+    "blank": "Siga ___ dos cuadras y ahí está.",
+    "answer": "derecho",
+    "note": null,
+    "phonetic": "de-RE-cho",
+    "register": "both"
+  },
+  {
+    "id": "0de2b53a-7b92-57f4-b6ff-08da847590cf",
+    "es": "La Ecobici",
+    "en": "The bike-share system",
+    "blank": "Voy en ___, está más rápido que el Uber en hora pico.",
+    "answer": "Ecobici",
+    "note": "CDMX's bike-share system. Very popular in Roma, Condesa, Polanco, Centro.",
+    "phonetic": "LA e-ko-BI-si",
+    "register": "both"
+  },
+  {
+    "id": "71e05786-d3d1-57b7-94a0-d1e18484eec1",
+    "es": "El AICM",
+    "en": "Mexico City International Airport",
+    "blank": "Mi vuelo sale del ___ Terminal 2.",
+    "answer": "AICM",
+    "note": "Aeropuerto Internacional de la Ciudad de México. Most people just say 'el aeropuerto.'",
+    "phonetic": "EL ah-ee-seh-EH-meh",
+    "register": "both"
+  },
+  {
+    "id": "32b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c52",
+    "es": "Línea",
+    "en": "Line (metro line)",
+    "blank": null,
+    "answer": null,
+    "note": "Metro lines are identified by number AND color. Locals use both: 'línea 1' or 'línea rosa.'",
+    "phonetic": "LI-nea",
+    "register": "both"
+  },
+  {
+    "id": "42b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c53",
+    "es": "Taxímetro",
+    "en": "Taxi meter",
+    "blank": "¿Puede poner el ___, por favor? No quiero tarifa fija.",
+    "answer": "taxímetro",
+    "note": "Legal taxis in CDMX should use a meter. 'Con taxímetro, por favor' is how you insist on metered fare.",
+    "phonetic": "tak-SI-me-tro",
+    "register": "both"
+  },
+  {
+    "id": "53c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d64",
+    "es": "Semáforo",
+    "en": "Traffic light",
+    "blank": "Camina derecho hasta el ___ y ahí da vuelta a la izquierda.",
+    "answer": "semáforo",
+    "note": "Key landmark for directions. 'En el semáforo' (at the traffic light) is a common reference point. 'Crucero' (intersection) is also used.",
+    "phonetic": "se-MA-fo-ro",
+    "register": "both"
+  },
+  {
+    "id": "62b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c55",
+    "es": "Tianguis",
+    "en": "Street market (open-air)",
+    "blank": "Los martes ponen ___ aquí en la cuadra, hay de todo.",
+    "answer": "tianguis",
+    "note": "Open-air markets that pop up on specific days in different neighborhoods. Great for cheap produce, clothes, and food.",
+    "phonetic": "TYAN-ghees",
+    "register": "both"
+  },
+  {
+    "id": "9d53b7cd-3194-5774-b2cc-1a38c2e78a8b",
+    "es": "¿Cuánto cobra?",
+    "en": "How much do you charge?",
+    "blank": "¿___ hasta el Zócalo?",
+    "answer": "Cuánto cobra",
+    "note": "Use with taxi drivers before getting in. Uber shows the price in the app.",
+    "phonetic": "KUAN-to KO-bra",
+    "register": "both"
+  },
+  {
+    "id": "2aa81629-f2cb-52c0-9e86-fb093a467814",
+    "es": "A la vuelta",
+    "en": "Around the corner",
+    "blank": "El OXXO está ___, en la siguiente calle.",
+    "answer": "a la vuelta",
+    "note": null,
+    "phonetic": "A LA BUEL-ta",
+    "register": "both"
+  },
+  {
+    "id": "853ead2f-9b56-5919-8812-b471d3a22725",
+    "es": "La ciclovía",
+    "en": "The bike lane",
+    "blank": "Quédate en ___, no te metas entre los coches.",
+    "answer": "la ciclovía",
+    "note": "CDMX has expanding bike infrastructure. Sunday 'ciclovía recreativa' closes major streets to cars.",
+    "phonetic": "LA si-klo-BI-a",
+    "register": "both"
+  },
+  {
+    "id": "4bd0898c-6cc2-595c-b129-ae2421081b46",
+    "es": "La sala de espera",
+    "en": "The waiting area / gate",
+    "blank": "Ya estoy en ___, gate B7.",
+    "answer": "la sala de espera",
+    "note": "People mix Spanish and English freely for airport terms in CDMX.",
+    "phonetic": "LA SA-la DE es-PE-ra",
+    "register": "both"
+  },
+  {
+    "id": "33c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d62",
+    "es": "Transbordo",
+    "en": "Transfer (between lines)",
+    "blank": "Haz ___ en Pino Suárez para llegar a la línea 2.",
+    "answer": "transbordo",
+    "note": "Transferring between metro lines. Some transfer stations require long walks underground. Pantitlán, Pino Suárez, and Balderas are major transfer hubs.",
+    "phonetic": "trans-BOR-do",
+    "register": "both"
+  },
+  {
+    "id": "43c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d63",
+    "es": "Aquí está bien",
+    "en": "Right here is fine (to stop)",
+    "blank": "___, joven, me bajo en esta esquina.",
+    "answer": "Aquí está bien",
+    "note": "Tell the taxi driver where to stop. 'En la esquina' (at the corner) is also common. Taxis often can't stop exactly where you want due to traffic, so be flexible.",
+    "phonetic": "a-KI es-TA BIEN",
+    "register": "both"
+  },
+  {
+    "id": "54d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e74",
+    "es": "Colonia",
+    "en": "Neighborhood",
+    "blank": "Vivo en la ___ Roma, cerca del Parque México... bueno, eso ya es la Condesa.",
+    "answer": "colonia",
+    "note": "CDMX is divided into 'colonias' — neighborhoods. This is essential for addresses and navigation. Famous ones: Roma, Condesa, Polanco, Coyoacán, Del Valle. Always know which colonia you're in.",
+    "phonetic": "koh-LOH-nyah",
+    "register": "both"
+  },
+  {
+    "id": "63c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d65",
+    "es": "¿Qué le damos?",
+    "en": "What can I get you? (vendor greeting)",
+    "blank": "¡Bienvenida! ¿___ hoy, güerita?",
+    "answer": "Qué le damos",
+    "note": "How vendors greet you. Respond with what you want or 'Nada más estoy viendo' (I'm just looking). 'Güerita/güerito' is a common friendly address regardless of your actual skin tone.",
+    "phonetic": "KEH LE DA-mos",
+    "register": "casual"
+  },
+  {
+    "id": "1e88d84f-000a-5dfe-86c4-c03d3f20abf6",
+    "es": "Hay mucho tráfico",
+    "en": "There's a lot of traffic",
+    "blank": "___ en Periférico, mejor vamos por Insurgentes.",
+    "answer": "Hay mucho tráfico",
+    "note": null,
+    "phonetic": "AI MU-cho TRA-fi-ko",
+    "register": "both"
+  },
+  {
+    "id": "5f87c79c-e906-59b3-b39d-62e5e6cf9ae9",
+    "es": "La banqueta",
+    "en": "The sidewalk",
+    "blank": "Cuidado con ___, está toda rota.",
+    "answer": "la banqueta",
+    "note": "Mexican Spanish for sidewalk. In Spain they say 'acera.' CDMX sidewalks are notoriously uneven.",
+    "phonetic": "LA ban-KE-ta",
+    "register": "both"
+  },
+  {
+    "id": "72e69e57-fe38-5344-ba13-c8be6696889c",
+    "es": "El scooter eléctrico",
+    "en": "The electric scooter",
+    "blank": "___ es práctico pero los dejan en media banqueta.",
+    "answer": "El scooter eléctrico",
+    "note": null,
+    "phonetic": "EL SKOO-ter e-LEK-tri-ko",
+    "register": "both"
+  },
+  {
+    "id": "b2e7d8df-a4ac-5f52-a706-8b6b7122eb67",
+    "es": "El equipaje",
+    "en": "Luggage / baggage",
+    "blank": "¿Ya salió tu ___? La banda está en la sala 3.",
+    "answer": "equipaje",
+    "note": "'La banda' = the carousel/belt.",
+    "phonetic": "EL e-ki-PA-he",
+    "register": "both"
+  }
+]

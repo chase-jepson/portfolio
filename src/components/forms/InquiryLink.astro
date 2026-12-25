@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { ServiceId } from '../../data/services';
+import { site } from '../../data/site';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
+  service?: ServiceId;
+}
+
+const { service = '', ...rest } = Astro.props;
+---
+
+<a {...rest} href={site.linkedin} data-inquiry={service}><slot /></a>
+
+<script>
+  import dialogUrl from './dialog?worker&url';
+  import { OPEN_EVENT } from '../../lib/form-rules';
+
+  const LOAD_LIMIT_MS = 5000;
+  const loadDialog = () => import(/* @vite-ignore */ dialogUrl).catch(() => {});
+
+  async function openForm(link: HTMLAnchorElement) {
+    await Promise.race([loadDialog(), new Promise((resolve) => setTimeout(resolve, LOAD_LIMIT_MS))]);
+    const isUnanswered = link.dispatchEvent(new Event(OPEN_EVENT, { bubbles: true, cancelable: true }));
+    if (isUnanswered) location.href = link.href;
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-inquiry]').forEach((link) => {
+    link.role = 'button';
+    link.ariaHasPopup = 'dialog';
+    ['pointerenter', 'pointerdown', 'focus'].forEach((type) => link.addEventListener(type, loadDialog));
+    link.addEventListener('keydown', (event) => {
+      if (event.key !== ' ') return;
+      event.preventDefault();
+      link.click();
+    });
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      void openForm(link);
+    });
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+import KitFonts from '../../../demos/kit/KitFonts.astro';
+import { App } from '../../../demos/distributor-migration/App';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Distributor Migration Service demo</title>
+    <link rel="icon" href="data:," />
+    <KitFonts weights={[400, 500]} />
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem('distributor-migration')) document.documentElement.classList.add('has-import');
+      } catch {
+        // No storage: the demo starts at Setup.
+      }
+    </script>
+  </head>
+  <body>
+    <noscript><p>This demo needs JavaScript. The text below it says what it does.</p></noscript>
+    <div class="demo"><App client:load /></div>
+  </body>
+</html>

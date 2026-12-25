@@ -1,0 +1,36 @@
+.x-export__body { display: flex; flex-direction: column; min-height: 0; padding: 8px 24px 20px; }
+.x-export__body > .k-field { flex: none; margin-bottom: 19px; }
+.x-export .k-select { padding: 17px 48px 11px 16px; }
+.x-export .k-select + label { left: 16px; top: 7px; line-height: 12px; color: rgba(0, 0, 0, 0.6); }
+.x-export .k-field > .k-icon { color: var(--k-ink-icon); }
+.x-export__lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; flex: 0 1 400px; min-height: 120px; padding-right: 7px; overflow-y: scroll; }
+.x-columns__head { height: 30px; margin-bottom: 11px; border-bottom: 1px solid var(--k-line); }
+.x-columns__head .k-option { gap: 18px; min-height: 22px; }
+.x-columns__head b { font: 700 14px/22px var(--k-font); letter-spacing: 0.1px; }
+.x-columns__row { display: flex; align-items: center; justify-content: space-between; height: 24px; margin-bottom: 3.75px; }
+.x-columns__row .k-option { white-space: nowrap; }
+
+@container (max-height: 760px) and (min-width: 641px) {
+  .k-dialog.x-export { max-height: calc(100% - 24px); }
+  .x-export .k-dialog__head--tall { min-height: 72px; padding-top: 12px; padding-bottom: 12px; }
+  .x-export__body { padding: 0 24px 16px; }
+  .x-export__body > .k-field { margin-bottom: 14px; }
+}
+
+.x-result { display: grid; justify-items: center; gap: 8px; min-height: 0; overflow: auto; padding: 32px 24px; text-align: center; color: var(--k-text); }
+.x-result p { margin: 0; font: 400 14px/20px var(--k-font); }
+.x-result[role="alert"] .k-dialog__title { color: var(--k-error); }
+.x-result .x-spin { margin-bottom: 8px; font-size: 32px; color: var(--k-green-link); }
+@media (prefers-reduced-motion: no-preference) {
+  .x-spin { animation: x-spin 1.4s linear infinite; }
+}
+@keyframes x-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .x-export .k-dialog__head--tall { min-height: 64px; }
+  .x-export__body { padding: 4px 20px 12px; }
+  .x-export__body > .k-field { margin-bottom: 12px; }
+  .x-export__lists { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .x-columns__head { height: 44px; }
+  .x-columns__row { height: 44px; margin: 0; }
+}

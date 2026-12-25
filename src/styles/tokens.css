@@ -1,0 +1,14 @@
+:root {
+  --paper: #f3eee4;
+  --paper-2: #f8f4ec;
+  --ink: #1d1b18;
+  --muted: #73695d;
+  --rule: #d9d0c2;
+  --accent: #ac4f28;
+
+  --title: var(--serif);
+  --text: Jost, 'Jost Fallback', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+}

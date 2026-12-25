@@ -1,0 +1,120 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/fonts.css';
+import '../../../styles/global.css';
+import '../../../demos/catalog-rollout/rollout.css';
+import regular from '../../../fonts/jost-400.woff2?url';
+import Legend from '../../../demos/catalog-rollout/Legend.astro';
+import { DECISIONS, POINTS } from '../../../demos/catalog-rollout/data';
+import { BASIS_NOTE, pointDate } from '../../../demos/catalog-rollout/story';
+import { WORDS } from '../../../demos/catalog-rollout/words';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin />
+    <title>Catalog rollout timeline</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="rollout" data-mode="poster" data-near="false">
+      <header>
+        <div class="head-year">
+          <h1>From one store in eight to nine in ten</h1>
+          <p>Active stores on Catalog, Treez’s new product system</p>
+        </div>
+        <div class="head-run">
+          <p class="date" data-date></p>
+          <p class="moved" data-moved></p>
+        </div>
+        <Legend />
+      </header>
+
+      <div class="chart" data-chart>
+        <svg aria-hidden="true"></svg>
+        <p class="stat"><b data-stat></b> <span>of active stores,</span> <span data-stat-date></span></p>
+        <p class="readout" data-readout aria-hidden="true" hidden></p>
+        <input type="range" min="-139" max="196" step="any" value="196" aria-label="Move through the year" />
+      </div>
+
+      {
+        DECISIONS.map(({ id, title, prompt, options }) => (
+          <section class="decision" data-decision={id} aria-labelledby={`${id}-title`} hidden>
+            <div class="question">
+              <h2 id={`${id}-title`} tabindex="-1">
+                {title}
+              </h2>
+              <p class="prompt">{prompt}</p>
+              <div class="buttons">
+                <button type="button" class="primary" data-act="next" disabled>
+                  {WORDS.choose}
+                </button>
+              </div>
+            </div>
+            <ul class="options" role="list">
+              {options.map(({ id: optionId, label, effort, result, isReal }) => (
+                <li data-option={optionId}>
+                  <button type="button" aria-pressed="false">
+                    <span>{label}</span>
+                    {effort && <small>{effort}</small>}
+                  </button>
+                  <div class="result">
+                    <p class="tag" data-tag>
+                      {isReal ? WORDS.real : WORDS.yours}
+                    </p>
+                    <p>{result}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <footer>
+        <div class="words">
+          <p class="caption"><b data-title>{WORDS.poster.title}</b>{' '}<span data-text>{WORDS.poster.text}</span></p>
+          <Legend />
+          <p class="note">{WORDS.note}</p>
+        </div>
+        <div class="buttons">
+          <button type="button" class="quiet" data-act="skip">{WORDS.skip}</button>
+          <button type="button" class="primary" data-act="main">{WORDS.start}</button>
+        </div>
+      </footer>
+
+      <noscript>
+        <p>
+          This timeline needs JavaScript. In short: 13% of active stores used the new Catalog in April 2025, and 90% in
+          March 2026. In between, I ran a rollout in ten phases for 154 customers with one store each.
+        </p>
+      </noscript>
+
+      <div class="sr-only">
+        <table>
+          <caption>Percent of active stores on Catalog. An active store made a sale in the last 14 days.</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Active stores</th></tr></thead>
+          <tbody>
+            {
+              POINTS.map((point) => (
+                <tr>
+                  <th scope="row">{pointDate(point)}</th>
+                  <td>{`${point.stores}%${BASIS_NOTE[point.basis]}`}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="sr-only" role="status" data-say></p>
+    </main>
+    <script>
+      import { startRollout } from '../../../demos/catalog-rollout/start';
+      startRollout();
+    </script>
+  </body>
+</html>

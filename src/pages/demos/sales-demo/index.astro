@@ -1,0 +1,32 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/fonts.css';
+import '../../../demos/sales-demo/look.css';
+import regular from '../../../fonts/jost-400.woff2?url';
+import { START } from '../../../demos/sales-demo/state';
+import { demoView } from '../../../demos/sales-demo/view';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin />
+    <title>Sales demo: same cart, two states (invented data)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. With it on, you switch the state, and the same cart costs $71.00 in place of $84.84.
+      </p>
+    </noscript>
+    <main id="demo" class="demo" set:html={demoView(START)} />
+    <script>
+      import { startDemo } from '../../../demos/sales-demo/start';
+      startDemo(document.getElementById('demo')!);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "chasejepson-com",
+  "compatibility_date": "2026-12-01",
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/demos/landrace/academy/*.mp4"]
+  },
+  "send_email": [
+    {
+      "name": "RESUME_EMAIL",
+      "allowed_sender_addresses": ["project-inquiry@chasejepson.com"]
+    }
+  ],
+  "ratelimits": [
+    { "name": "RESUME_VISITOR_LIMIT", "namespace_id": "20261221", "simple": { "limit": 5, "period": 60 } },
+    { "name": "RESUME_SITE_LIMIT", "namespace_id": "20261222", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "secrets": { "required": ["RESUME_TO"] },
+  "observability": { "enabled": false },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "chasejepson.com", "custom_domain": true }]
+}

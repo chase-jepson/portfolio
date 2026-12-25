@@ -1,0 +1,55 @@
+---
+import { site } from '../../data/site';
+
+const [now, before] = site.tenure.split(/(?<=,) /);
+---
+
+<h1>{site.name}</h1>
+<p class="tenure">{now} <span>{before}</span></p>
+<p class="role">{site.role}</p>
+<p class="headline">{site.headline}</p>
+
+<style>
+  h1 {
+    font-size: clamp(44px, 5vw, 56px);
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+  }
+  .tenure,
+  .role {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .tenure {
+    margin-top: 10px;
+    text-wrap: wrap;
+  }
+  .tenure span {
+    white-space: nowrap;
+  }
+  .role {
+    margin-top: 2px;
+    color: var(--muted);
+  }
+  .headline {
+    margin: 12px 0 -4px;
+    color: var(--accent);
+    font-size: clamp(21px, 2.4vw, 25px);
+    font-style: italic;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  @media (max-width: 479.98px) {
+    .role {
+      font-size: clamp(13px, 3.6vw, 16px);
+    }
+    .tenure {
+      margin-top: 4px;
+    }
+    .headline {
+      margin: 8px 0 -8px;
+    }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+interface Props {
+  items: { slug: string; note: string; title: string }[];
+  credit: string;
+}
+
+const { items, credit } = Astro.props;
+---
+
+<section class="proof" aria-labelledby="proof">
+  <h2 id="proof" class="label">Try the work</h2>
+  <p class="about">{credit}</p>
+  <ul role="list">
+    {
+      items.map(({ slug, note, title }) => (
+        <li class="row">
+          <h3>
+            <a href={`/work/${slug}/`} data-astro-prefetch>
+              {title}
+            </a>
+          </h3>
+          <p class="note">{note}</p>
+          <span class="hint" aria-hidden="true">→</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .proof {
+    margin-top: 40px;
+  }
+  .about {
+    max-width: 720px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template:
+      'title hint' auto
+      'note hint' auto
+      / minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    padding: 16px 6px;
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.2s;
+  }
+  h3 {
+    grid-area: title;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  h3 a:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  p {
+    margin: 0;
+  }
+  .note {
+    grid-area: note;
+    max-width: 620px;
+    line-height: 1.5;
+  }
+  .hint {
+    grid-area: hint;
+    align-self: center;
+    color: var(--accent);
+    font-size: 20px;
+    white-space: nowrap;
+    transition: transform 0.2s;
+  }
+  .row:is(:hover, :focus-within) {
+    background: var(--paper-2);
+  }
+  .row:is(:hover, :focus-within) .hint {
+    transform: translateX(4px);
+  }
+</style>

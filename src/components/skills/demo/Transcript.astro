@@ -1,0 +1,22 @@
+---
+import type { Line } from './transcripts';
+
+interface Props {
+  label: string;
+  lines: readonly Line[];
+}
+const { label, lines } = Astro.props;
+const speaker = (line: Line) => {
+  if (line.kind === 'message') return `Message from ${line.from}`;
+  return { me: 'Me', agent: 'Claude', script: 'Script' }[line.kind];
+};
+---
+
+<div class="transcript" role="group" aria-label={label} tabindex="0">
+  {lines.map((line) => (
+    <div class="line" data-kind={line.kind} data-failed={line.kind === 'script' && line.failed ? '' : undefined}>
+      <span class="speaker">{speaker(line)}</span>
+      {line.kind === 'script' ? <Fragment><code>{line.command}</code><pre>{line.output}</pre></Fragment> : <p>{line.text}</p>}
+    </div>
+  ))}
+</div>

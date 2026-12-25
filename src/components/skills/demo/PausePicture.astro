@@ -1,0 +1,28 @@
+---
+import { firstTexts, partOf } from './part';
+import { pause } from './scenes/pause';
+
+const part = partOf(pause);
+const first = firstTexts(pause);
+const alarms = [
+  { id: 'first', time: '2 PM', from: 'First pause', hourAngle: 60 },
+  { id: 'second', time: '5 PM', from: 'Second pause', hourAngle: 150 },
+];
+---
+
+<div class="alarms">
+  {alarms.map(({ id, time, from, hourAngle }) => (
+    <div class="alarm" role="group" aria-label={`The ${time} alarm`} {...part(id)}>
+      <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
+        <path d="M16 20 8 12M64 20l8-8" />
+        <circle cx="40" cy="42" r="28" />
+        <path class="minute" d="M40 42V22" />
+        <path d="M40 42V30" transform={`rotate(${hourAngle} 40 42)`} />
+      </svg>
+      <p><small>{from}</small> <b>{time}</b> <span data-text={id}>{first[id]}</span></p>
+    </div>
+  ))}
+  <div class="work" {...part('work')}>
+    <b>The work</b><span data-text="work">{first.work}</span><i class="meter" aria-hidden="true"></i>
+  </div>
+</div>

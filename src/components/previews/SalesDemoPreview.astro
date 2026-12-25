@@ -1,0 +1,412 @@
+---
+import { STORES } from '../../demos/sales-demo/data';
+import { printed } from '../../demos/sales-demo/rows';
+import { START, next } from '../../demos/sales-demo/state';
+import { reelDigits } from '../../demos/sales-demo/view';
+import { noteFor } from '../../demos/sales-demo/words';
+
+const there = next(START, { do: 'switch', store: 'lookout-road' });
+const receipts = [printed(START), printed(there)] as const;
+const [before, after] = receipts;
+const taxes = receipts.map(({ sums }, i) => ({ side: i === 0 ? 'was' : 'now', ...sums.find(({ key }) => key === 'tax')! }));
+const cart = after.sums.find(({ key }) => key === 'subtotal')!.amount;
+const less = noteFor(there, START, 'switch').head;
+
+const from = reelDigits(before.total!);
+const reels = reelDigits(after.total!)
+  .map((digit, i) => ({ from: from[i]!, to: digit }))
+  .filter(({ to }) => to !== ' ');
+const CENTS = 2;
+const stores = [
+  { side: 'was', ...STORES['ferry-lane'] },
+  { side: 'now', ...STORES['lookout-road'] },
+];
+---
+
+<div class="till">
+  <div class="stores">
+    <i class="pick"></i>
+    {
+      stores.map(({ side, name, state }) => (
+        <p class:list={['store', side]}>
+          <span class="where">{name}</span>
+          {state}
+        </p>
+      ))
+    }
+  </div>
+  <div class="slot">
+    <div class="receipt">
+      <p class="row"><span>Miles’s cart</span><span class="amount">{cart}</span></p>
+      <div class="tax">
+        <i class="marker"></i>
+        {
+          taxes.map(({ side, name, detail, amount }) => (
+            <p class:list={['row', side]}>
+              <span>
+                {name} <small>{detail}</small>
+              </span>
+              <span class="amount">{amount}</span>
+            </p>
+          ))
+        }
+      </div>
+      <p class="total">
+        <span class="word">Total</span>
+        <span class="reels">
+          $
+          {
+            reels.map(({ from: was, to }, i) => (
+              <>
+                {i === reels.length - CENTS && '.'}
+                <span class="reel">
+                  <span class="strip" style={`--was:${was};--now:${to};--i:${i}`}>
+                    {Array.from({ length: 10 }, (_, digit) => <i>{digit}</i>)}
+                  </span>
+                </span>
+              </>
+            ))
+          }
+        </span>
+      </p>
+      <p class="foot">{after.foot}</p>
+    </div>
+  </div>
+  <div class="note">
+    <p class="same">Same cart,<br />two states</p>
+    <p class="less">{less}</p>
+    <p class="why">Same cart. In {STORES['lookout-road'].state}, the tax is already in the price.</p>
+  </div>
+</div>
+
+<style>
+  .till {
+    --sheet: #fffdf8;
+    --bar: #26221d;
+    --marker: rgb(240 200 80 / 0.3);
+    --side: 14px;
+
+    display: grid;
+    grid-template: 58px minmax(0, 1fr) / minmax(0, 350px);
+    justify-content: center;
+    height: 100%;
+    padding: 11px var(--side) 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+  }
+  i {
+    font-style: normal;
+  }
+
+  .stores {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+    border-radius: 4px;
+    background: var(--bar);
+  }
+  .pick {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: calc(50% - 5px);
+    border-radius: 2px;
+    background: var(--sheet);
+    --pose: translateX(100%);
+    transform: var(--pose);
+  }
+  .store {
+    position: relative;
+    padding: 4px 12px 0;
+    color: #cfc4b4;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  .where {
+    display: block;
+    font-family: var(--title);
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .store.now {
+    color: var(--ink);
+  }
+
+  .slot {
+    margin: 0 10px;
+    padding-bottom: 14px;
+    overflow: hidden;
+  }
+  .receipt {
+    height: 133px;
+    padding: 9px 16px 0;
+    background: linear-gradient(rgb(38 34 29 / 0.16), transparent 9px) var(--sheet);
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    height: 25px;
+    line-height: 25px;
+  }
+  .amount,
+  small,
+  .foot {
+    font-family: var(--mono);
+  }
+  .amount {
+    font-size: 15px;
+  }
+  small {
+    margin-left: 3px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .tax {
+    position: relative;
+    display: grid;
+  }
+  .tax .row {
+    position: relative;
+    grid-area: 1 / 1;
+  }
+  .tax .was {
+    visibility: hidden;
+  }
+  .marker {
+    position: absolute;
+    inset: 2px -7px;
+    border-radius: 7px 3px 8px 4px;
+    background: var(--marker);
+    clip-path: inset(0 var(--wipe) 0 0);
+  }
+  .total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 45px;
+    margin-top: 3px;
+    border-top: 2px solid var(--ink);
+    font-family: var(--title);
+  }
+  .word {
+    font-size: 21px;
+  }
+  .reels {
+    display: flex;
+    font-size: 42px;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+  }
+  .reel {
+    width: 0.53em;
+    height: 1em;
+    text-align: center;
+    overflow: hidden;
+  }
+  .strip {
+    display: block;
+    --pose: translateY(calc(var(--now) * -1em));
+    transform: var(--pose);
+  }
+  .strip i {
+    display: block;
+    height: 1em;
+  }
+  .foot {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .note {
+    display: none;
+    position: relative;
+    grid-area: 1 / 2 / 3;
+    padding-top: 26px;
+    white-space: normal;
+  }
+  .same,
+  .less {
+    font-family: var(--title);
+    font-size: 29px;
+    line-height: 1.1;
+  }
+  .same {
+    position: absolute;
+    visibility: hidden;
+  }
+  .why {
+    margin-top: 9px;
+    line-height: 1.4;
+  }
+
+  @container (min-width: 510px) {
+    .till {
+      grid-template-columns: minmax(304px, 340px) minmax(150px, 190px);
+      gap: 0 22px;
+    }
+    .note {
+      display: block;
+    }
+    .slot {
+      margin-inline: 6px;
+    }
+    .receipt {
+      padding-inline: 13px;
+    }
+  }
+  @container (max-width: 319.98px) {
+    .till {
+      --side: 8px;
+    }
+    .slot {
+      margin-inline: 3px;
+    }
+    .receipt {
+      padding-inline: 10px;
+    }
+    .store {
+      padding-inline: 8px;
+    }
+    .where {
+      font-size: 18px;
+    }
+    .row {
+      font-size: 14px;
+    }
+    .amount {
+      font-size: 13px;
+    }
+    small {
+      margin-left: 0;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .receipt {
+      transform: var(--pose);
+      animation: sales-print var(--loop) steps(9) var(--loops);
+    }
+    .pick {
+      animation: sales-pick var(--loop) ease-in-out var(--loops);
+    }
+    .store.was {
+      animation: sales-left var(--loop) step-end var(--loops);
+    }
+    .store.now {
+      animation: sales-right var(--loop) step-end var(--loops);
+    }
+    .tax .was,
+    .same {
+      animation: sales-was var(--loop) step-end var(--loops);
+    }
+    .tax .now,
+    .less,
+    .why {
+      animation: sales-now var(--loop) step-end var(--loops);
+    }
+    .marker {
+      animation: sales-mark var(--loop) ease-out var(--loops);
+    }
+    .strip {
+      animation: sales-roll var(--loop) cubic-bezier(0.3, 0.9, 0.3, 1) calc(var(--i) * 0.09s) var(--loops) backwards;
+    }
+    .foot {
+      animation: sales-foot var(--loop) step-end var(--loops);
+    }
+  }
+  @keyframes sales-print {
+    0% {
+      --pose: translateY(-100%);
+    }
+    8%,
+    100% {
+      --pose: translateY(0);
+    }
+  }
+  @keyframes sales-pick {
+    0%,
+    20% {
+      --pose: translateX(0);
+    }
+    24%,
+    100% {
+      --pose: translateX(100%);
+    }
+  }
+  @keyframes sales-left {
+    0% {
+      color: var(--ink);
+    }
+    22%,
+    100% {
+      color: #cfc4b4;
+    }
+  }
+  @keyframes sales-right {
+    0% {
+      color: #cfc4b4;
+    }
+    22%,
+    100% {
+      color: var(--ink);
+    }
+  }
+  @keyframes sales-was {
+    0% {
+      visibility: visible;
+    }
+    25%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes sales-now {
+    0% {
+      visibility: hidden;
+    }
+    25%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes sales-mark {
+    0%,
+    25% {
+      --wipe: 100%;
+    }
+    30%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+  @keyframes sales-roll {
+    0%,
+    27% {
+      --pose: translateY(calc(var(--was) * -1em));
+    }
+    36%,
+    100% {
+      --pose: translateY(calc(var(--now) * -1em));
+    }
+  }
+  @keyframes sales-foot {
+    0% {
+      visibility: hidden;
+    }
+    39%,
+    100% {
+      visibility: visible;
+    }
+  }
+</style>

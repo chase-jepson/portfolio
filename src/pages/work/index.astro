@@ -1,0 +1,106 @@
+---
+import PauseButton from '../../components/previews/PauseButton.astro';
+import WorkGroup from '../../components/work/WorkGroup.astro';
+import { site } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNumbered } from '../../lib/projects';
+import { absoluteUrl, collectionPage } from '../../lib/structured-data';
+import { groupWork } from '../../lib/work';
+
+const title = `Work: product management, implementation and data · ${site.name}`;
+const groups = groupWork(await getNumbered('work'));
+---
+
+<BaseLayout
+  title={title}
+  description="My work at Treez, a cannabis point-of-sale company, as demos: product management, implementation, data migration and analytics. Stores are invented."
+  schema={collectionPage({ url: absoluteUrl('/work/'), name: title })}
+>
+  <h1 class="page-title">All work</h1>
+  <p class="page-intro">
+    My work at Treez, a cannabis point-of-sale company, as demos you can use. Stores, people and products are invented.
+  </p>
+  <div class="tools">
+    <nav class="jump" aria-label="Groups">
+      {
+        groups.map(({ id, name, rows }) => (
+          <a class="tap" href={`#${id}`}>
+            {name} <span>{rows.length}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <a class="find tap" href="/search/">Search by skill</a>
+    <PauseButton label="previews" />
+  </div>
+  {groups.map((group) => <WorkGroup {...group} />)}
+</BaseLayout>
+
+<style>
+  .page-intro {
+    text-wrap-style: balance;
+  }
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 22px;
+    margin-top: 16px;
+    color: var(--muted);
+    font: 11px/1.6 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+  .jump a {
+    gap: 0.7em;
+  }
+  .jump a:not(:hover) {
+    text-decoration: none;
+  }
+  .find {
+    margin-left: auto;
+  }
+  .jump span {
+    color: var(--muted);
+  }
+  @media (max-width: 640px), (pointer: coarse) {
+    .tools,
+    .jump {
+      row-gap: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .tools {
+      justify-content: flex-start;
+      margin-top: 8px;
+    }
+    .jump {
+      display: contents;
+    }
+    .find {
+      display: none;
+    }
+    .tools :global(.pause-label) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .page-intro {
+      font-size: 18px;
+    }
+  }
+</style>
+
+<script>
+  import '../../components/previews/cards';
+</script>

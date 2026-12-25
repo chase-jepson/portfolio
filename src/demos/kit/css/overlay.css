@@ -1,0 +1,10 @@
+@layer kit {
+.k-dim { background: rgba(0, 0, 0, 0.4); }
+.k-x { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: var(--k-green-dark); cursor: pointer; }
+.k-x svg { display: block; width: 12px; height: 12px; }
+
+.k-overlay-btn { height: 28px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--k-green); color: var(--k-ink); font: 500 12px/12px var(--k-font); white-space: nowrap; cursor: pointer; }
+.k-overlay-btn:hover { background: var(--k-green-strong); }
+.k-overlay-btn--outline { height: 30px; border: 1px solid var(--k-green-dark); background: var(--k-overlay-card); color: var(--k-green-dark); }
+.k-overlay-btn--outline:hover { background: var(--k-green-mist); }
+}

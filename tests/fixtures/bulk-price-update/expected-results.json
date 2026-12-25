@@ -1,0 +1,628 @@
+{
+ "rowNumbers": "Row 1 is the first data row, as in the real tool. In a spreadsheet that is line 2.",
+ "deliberateErrors": [
+  {
+   "n": 1,
+   "caughtAt": "file check",
+   "kind": "Currency sign in a number cell",
+   "row": 8,
+   "skuId": "SKU-2008",
+   "column": "Base Price",
+   "badValue": "$24.00",
+   "fix": "24.00",
+   "why": "Spreadsheet currency format adds the sign."
+  },
+  {
+   "n": 2,
+   "caughtAt": "file check",
+   "kind": "Two tier names on one product",
+   "row": 7,
+   "skuId": "SKU-2007",
+   "column": "Price Tier Name",
+   "badValue": "Everyday Flower",
+   "fix": "Top Shelf Flower",
+   "why": "A tier belongs to the whole product. The manager changed two of its three rows."
+  },
+  {
+   "n": 3,
+   "caughtAt": "file check",
+   "kind": "Three decimals in a store price",
+   "row": 17,
+   "skuId": "SKU-2017",
+   "column": "Weir Street - Price",
+   "badValue": "36.555",
+   "fix": "36.55",
+   "why": "A formula result was pasted in. The tool refuses to round money."
+  },
+  {
+   "n": 4,
+   "caughtAt": "file check",
+   "kind": "Same SKU twice, with two prices",
+   "row": 21,
+   "skuId": "SKU-2013",
+   "column": "TreezVariantId",
+   "badValue": "SKU-2013 again, with Base Price 16.00",
+   "fix": "Delete the second row. The file goes from 40 rows to 39.",
+   "why": "A row was copied and forgotten."
+  },
+  {
+   "n": 5,
+   "caughtAt": "import",
+   "kind": "Base price on a product that uses a tier",
+   "row": 15,
+   "skuId": "SKU-2015",
+   "column": "Base Price",
+   "badValue": "9.00",
+   "fix": "Clear the cell, or change how the product is priced first.",
+   "why": "The tier sets the price. Saving a base price would look like a change and do nothing."
+  },
+  {
+   "n": 6,
+   "caughtAt": "import",
+   "kind": "Misspelled tier name in a store cell",
+   "row": 30,
+   "skuId": "SKU-2029",
+   "column": "Ferry Lane - Price",
+   "badValue": "Two for Eigthy",
+   "fix": "Two for Eighty",
+   "why": "The file check cannot know tier names. The rest of the row still applies."
+  }
+ ],
+ "step1FileCheck": {
+  "file": "january-prices.csv",
+  "rowsChecked": 40,
+  "rowsNeedingAttention": 7,
+  "validRows": 33,
+  "alertTitle": "7 of 40 rows need attention",
+  "why": "Four mistakes flag more than four rows: a duplicate flags both copies, and a tier conflict flags every row of the product.",
+  "rows": [
+   {
+    "row": 5,
+    "skuId": "SKU-2005",
+    "skuName": "Midnight Orchard - 3.5 g",
+    "errors": [
+     "Price Tier Name conflicts across rows sharing TreezProductId \"PRD-1002\": \"Everyday Flower\", \"Top Shelf Flower\""
+    ]
+   },
+   {
+    "row": 6,
+    "skuId": "SKU-2006",
+    "skuName": "Midnight Orchard - 7 g",
+    "errors": [
+     "Price Tier Name conflicts across rows sharing TreezProductId \"PRD-1002\": \"Everyday Flower\", \"Top Shelf Flower\""
+    ]
+   },
+   {
+    "row": 7,
+    "skuId": "SKU-2007",
+    "skuName": "Midnight Orchard - 14 g",
+    "errors": [
+     "Price Tier Name conflicts across rows sharing TreezProductId \"PRD-1002\": \"Everyday Flower\", \"Top Shelf Flower\""
+    ]
+   },
+   {
+    "row": 8,
+    "skuId": "SKU-2008",
+    "skuName": "Harbor Fog - 0.5 g",
+    "errors": [
+     "Base Price must be an amount from 0 to 999999.99 with at most 2 decimal places, written with digits only (for example 19.99)."
+    ]
+   },
+   {
+    "row": 13,
+    "skuId": "SKU-2013",
+    "skuName": "Peach Fizz Gummies - 100 mg",
+    "errors": [
+     "TreezVariantId \"SKU-2013\" is duplicated in this file (also on row(s) 21)"
+    ]
+   },
+   {
+    "row": 17,
+    "skuId": "SKU-2017",
+    "skuName": "Copper Kettle Live Resin - 1 g",
+    "errors": [
+     "\"36.555\" is not a valid price for store \"Weir Street\". Enter an amount from 0 to 999999.99 with at most 2 decimal places, written with digits only (for example 19.99), or a price tier name."
+    ]
+   },
+   {
+    "row": 21,
+    "skuId": "SKU-2013",
+    "skuName": "Peach Fizz Gummies - 100 mg",
+    "errors": [
+     "TreezVariantId \"SKU-2013\" is duplicated in this file (also on row(s) 13)"
+    ]
+   }
+  ]
+ },
+ "step2FixedFile": {
+  "file": "january-prices.csv",
+  "rowsChecked": 39,
+  "rowsNeedingAttention": 0,
+  "primaryButton": "Import 39 Rows",
+  "confirmTitle": "Import 39 price update rows?"
+ },
+ "step3Import": {
+  "status": "Completed with Errors",
+  "totalRecords": 39,
+  "processed": 39,
+  "errors": 2,
+  "succeeded": 37,
+  "failedRows": [
+   {
+    "row": 15,
+    "skuId": "SKU-2015",
+    "skuName": "Campfire Pre-Roll - 1 g",
+    "message": "Unchanged: Price Tier. Failed: Base Price (product is priced by a price tier; change its pricing on the product first)."
+   },
+   {
+    "row": 29,
+    "skuId": "SKU-2029",
+    "skuName": "Northlight - 1 g",
+    "message": "Applied: Base Price, Lookout Road. Failed: Ferry Lane (price tier \"Two for Eigthy\" not found)."
+   }
+  ],
+  "rowsThatChangedNothing": [
+   4,
+   11,
+   14,
+   16,
+   19,
+   20,
+   23,
+   24,
+   30,
+   33,
+   35,
+   37,
+   38,
+   39
+  ],
+  "priceChanges": {
+   "total": 25,
+   "Product tier": 3,
+   "SKU base price": 17,
+   "Store price": 5
+  }
+ },
+ "step4LaterEdits": [
+  {
+   "id": "edit-1",
+   "when": "the next morning",
+   "story": "A manager edits one base price by hand.",
+   "target": {
+    "type": "SKU base price",
+    "skuId": "SKU-2001"
+   },
+   "from": 32.0,
+   "to": 31.0
+  },
+  {
+   "id": "edit-2",
+   "when": "the next morning",
+   "story": "The Lookout Road manager matches a competitor.",
+   "target": {
+    "type": "Store price",
+    "skuId": "SKU-2017",
+    "store": "Lookout Road"
+   },
+   "from": 39.5,
+   "to": 37.0
+  },
+  {
+   "id": "edit-3",
+   "when": "that afternoon",
+   "story": "Someone makes the Summer Special tier inactive, because the season is over.",
+   "target": {
+    "type": "Price tier",
+    "tier": "Summer Special"
+   },
+   "from": "active",
+   "to": "inactive"
+  }
+ ],
+ "step5UndoReview": {
+  "tabs": [
+   "Will Revert (22)",
+   "Changed Since Import (2)",
+   "Tier unavailable (1)"
+  ],
+  "confirmBody": "22 price changes will be reverted. 3 prices are left as they are."
+ },
+ "step6AfterUndo": {
+  "status": "Undone",
+  "statusMessage": "Reverted 22 price changes. Skipped 2 that changed after the import. Skipped 1 whose price tier is deleted or inactive.",
+  "helperLine": "Skipped prices were changed after the import, or their price tier was deleted or made inactive, so they were left as they are.",
+  "toast": "Import undone. Some prices were left as they are."
+ },
+ "withoutLaterEdits": {
+  "why": "If the visitor undoes right away, every change goes back.",
+  "tabs": [
+   "Will Revert (25)",
+   "Changed Since Import (0)"
+  ],
+  "confirmBody": "25 price changes will be reverted.",
+  "statusMessage": "Reverted 25 price changes.",
+  "toast": "Import undone"
+ },
+ "priceChangeRows": [
+  {
+   "rows": [
+    1
+   ],
+   "product": "Lemon Static",
+   "sku": "Lemon Static - 3.5 g",
+   "skuId": "SKU-2001",
+   "priceType": "SKU base price",
+   "beforeImport": "$30.00",
+   "imported": "$32.00",
+   "nowBeforeUndo": "$31.00",
+   "undoOutcome": "Changed after the import",
+   "nowAfterUndo": "$31.00",
+   "afterUndoColumn": "Not changed"
+  },
+  {
+   "rows": [
+    2
+   ],
+   "product": "Lemon Static",
+   "sku": "Lemon Static - 7 g",
+   "skuId": "SKU-2002",
+   "priceType": "SKU base price",
+   "beforeImport": "$55.00",
+   "imported": "$58.00",
+   "nowBeforeUndo": "$58.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$55.00",
+   "afterUndoColumn": "$55.00"
+  },
+  {
+   "rows": [
+    3
+   ],
+   "product": "Lemon Static",
+   "sku": "Lemon Static - 14 g",
+   "skuId": "SKU-2003",
+   "priceType": "SKU base price",
+   "beforeImport": "$100.00",
+   "imported": "$105.00",
+   "nowBeforeUndo": "$105.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$100.00",
+   "afterUndoColumn": "$100.00"
+  },
+  {
+   "rows": [
+    5,
+    6,
+    7
+   ],
+   "product": "Midnight Orchard",
+   "sku": "All SKUs",
+   "skuId": null,
+   "priceType": "Product tier",
+   "beforeImport": "Everyday Flower",
+   "imported": "Top Shelf Flower",
+   "nowBeforeUndo": "Top Shelf Flower",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "Everyday Flower",
+   "afterUndoColumn": "Everyday Flower"
+  },
+  {
+   "rows": [
+    8
+   ],
+   "product": "Harbor Fog",
+   "sku": "Harbor Fog - 0.5 g",
+   "skuId": "SKU-2008",
+   "priceType": "SKU base price",
+   "beforeImport": "$25.00",
+   "imported": "$24.00",
+   "nowBeforeUndo": "$24.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$25.00",
+   "afterUndoColumn": "$25.00"
+  },
+  {
+   "rows": [
+    9
+   ],
+   "product": "Harbor Fog",
+   "sku": "Harbor Fog - 1 g",
+   "skuId": "SKU-2009",
+   "priceType": "SKU base price",
+   "beforeImport": "$45.00",
+   "imported": "$42.00",
+   "nowBeforeUndo": "$42.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$45.00",
+   "afterUndoColumn": "$45.00"
+  },
+  {
+   "rows": [
+    9
+   ],
+   "product": "Harbor Fog",
+   "sku": "Harbor Fog - 1 g",
+   "skuId": "SKU-2009",
+   "priceType": "Store price: Lookout Road",
+   "beforeImport": "$40.00",
+   "imported": "None",
+   "nowBeforeUndo": "None",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$40.00",
+   "afterUndoColumn": "$40.00"
+  },
+  {
+   "rows": [
+    10
+   ],
+   "product": "Sour Cherry Gummies",
+   "sku": "Sour Cherry Gummies - 100 mg",
+   "skuId": "SKU-2010",
+   "priceType": "SKU base price",
+   "beforeImport": "$18.00",
+   "imported": "$17.00",
+   "nowBeforeUndo": "$17.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$18.00",
+   "afterUndoColumn": "$18.00"
+  },
+  {
+   "rows": [
+    12
+   ],
+   "product": "Sour Cherry Gummies",
+   "sku": "Sour Cherry Gummies - 100 mg - Sample",
+   "skuId": "SKU-2012",
+   "priceType": "SKU base price",
+   "beforeImport": "$0.01",
+   "imported": "$0.02",
+   "nowBeforeUndo": "$0.02",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$0.01",
+   "afterUndoColumn": "$0.01"
+  },
+  {
+   "rows": [
+    13
+   ],
+   "product": "Peach Fizz Gummies",
+   "sku": "Peach Fizz Gummies - 100 mg",
+   "skuId": "SKU-2013",
+   "priceType": "SKU base price",
+   "beforeImport": "$18.00",
+   "imported": "$17.00",
+   "nowBeforeUndo": "$17.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$18.00",
+   "afterUndoColumn": "$18.00"
+  },
+  {
+   "rows": [
+    17
+   ],
+   "product": "Copper Kettle Live Resin",
+   "sku": "Copper Kettle Live Resin - 1 g",
+   "skuId": "SKU-2017",
+   "priceType": "SKU base price",
+   "beforeImport": "$40.00",
+   "imported": "$38.00",
+   "nowBeforeUndo": "$38.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$40.00",
+   "afterUndoColumn": "$40.00"
+  },
+  {
+   "rows": [
+    17
+   ],
+   "product": "Copper Kettle Live Resin",
+   "sku": "Copper Kettle Live Resin - 1 g",
+   "skuId": "SKU-2017",
+   "priceType": "Store price: Ferry Lane",
+   "beforeImport": "$42.00",
+   "imported": "$41.00",
+   "nowBeforeUndo": "$41.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$42.00",
+   "afterUndoColumn": "$42.00"
+  },
+  {
+   "rows": [
+    17
+   ],
+   "product": "Copper Kettle Live Resin",
+   "sku": "Copper Kettle Live Resin - 1 g",
+   "skuId": "SKU-2017",
+   "priceType": "Store price: Lookout Road",
+   "beforeImport": "None",
+   "imported": "$39.50",
+   "nowBeforeUndo": "$37.00",
+   "undoOutcome": "Changed after the import",
+   "nowAfterUndo": "$37.00",
+   "afterUndoColumn": "Not changed"
+  },
+  {
+   "rows": [
+    17
+   ],
+   "product": "Copper Kettle Live Resin",
+   "sku": "Copper Kettle Live Resin - 1 g",
+   "skuId": "SKU-2017",
+   "priceType": "Store price: Weir Street",
+   "beforeImport": "$38.00",
+   "imported": "$36.55",
+   "nowBeforeUndo": "$36.55",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$38.00",
+   "afterUndoColumn": "$38.00"
+  },
+  {
+   "rows": [
+    18
+   ],
+   "product": "Amber Pane Shatter",
+   "sku": "Amber Pane Shatter - 1 g",
+   "skuId": "SKU-2018",
+   "priceType": "SKU base price",
+   "beforeImport": "$22.00",
+   "imported": "$20.00",
+   "nowBeforeUndo": "$20.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$22.00",
+   "afterUndoColumn": "$22.00"
+  },
+  {
+   "rows": [
+    21
+   ],
+   "product": "Night Market Tincture",
+   "sku": "Night Market Tincture - 500 mg",
+   "skuId": "SKU-2021",
+   "priceType": "SKU base price",
+   "beforeImport": "$35.00",
+   "imported": "$36.00",
+   "nowBeforeUndo": "$36.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$35.00",
+   "afterUndoColumn": "$35.00"
+  },
+  {
+   "rows": [
+    22
+   ],
+   "product": "Night Market Tincture",
+   "sku": "Night Market Tincture - 1000 mg",
+   "skuId": "SKU-2022",
+   "priceType": "SKU base price",
+   "beforeImport": "$60.00",
+   "imported": "$62.00",
+   "nowBeforeUndo": "$62.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$60.00",
+   "afterUndoColumn": "$60.00"
+  },
+  {
+   "rows": [
+    25,
+    26
+   ],
+   "product": "Wickerby House Pre-Roll",
+   "sku": "All SKUs",
+   "skuId": null,
+   "priceType": "Product tier",
+   "beforeImport": "None",
+   "imported": "House Pre-Roll",
+   "nowBeforeUndo": "House Pre-Roll",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "None",
+   "afterUndoColumn": "None"
+  },
+  {
+   "rows": [
+    27,
+    28
+   ],
+   "product": "Velvet Porch",
+   "sku": "All SKUs",
+   "skuId": null,
+   "priceType": "Product tier",
+   "beforeImport": "Summer Special",
+   "imported": "Everyday Flower",
+   "nowBeforeUndo": "Everyday Flower",
+   "undoOutcome": "Price tier deleted or inactive",
+   "nowAfterUndo": "Everyday Flower",
+   "afterUndoColumn": "Not changed"
+  },
+  {
+   "rows": [
+    29
+   ],
+   "product": "Northlight",
+   "sku": "Northlight - 1 g",
+   "skuId": "SKU-2029",
+   "priceType": "SKU base price",
+   "beforeImport": "$50.00",
+   "imported": "$48.00",
+   "nowBeforeUndo": "$48.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$50.00",
+   "afterUndoColumn": "$50.00"
+  },
+  {
+   "rows": [
+    29
+   ],
+   "product": "Northlight",
+   "sku": "Northlight - 1 g",
+   "skuId": "SKU-2029",
+   "priceType": "Store price: Lookout Road",
+   "beforeImport": "None",
+   "imported": "Two for Eighty",
+   "nowBeforeUndo": "Two for Eighty",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "None",
+   "afterUndoColumn": "None"
+  },
+  {
+   "rows": [
+    31
+   ],
+   "product": "Northlight",
+   "sku": "Northlight - 1 g - Promo",
+   "skuId": "SKU-2031",
+   "priceType": "SKU base price",
+   "beforeImport": "$1.00",
+   "imported": "$0.50",
+   "nowBeforeUndo": "$0.50",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$1.00",
+   "afterUndoColumn": "$1.00"
+  },
+  {
+   "rows": [
+    32
+   ],
+   "product": "Canvas Tote",
+   "sku": "Canvas Tote - One Size",
+   "skuId": "SKU-2032",
+   "priceType": "SKU base price",
+   "beforeImport": "$20.00",
+   "imported": "$22.00",
+   "nowBeforeUndo": "$22.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$20.00",
+   "afterUndoColumn": "$20.00"
+  },
+  {
+   "rows": [
+    34
+   ],
+   "product": "Ginger Spark Soda",
+   "sku": "Ginger Spark Soda - 10 mg",
+   "skuId": "SKU-2034",
+   "priceType": "SKU base price",
+   "beforeImport": "$6.00",
+   "imported": "$5.50",
+   "nowBeforeUndo": "$5.50",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$6.00",
+   "afterUndoColumn": "$6.00"
+  },
+  {
+   "rows": [
+    36
+   ],
+   "product": "Ginger Spark Soda",
+   "sku": "Ginger Spark Soda - 100 mg",
+   "skuId": "SKU-2036",
+   "priceType": "SKU base price",
+   "beforeImport": "$22.00",
+   "imported": "$20.00",
+   "nowBeforeUndo": "$20.00",
+   "undoOutcome": "Reverted",
+   "nowAfterUndo": "$22.00",
+   "afterUndoColumn": "$22.00"
+  }
+ ]
+}

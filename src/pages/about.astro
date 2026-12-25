@@ -1,0 +1,96 @@
+---
+import '../components/about/day.css';
+import '../components/about/about.css';
+import Billiards from '../components/about/Billiards.astro';
+import Cards from '../components/about/Cards.astro';
+import Career from '../components/about/Career.astro';
+import Climbing from '../components/about/Climbing.astro';
+import DayNav from '../components/about/DayNav.astro';
+import Hello from '../components/about/Hello.astro';
+import Mycology from '../components/about/Mycology.astro';
+import TravelMap from '../components/about/TravelMap.astro';
+import InquiryLink from '../components/forms/InquiryLink.astro';
+import ResumeLink from '../components/ResumeLink.astro';
+import { SHOW_CONSULTING } from '../data/consulting-switch';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={`About ${site.name} · Product manager in Mexico City`}
+  description="Chase Jepson is a product manager at Treez who lives in Mexico City. A good day: how I think, my career from stockroom to AI, and a map of where I’ve been."
+>
+  <Fragment slot="head">
+    <meta name="theme-color" content="#f6e4cf" />
+    <script is:inline>
+      document.documentElement.setAttribute('data-js', '');
+      addEventListener('load', function () {
+        var root = document.documentElement;
+        if (!root.hasAttribute('data-ready')) root.removeAttribute('data-js');
+      });
+    </script>
+  </Fragment>
+
+  <div class="day">
+    <DayNav />
+    <Hello />
+    <div class="band band-7-9" aria-hidden="true"></div>
+    <Cards />
+    <Career />
+    <div class="band band-9-18" aria-hidden="true"></div>
+    <Climbing />
+    <div class="band band-18-20" aria-hidden="true"></div>
+    <Billiards />
+    <div class="band band-20-22" aria-hidden="true"></div>
+    <Mycology />
+    <div class="band band-22-23" aria-hidden="true"></div>
+    <TravelMap>
+      <div class="say-hi" id="say-hi">
+        <h2>Say hi</h2>
+        <p>Thanks for spending the day with me.</p>
+        <p class="contact">
+          {SHOW_CONSULTING ? (
+            <InquiryLink class="btn btn-strong">Get in touch</InquiryLink>
+          ) : (
+            <a class="btn btn-strong" href={site.linkedin}>Get in touch</a>
+          )}
+          <ResumeLink />
+          <a class="btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
+      </div>
+    </TravelMap>
+  </div>
+</BaseLayout>
+
+<style>
+  .say-hi {
+    margin-top: 96px;
+  }
+  .contact :global(.resume) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 16px;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  @media (max-width: 960px), (pointer: coarse) {
+    .contact :global(.resume) {
+      min-height: 44px;
+    }
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+  }
+  :global(html:not([data-js]) .needs-js),
+  :global(html [data-plain] .needs-js) {
+    display: none;
+  }
+</style>

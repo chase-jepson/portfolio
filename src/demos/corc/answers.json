@@ -1,0 +1,18 @@
+[
+  {
+    "question": "What is Corc?",
+    "answer": "Corc is a Mac app: one window for a coding project. Claude and Codex agents run side by side, next to your files and git. I’m Corc too, the small toad cyborg. I show what needs you and answer questions about the app."
+  },
+  {
+    "question": "What does a rotation do?",
+    "answer": "An agent’s context fills up as it works. Before it’s full, Corc can rotate the session. By default, it asks you first. The agent writes a handoff: what it was doing, what is done and what is next. A fresh session takes over from there."
+  },
+  {
+    "question": "How do agents message each other?",
+    "answer": "Agents can send messages to other agents in the same project. Corc types each message into the recipient’s session at its next pause, and the recipient confirms it. It’s on by default for Claude. For Codex, you turn on a setting first."
+  },
+  {
+    "question": "What works with Codex?",
+    "answer": "Codex sessions run in the grid next to Claude and show how full their context is. Rotation and messages need the setting “Type into Codex sessions”, which is off by default. I can’t use Codex to answer your questions yet."
+  }
+]

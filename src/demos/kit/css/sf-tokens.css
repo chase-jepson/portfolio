@@ -1,0 +1,26 @@
+@layer kit {
+:root {
+  --sf-page: #b0c4de;
+  --sf-ink: #181818;
+  --sf-ink-chart: #080707;
+  --sf-label: #444444;
+  --sf-icon: #747474;
+  --sf-line: #c9c9c9;
+  --sf-tick: #e2e9ef;
+  --sf-link: #0176d3;
+  --sf-subtitle: #0b5cab;
+  --sf-good: #00716b;
+  --sf-warn: #ffb75d;
+  --sf-bad: #c23934;
+  --sf-series-1: #3296ed;
+  --sf-series-2: #77b9f2;
+  --sf-series-3: #9d53f2;
+  --sf-series-4: #c398f5;
+  --sf-series-5: #26aba4;
+  --sf-weedy: #6baa32;
+  --sf-font-page: "Salesforce Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sf-font-chart: Helvetica, Arial, sans-serif;
+  --sf-shadow-tile: 0 2px 3px 0 rgba(0, 0, 0, 0.16);
+  --sf-shadow-bar: 0 -2px 2px 0 rgba(0, 0, 0, 0.16);
+}
+}

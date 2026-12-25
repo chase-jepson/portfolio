@@ -1,0 +1,109 @@
+---
+import { finalText, type Highlight } from '../lib/highlight';
+
+interface Props {
+  label: string;
+  highlights: Highlight[];
+  swaps?: Highlight[][];
+}
+
+const { label, highlights, swaps = [] } = Astro.props;
+---
+
+<section class:list={['highlights', { swapping: swaps.length > 0 }]} aria-label="Highlights">
+  <div class="head">
+    <span class="highlights-label">{label}</span>
+    <h2>Highlights</h2>
+  </div>
+  <dl>
+    {
+      highlights.map((highlight, i) => (
+        <div class="highlight">
+          <dt>{highlight.label}</dt>
+          {swaps.map((set) => (
+            <dt class="room" aria-hidden="true" data-text={set[i].label} />
+          ))}
+          <dd>{finalText(highlight)}</dd>
+          {swaps.map((set) => (
+            <dd class="room" aria-hidden="true" data-text={finalText(set[i])} />
+          ))}
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .head,
+  h2,
+  dt {
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-top: 1px solid var(--ink);
+  }
+  .swapping .highlights-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0;
+  }
+  .highlight {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 10px 16px 4px;
+    border-left: 1px solid var(--rule);
+  }
+  .highlight:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .highlight:last-child {
+    padding-right: 0;
+  }
+  dd {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-family: var(--title);
+    font-size: min(27px, calc((25vw - 37px) / 9));
+    line-height: 1.2;
+  }
+  dt {
+    grid-area: 2 / 1;
+    margin-top: 4px;
+    text-wrap: balance;
+  }
+  .room {
+    visibility: hidden;
+  }
+  .room::before {
+    content: attr(data-text);
+  }
+  @media (max-width: 899.98px) {
+    dl {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 14px;
+    }
+    .highlight:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .highlight:nth-child(even) {
+      padding-right: 0;
+    }
+    dd {
+      font-size: min(27px, calc((50vw - 37px) / 9));
+    }
+  }
+</style>

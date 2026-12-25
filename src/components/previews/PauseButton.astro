@@ -1,0 +1,42 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button class="pause" type="button"><span class="pause-word">Pause</span> <span class="pause-label">{label}</span></button>
+
+<style>
+  .pause {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+  .pause:hover {
+    color: var(--ink);
+  }
+  .pause-word {
+    display: inline-block;
+    min-width: 3.4em;
+    color: var(--accent);
+    text-align: left;
+  }
+  @media (max-width: 640px), (pointer: coarse) {
+    .pause {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .pause {
+      visibility: hidden;
+    }
+  }
+</style>

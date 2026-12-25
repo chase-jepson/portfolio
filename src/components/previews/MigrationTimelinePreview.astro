@@ -1,0 +1,470 @@
+---
+const STEP = 120;
+const PITCH = 180;
+type Card = readonly [mark: string, x: number, y: number, width: number, height: number, ...rows: [x: number, y: number, steps: string][]];
+const CARDS: readonly Card[] = [
+  ['edit', 6360, 5160, 2580, 1140, [6420, 5580, 'p'], [6600, 5640, 'tbbgbb'], [6420, 5760, 'p'], [8040, 5820, 'tbbgg'], [6420, 6120, 'pbtbbggbbbbbbb']],
+  ['edit', 9060, 5580, 480, 420, [9120, 5820, 'bb']],
+  ['locked', 9540, 5580, 1140, 600, [9600, 5820, 'ggbggg'], [9780, 6000, 't']],
+  ['edit', 10680, 5580, 780, 600, [10740, 5820, 'gbbb'], [10740, 6000, 'gbbb']],
+  ['locked', 9060, 6300, 600, 420, [9120, 6540, 'bbb']],
+  ['edit', 9660, 6300, 960, 420, [9720, 6540, 'bbbbg']],
+  ['locked', 10620, 6300, 600, 420, [10680, 6540, 'bbb']],
+  ['locked', 11220, 6300, 960, 780, [11280, 6540, 'bbbbb'], [11280, 6720, 'bbbbb'], [11280, 6900, 'bbb.b']],
+  ['edit', 12180, 6660, 780, 420, [12240, 6900, 'bbbb']],
+  ['check', 10200, 6720, 600, 420, [10260, 6960, 'bgg']],
+  ['edit', 9060, 7200, 480, 420, [9120, 7440, 'bb']],
+  ['locked', 9540, 7200, 480, 420, [9600, 7440, 'bb']],
+  ['locked', 10020, 7200, 600, 420, [10080, 7440, 'bbb']],
+  ['edit', 10620, 7200, 1140, 420, [10680, 7440, 'bbbbbb']],
+  ['locked', 11760, 7200, 600, 420, [11820, 7440, 'bbb']],
+  ['none', 12060, 7740, 600, 420, [12120, 7980, 'bgp']],
+  ['edit', 9060, 7860, 960, 540, [9120, 8220, 'bbbbb']],
+  ['locked', 10020, 7980, 780, 420, [10080, 8220, 'bbbb']],
+  ['edit', 10800, 7980, 780, 420, [10860, 8220, 'bggg']],
+  ['none', 11580, 7980, 480, 420, [11640, 8220, 'bg']],
+  ['none', 13920, 7980, 2040, 1140, [13980, 8220, 'bbbp'], [14520, 8400, 'btgb'], [14520, 8580, 'tbbbbbb'], [13980, 8760, 'bbbtgbbbbpp'], [14520, 8940, 'ttggbbb']],
+  ['none', 12060, 8160, 1320, 780, [12120, 8400, 'b'], [12120, 8580, 'bggtbgp'], [12120, 8760, 'pgb']],
+  ['none', 11520, 8940, 1680, 600, [11580, 9180, 'bgggg.tbp'], [12300, 9360, 'g.tbp']],
+];
+const square = (x: number, y: number) => `M${x} ${y}h${STEP}v${STEP}h-${STEP}z`;
+const steps = CARDS.flatMap(([, , , , , ...rows]) => rows.flatMap(([x, y, tones]) => [...tones].map((tone, at) => ({ tone, d: square(x + at * PITCH, y) }))));
+const dots = ['b', 't', 'g', 'p'].map((tone) => ({ tone, d: steps.filter((step) => step.tone === tone).map(({ d }) => d).join('') }));
+
+const WAY = [
+  [6480, 6180], [8900, 6180], [8900, 6038], [8016, 6038], [8016, 5880], [11420, 5880], [11420, 5970], [10716, 5970],
+  [10716, 6060], [11446, 6060], [11446, 6240], [9074, 6240], [9074, 6600], [12140, 6600], [12140, 6690], [11256, 6690],
+  [11256, 6780], [12140, 6780], [12140, 6870], [11256, 6870], [11256, 6960], [12946, 6960], [12946, 7170], [9074, 7170],
+  [9074, 7500], [12320, 7500], [12320, 7890], [9096, 7890], [9096, 8280], [11985, 8280], [11985, 8640], [13260, 8640],
+] as const;
+const way = `M${WAY.map((point) => point.join(' ')).join('L')}`;
+const lengths = WAY.slice(1).map(([x, y], at) => Math.abs(x - WAY[at]![0]) + Math.abs(y - WAY[at]![1]));
+const sum = (parts: readonly number[]) => parts.reduce((total, part) => total + part, 0);
+const TYPES_ROW = 12;
+const alongTypes = (x: number) => ((sum(lengths.slice(0, TYPES_ROW + 1)) - (WAY[TYPES_ROW + 1]![0] - x)) / sum(lengths)).toFixed(4);
+
+const NEAR = [
+  { mark: 'locked', x: 9060, y: 6300, title: 'Shared rules' },
+  { mark: 'edit', x: 9660, y: 6300, title: 'This store’s rules' },
+  { mark: 'locked', x: 10620, y: 6300, title: 'Shared rules' },
+];
+const NEAR_STEPS = CARDS.slice(4, 7).flatMap(([, , , , , ...rows]) => rows.flatMap(([x, y, tones]) => [...tones].map((tone, at) => ({ tone, x: x + at * PITCH, y }))));
+const BRANCH = 'M7 7.5v9M7 13c0-3 10-1 10-5.5M7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM7 16.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM17 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z';
+const SORT = 'M12 4l5 6H7zM12 20l-5-6h10z';
+---
+
+<div class="map" style={`--shared:${alongTypes(9360)};--store:${alongTypes(10140)}`}>
+  <div class="world">
+    {CARDS.map(([mark, x, y, width, height]) => <i class:list={['card', mark]} style={`left:${x}px;top:${y}px;width:${width}px;height:${height}px`} />)}
+    <svg class="wires" width="1" height="1">
+      <path class="wire" d={way}></path>
+      <path class="trail" pathLength="1" d={way}></path>
+      <g class="dots">{dots.map(({ tone, d }) => <path class={tone} d={d} />)}</g>
+    </svg>
+    <div class="near">
+      {NEAR.map(({ mark, x, y, title }) => <b class={mark} style={`left:${x}px;top:${y}px`}>{title}</b>)}
+      {
+        NEAR_STEPS.map(({ tone, x, y }) => (
+          <span class={tone} style={`left:${x}px;top:${y}px`}>
+            <svg viewBox="0 0 24 24"><path d={tone === 'g' ? SORT : BRANCH} /></svg>
+          </span>
+        ))
+      }
+    </div>
+    <div class="drink" style={`offset-path:path('${way}')`}>
+      <div class="held">
+        <svg viewBox="0 0 26 36"><rect class="top" x="6" y="1.5" width="14" height="6" rx="2"></rect><rect x="2.5" y="5" width="21" height="29" rx="5"></rect><rect class="band" x="2.5" y="13" width="21" height="10"></rect></svg>
+        <p class="type"><span class="wrong">EDIBLE</span><span class="right">BEVERAGE</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="panel">One seltzer’s way to a new system</p>
+</div>
+
+<style>
+  @property --timeline-zoom {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @property --timeline-x {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @property --timeline-y {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @property --timeline-way {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 1;
+  }
+
+  .map {
+    --far: -4.8;
+    --far-x: 10040;
+    --far-y: 6830;
+    --timeline-zoom: var(--far);
+    --timeline-x: var(--far-x);
+    --timeline-y: var(--far-y);
+    --timeline-way: 1;
+    --scale: pow(2, var(--timeline-zoom));
+
+    position: relative;
+    height: 100%;
+    background: radial-gradient(circle, #cfcdcd 1px, transparent 1.3px) 0 0 / 18px 18px #f7f7f7;
+    color: #1c191a;
+    font-family: system-ui, sans-serif;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  p {
+    margin: 0;
+  }
+  .world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    transform: translate(50cqi, 108px) scale(var(--scale)) translate(calc(var(--timeline-x) * -1px), calc(var(--timeline-y) * -1px));
+    transform-origin: 0 0;
+  }
+  .card {
+    position: absolute;
+    border: calc(1px / var(--scale)) solid #dbdada;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .card.edit {
+    border-color: #7cb98c;
+    background: #eaf6ed;
+  }
+  .card.locked {
+    border-color: #dc9a94;
+    background: #fcedeb;
+  }
+  .card.check {
+    border-color: #cfa23c;
+    background: #fdf3d8;
+  }
+  .wires {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+  }
+  .wire,
+  .trail {
+    fill: none;
+    stroke: #a3a3a3;
+    stroke-width: calc(0.8px / var(--scale));
+  }
+  .trail {
+    stroke: var(--accent);
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--timeline-way));
+    stroke-linejoin: round;
+    stroke-width: calc(2px / var(--scale));
+  }
+  .b {
+    fill: #9dc3df;
+  }
+  .t {
+    fill: #8cc3bc;
+  }
+  .g,
+  .p {
+    fill: #bfbfbf;
+  }
+
+  .near {
+    visibility: hidden;
+  }
+  .near b {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 40px 0 0 40px;
+    font-size: 38px;
+    font-weight: 600;
+  }
+  .near b::before {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #2c8a45;
+    color: #fff;
+    font-size: 26px;
+    line-height: 30px;
+    text-align: center;
+    content: '✓';
+  }
+  .near .locked::before {
+    box-sizing: border-box;
+    border: 6px solid #c62f2f;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff 40%, #c62f2f 40% 60%, #fff 60%);
+    content: '';
+  }
+  .near span {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 120px;
+    height: 120px;
+    border: 2px solid #dbdada;
+    border-radius: 20px;
+    background: #e0fdff;
+    box-shadow: inset 0 0 0 9px #fff;
+    color: #2478b5;
+  }
+  .near .g {
+    background: #f0f0f0;
+    color: #707070;
+  }
+  .near svg {
+    width: 58px;
+    height: 58px;
+  }
+  .near path {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.9;
+  }
+
+  .drink {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    offset-distance: calc(var(--timeline-way) * 100%);
+    offset-rotate: 0deg;
+  }
+  .held {
+    width: 0;
+    height: 0;
+    transform: scale(calc(1 / var(--scale)));
+  }
+  .held svg {
+    position: absolute;
+    top: -19px;
+    left: -12px;
+    width: 24px;
+    filter: drop-shadow(0 1px 2px #0006);
+  }
+  rect {
+    fill: #f0b9a2;
+    stroke: #7b2f12;
+    stroke-width: 1.6;
+  }
+  .top {
+    fill: #e6e2dc;
+  }
+  .band {
+    fill: var(--accent);
+  }
+  .type {
+    position: absolute;
+    right: -16px;
+    bottom: 24px;
+    display: grid;
+    transform: var(--pose);
+  }
+  .type span {
+    grid-area: 1 / 1;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #2c6e3b;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .type .wrong {
+    background: #c62f2f;
+    visibility: hidden;
+  }
+
+  .panel {
+    position: absolute;
+    opacity: var(--fade);
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    padding: 4px 10px 6px;
+    border: 1px solid #dbdada;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 15px -10px #1c191a59;
+    font-family: var(--title);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  @container (min-width: 330px) {
+    .map {
+      --far: -4.85;
+      --far-x: 11160;
+      --far-y: 6840;
+    }
+    .panel {
+      font-size: 17px;
+    }
+  }
+  @container (min-width: 440px) {
+    .map {
+      --far: -4.5;
+      --far-y: 7350;
+    }
+    .panel {
+      right: 12px;
+      left: auto;
+      width: 156px;
+      padding: 8px 12px 10px;
+      text-align: left;
+      white-space: normal;
+    }
+  }
+  @container (min-width: 600px) {
+    .map {
+      --far-x: 13000;
+    }
+    .panel {
+      top: 20px;
+      right: 20px;
+      width: 220px;
+      padding: 12px 16px 14px;
+      font-size: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .map {
+      animation:
+        timeline-camera var(--loop) var(--loops),
+        timeline-way var(--loop) var(--loops);
+    }
+    .near {
+      animation: timeline-near var(--loop) step-end var(--loops);
+    }
+    .dots {
+      animation: timeline-dots var(--loop) step-end var(--loops);
+    }
+    .wrong {
+      animation: timeline-wrong var(--loop) step-end var(--loops);
+    }
+    .right {
+      animation: timeline-right var(--loop) step-end var(--loops);
+    }
+    .type {
+      animation: timeline-pop var(--loop) var(--loops);
+    }
+    .panel {
+      animation: timeline-panel var(--loop) var(--loops);
+    }
+  }
+  @keyframes timeline-camera {
+    0%,
+    3% {
+      --timeline-x: 9420;
+      --timeline-y: 6540;
+      --timeline-zoom: -1.15;
+    }
+    13%,
+    22% {
+      --timeline-x: 10110;
+      --timeline-y: 6540;
+      --timeline-zoom: -1.15;
+      animation-timing-function: ease-in-out;
+    }
+    35%,
+    100% {
+      --timeline-x: var(--far-x);
+      --timeline-y: var(--far-y);
+      --timeline-zoom: var(--far);
+    }
+  }
+  @keyframes timeline-way {
+    0%,
+    3% {
+      --timeline-way: var(--shared);
+    }
+    13%,
+    29% {
+      --timeline-way: var(--store);
+      animation-timing-function: ease-in-out;
+    }
+    51%,
+    100% {
+      --timeline-way: 1;
+    }
+  }
+  @keyframes timeline-near {
+    0% {
+      visibility: visible;
+    }
+    27%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes timeline-dots {
+    0% {
+      visibility: hidden;
+    }
+    27%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes timeline-wrong {
+    0% {
+      visibility: visible;
+    }
+    15%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes timeline-right {
+    0% {
+      visibility: hidden;
+    }
+    15%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes timeline-pop {
+    0%,
+    14% {
+      --pose: scale(1);
+    }
+    16.5% {
+      --pose: scale(1.25);
+    }
+    19%,
+    100% {
+      --pose: scale(1);
+    }
+  }
+  @keyframes timeline-panel {
+    0%,
+    36% {
+      --fade: 0;
+    }
+    40%,
+    100% {
+      --fade: 1;
+    }
+  }
+</style>

@@ -1,0 +1,422 @@
+---
+import { MIGRATION_STATUSES, MISSING_WORD, TICKETS } from '../../demos/launch-automation/data/story';
+
+const BEFORE = 'Ready';
+---
+
+<div class="launch">
+  <p class="says">
+    <span class="sent">The ticket is {MISSING_WORD}.</span>
+    <span class="unknown">Salesforce doesn’t know “{MISSING_WORD}”.</span>
+    <span class="fixed">One new word, and it follows.</span>
+  </p>
+  <div class="desk">
+    <section class="win jira">
+      <p class="bar">Jira</p>
+      <p class="ticket">{TICKETS.migration}</p>
+      <p class="title">Data move</p>
+      <p class="chip"><span class="was">{BEFORE}</span><span class="now">{MISSING_WORD}</span></p>
+    </section>
+    <section class="win salesforce">
+      <p class="bar">Salesforce <span>Status</span></p>
+      <ul>
+        {
+          MIGRATION_STATUSES.map((word) => (
+            <li class:list={{ before: word === BEFORE, missing: word === MISSING_WORD }}>
+              {word === MISSING_WORD ? <span class="added">{word}</span> : word}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <p class="packet"><span>{MISSING_WORD}</span></p>
+  </div>
+</div>
+
+<style>
+  .launch {
+    --la-paper: #f8f4ec;
+    --la-desk: #e7dfd0;
+    --la-ink: #1d1b18;
+    --la-muted: #6b6156;
+    --la-rule: #d9d0c2;
+    --la-rust: #ac4f28;
+    --sf-lit: #faffbd;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--la-desk);
+    color: var(--la-ink);
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  p,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .says {
+    display: grid;
+    align-items: center;
+    flex: none;
+    height: 42px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--la-ink);
+    background: var(--la-paper);
+    font-family: var(--title);
+    font-size: 19px;
+  }
+  .says span {
+    grid-area: 1 / 1;
+  }
+  .sent,
+  .unknown {
+    visibility: hidden;
+  }
+  .unknown {
+    color: var(--la-rust);
+  }
+
+  .desk {
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template-columns: 5fr 6fr;
+    align-items: start;
+    gap: 34px;
+    padding: 10px 14px 0;
+  }
+  .win {
+    overflow: hidden;
+    border: 1px solid #b9ae9c;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 1px 3px #1d1b181f;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 9px;
+    border-bottom: 1px solid var(--la-rule);
+    background: var(--la-paper);
+    font-weight: 600;
+  }
+  .bar::before {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-right: 7px;
+    border-radius: 2px;
+    background: #2563c9;
+    content: '';
+  }
+  .salesforce .bar::before {
+    background: #0176d3;
+  }
+  .bar span {
+    margin-left: auto;
+    color: var(--la-muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  .jira {
+    height: 124px;
+  }
+  .ticket {
+    padding: 9px 10px 0;
+    color: #505f79;
+    font-size: 11px;
+  }
+  .title {
+    padding: 1px 10px 10px;
+    color: #172b4d;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chip {
+    display: grid;
+    margin: 0 10px;
+    width: max-content;
+  }
+  .chip span {
+    grid-area: 1 / 1;
+    min-width: 62px;
+    padding: 4px 10px;
+    border: 1px solid #b3df72;
+    border-radius: 4px;
+    background: #d3f1a7;
+    color: #37471f;
+    text-align: center;
+  }
+  .chip .was {
+    border-color: #0b120e24;
+    background: #f2f3f4;
+    color: #292a2e;
+    visibility: hidden;
+  }
+
+  .salesforce {
+    transform: var(--pose);
+  }
+  .salesforce ul {
+    display: grid;
+    gap: 2px;
+    padding: 4px 6px 5px;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 18px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .missing {
+    outline: 1px dashed var(--la-rust);
+    outline-offset: -1px;
+  }
+  .added,
+  .before::after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    border: 1px solid #2e844a;
+    background: var(--sf-lit);
+    font-weight: 700;
+  }
+  .added::after {
+    margin-left: auto;
+    color: #2e844a;
+    content: '✓';
+  }
+  .before::after {
+    justify-content: end;
+    border-color: var(--la-ink);
+    background: none;
+    content: '';
+    visibility: hidden;
+  }
+
+  .packet {
+    --pose: translate(calc(50cqi + 14px), 128px);
+
+    position: absolute;
+    inset: 0 0 auto;
+    transform: var(--pose);
+    visibility: hidden;
+  }
+  .packet span {
+    display: inline-block;
+    padding: 5px 13px;
+    border: 1px solid var(--la-ink);
+    background: var(--sf-lit);
+    box-shadow: 0 6px 16px #1d1b184d;
+    font-weight: 600;
+  }
+
+  @container (min-width: 480px) {
+    .says {
+      font-size: 21px;
+    }
+    .desk {
+      gap: 70px;
+    }
+    .says,
+    .desk {
+      padding-inline: 20px;
+    }
+    .chip span {
+      padding: 6px 16px;
+      font-size: 15px;
+    }
+  }
+  @container (max-width: 339.98px) {
+    .says {
+      padding-inline: 10px;
+      font-size: 17px;
+    }
+    .desk {
+      gap: 20px;
+      padding-inline: 10px;
+    }
+    .bar span {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sent {
+      animation: launch-sent var(--loop) step-end var(--loops);
+    }
+    .unknown {
+      animation: launch-unknown var(--loop) step-end var(--loops);
+    }
+    .fixed {
+      animation: launch-fixed var(--loop) step-end var(--loops);
+    }
+    .was {
+      animation: launch-was var(--loop) step-end var(--loops);
+    }
+    .now {
+      animation: launch-fixed-chip var(--loop) step-end var(--loops);
+    }
+    .before::after {
+      animation: launch-before var(--loop) step-end var(--loops);
+    }
+    .added {
+      animation: launch-added var(--loop) step-end var(--loops);
+    }
+    .salesforce {
+      animation: launch-shake var(--loop) var(--loops);
+    }
+    .packet {
+      animation:
+        launch-fly var(--loop) var(--loops),
+        launch-seen var(--loop) step-end var(--loops);
+    }
+    .packet span {
+      animation: launch-stamp var(--loop) step-end var(--loops);
+    }
+  }
+  @keyframes launch-sent {
+    0% {
+      visibility: visible;
+    }
+    17%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes launch-unknown {
+    0% {
+      visibility: hidden;
+    }
+    17% {
+      visibility: visible;
+    }
+    34%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes launch-fixed {
+    0% {
+      visibility: hidden;
+    }
+    34%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes launch-was {
+    0% {
+      visibility: visible;
+    }
+    5%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes launch-fixed-chip {
+    0% {
+      visibility: hidden;
+    }
+    5%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes launch-before {
+    0% {
+      visibility: visible;
+    }
+    46%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes launch-added {
+    0% {
+      visibility: hidden;
+    }
+    46%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes launch-seen {
+    0% {
+      visibility: hidden;
+    }
+    8% {
+      visibility: visible;
+    }
+    46%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes launch-fly {
+    0%,
+    8% {
+      --pose: translate(calc(5cqi + 8px), 92px) rotate(0deg);
+      animation-timing-function: ease-in;
+    }
+    17% {
+      --pose: translate(calc(46cqi - 14px), 40px) rotate(0deg);
+      animation-timing-function: ease-out;
+    }
+    21% {
+      --pose: translate(30cqi, 66px) rotate(-3deg);
+      animation-timing-function: ease-in;
+    }
+    25%,
+    35% {
+      --pose: translate(26cqi, 112px) rotate(-1.2deg);
+      animation-timing-function: ease-in-out;
+    }
+    45%,
+    100% {
+      --pose: translate(calc(50cqi + 14px), 128px) rotate(0deg);
+    }
+  }
+  @keyframes launch-stamp {
+    0% {
+      background: var(--sf-lit);
+      color: var(--la-ink);
+    }
+    17% {
+      background: var(--la-rust);
+      color: #fff;
+    }
+    35%,
+    100% {
+      background: var(--sf-lit);
+      color: var(--la-ink);
+    }
+  }
+  @keyframes launch-shake {
+    0%,
+    16.5% {
+      --pose: translateX(0);
+    }
+    18% {
+      --pose: translateX(5px);
+    }
+    20% {
+      --pose: translateX(-3px);
+    }
+    22%,
+    100% {
+      --pose: translateX(0);
+    }
+  }
+</style>

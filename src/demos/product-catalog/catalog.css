@@ -1,0 +1,17 @@
+.pc-page { --pc-table-height: max(300px, 100cqh - 381px); }
+.pc-page .k-band { min-height: 72px; box-sizing: border-box; }
+.pc-applied { align-items: flex-start; gap: 12px; }
+.pc-applied > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.pc-applied .k-reset { flex: none; }
+.pc-tools { flex-wrap: nowrap; }
+.pc-name { max-width: 100%; padding: 0; border: 0; overflow: hidden; background: transparent; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.pc-table .k-table tr.is-open .k-name { color: var(--k-green-hover-link); text-decoration-color: currentColor; }
+.pc-details { display: grid; gap: 6px; margin: 0; padding: 10px 24px 14px 110px; list-style: none; font: 400 14px/20px var(--k-font); }
+.pc-details li { display: grid; grid-template-columns: 199px 166px auto; }
+
+@media (max-width: 640px) {
+  .pc-tools { flex-direction: column; align-items: stretch; }
+  .pc-name { min-height: 44px; }
+  .pc-details { padding: 4px 16px 14px; }
+  .pc-details li { grid-template-columns: 1fr auto auto; gap: 12px; }
+}

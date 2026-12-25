@@ -1,0 +1,79 @@
+---
+import { hasPreview } from './registry';
+
+interface Props {
+  slug: string;
+  number: string;
+  title: string;
+}
+
+const { slug, number, title } = Astro.props;
+---
+
+<div class="scene-box" data-scene={hasPreview(slug) ? slug : undefined} aria-hidden="true">
+  <div class="poster">
+    <span class="poster-number">{number}</span>
+    <span class="poster-title">{title}</span>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .scene-box {
+    position: relative;
+    height: 216px;
+    background: var(--paper-2);
+    overflow: hidden;
+    contain: strict;
+  }
+  .poster {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 20px 20px;
+    container-type: inline-size;
+  }
+  .poster-number {
+    color: var(--accent);
+    font: 12px var(--mono);
+    letter-spacing: 0.08em;
+  }
+  .poster-number::after {
+    position: absolute;
+    top: 44px;
+    right: 0;
+    left: 20px;
+    height: 1px;
+    background: var(--rule);
+    content: '';
+  }
+  .poster-title {
+    max-width: 11em;
+    font-family: var(--title);
+    font-size: clamp(27px, 9.5cqi, 42px);
+    letter-spacing: -0.015em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .scene-box > :global(:is(.scene, iframe)) {
+    position: absolute;
+    inset: 0;
+  }
+  .scene-box > :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .scene-box.shown > :global(iframe) {
+    opacity: 1;
+  }
+  .scene-box.shown > .poster {
+    visibility: hidden;
+  }
+</style>

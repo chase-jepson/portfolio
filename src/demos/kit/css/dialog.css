@@ -1,0 +1,31 @@
+@layer kit {
+.k-dialog { flex-direction: column; width: 532px; max-width: calc(100% - 64px); max-height: calc(100% - 64px); margin: auto; padding: 0; border: 0; border-radius: 28px; overflow: hidden; background: var(--k-white); box-shadow: var(--k-shadow-dialog); color: var(--k-ink); font: 400 16px/24px var(--k-font); letter-spacing: 0.15008px; }
+.k-dialog[open], div.k-dialog { display: flex; }
+.k-dialog--wide { width: 1152px; }
+.k-dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+.k-dialog__head { display: flex; align-items: center; justify-content: space-between; flex: none; min-height: 80px; padding: 16px 24px; }
+.k-dialog__head--tall { min-height: 96px; }
+.k-dialog__title { margin: 0; font: 400 23.008px/32px var(--k-font); letter-spacing: normal; color: var(--k-ink); }
+.k-dialog__close { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.k-dialog__close:hover { background: rgba(0, 0, 0, 0.04); }
+.k-dialog__close .k-icon { font-size: 24px; color: var(--k-ink); }
+.k-dialog__body { display: flex; flex-direction: column; gap: 16px; min-height: 0; padding: 0 24px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.k-dialog__body p { margin: 0; }
+.k-dialog .k-field:not(.k-field--tall) > .k-icon { right: 16px; }
+.k-dialog__warning { color: var(--k-danger); }
+.k-dialog__foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: none; min-height: 72px; padding: 8px 24px 24px 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .k-dialog[open], .k-dialog[open]::backdrop { animation: k-appear 0.2s ease-out; }
+}
+@keyframes k-appear { from { opacity: 0; } }
+
+@media (max-width: 640px) {
+  .k-dialog { width: 100%; max-width: 100%; max-height: calc(100% - 24px); margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .k-dialog__head { min-height: 72px; padding: 12px 12px 12px 20px; }
+  .k-dialog__title { font-size: 20px; line-height: 26px; }
+  .k-dialog__body { padding: 0 20px 20px; }
+  .k-dialog__foot { padding: 8px 20px 20px; }
+  .k-dialog__foot > .k-btn { flex: 1; }
+}
+}

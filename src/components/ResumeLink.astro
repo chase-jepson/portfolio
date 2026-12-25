@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'My résumé' } = Astro.props;
+---
+
+<a class="resume tap" href={site.resume} target="_blank" rel="noopener">{label}<span class="sr-only"> (opens in a new tab)</span></a>
+
+<style>
+  .resume {
+    position: relative;
+    color: var(--accent);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+  .resume:hover {
+    background: var(--accent);
+    color: var(--paper);
+  }
+</style>

@@ -1,0 +1,278 @@
+.wiki {
+  padding: 20px 28px 24px;
+  border: 1px solid #dcdfe4;
+  background: #fff;
+  color: #172b4d;
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.wiki h1 {
+  font: 600 25px/1.25 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.wiki-intro {
+  color: #44546f;
+}
+
+.boxes h2 {
+  margin: 14px 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.box {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.box:hover .tick {
+  border-color: #0c66e4;
+}
+
+.tick {
+  display: grid;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  place-items: center;
+  border: 2px solid #7a869a;
+  border-radius: 3px;
+}
+
+.tick svg {
+  width: 14px;
+  height: 14px;
+}
+
+[data-ticked] .tick {
+  border-color: #0c66e4;
+  background: #0c66e4;
+  color: #fff;
+}
+
+[data-open] .box {
+  font-weight: 600;
+}
+
+.evidence {
+  display: grid;
+  gap: 10px;
+  margin: 2px 0 8px 28px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: #e9f2ff;
+}
+
+.boxes li:not([data-open], [data-ticked]) {
+  color: #626f86;
+}
+
+.morning {
+  display: grid;
+  gap: 10px;
+}
+
+.morning h2 {
+  margin-top: 6px;
+  font: 400 24px/1.25 var(--title);
+}
+
+.morning h3 {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.problems {
+  display: grid;
+  gap: 6px;
+}
+
+.problems li {
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: #ffeceb;
+}
+
+.problems b {
+  display: block;
+  font-weight: 600;
+}
+
+.problems span {
+  color: #44546f;
+  font-size: 14px;
+}
+
+.rewrites {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.rewrites :is(th, td) {
+  padding: 6px 10px;
+  border: 1px solid #c9ced8;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rewrites th {
+  background: #f1f2f4;
+  font-weight: 600;
+}
+
+.night {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 0 20px;
+}
+
+.night .fine {
+  grid-column: 2;
+}
+
+.sky {
+  align-self: start;
+  position: sticky;
+  top: 62px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 300px;
+  padding: 20px;
+  background: linear-gradient(to top, #6b4a63 0%, #26284a calc(var(--dawn) * 0.5 + 12%), #12142b 100%);
+  color: #f6f1e6;
+}
+
+.night[data-morning] .sky {
+  background: linear-gradient(to top, #f6c98f, #f8e3bd 45%, #cfe3ee);
+  color: #2b2118;
+}
+
+.sky-time {
+  font: 400 40px/1.1 var(--title);
+  font-variant-numeric: tabular-nums;
+}
+
+.sky-rule {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid currentColor;
+  font: italic 400 18px/1.35 var(--title);
+}
+
+@media (max-width: 719.98px), (pointer: coarse) {
+  .box {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .tick {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .night {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .night .fine {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .sky {
+    position: static;
+    grid-template-columns: auto 1fr;
+    gap: 2px 14px;
+    align-items: center;
+    min-height: 0;
+    padding: 12px 14px;
+  }
+
+  .sky-time {
+    font-size: 26px;
+  }
+
+  .sky-line {
+    font-size: 14px;
+  }
+
+  .sky-rule {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    padding-top: 6px;
+    font-size: 16px;
+  }
+
+  .wiki {
+    padding: 14px 14px 16px;
+  }
+
+  .evidence {
+    margin-left: 0;
+  }
+
+  .evidence .actions {
+    display: grid;
+  }
+}
+
+.handoff {
+  display: grid;
+  gap: 10px;
+}
+
+.shares {
+  --me: #ac4f28;
+  --specialist: #2a6db0;
+  display: grid;
+  gap: 6px;
+  max-width: 620px;
+  font-size: 14px;
+}
+
+.shares li {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.shares-bar {
+  display: flex;
+  gap: 2px;
+  height: 26px;
+}
+
+.shares-bar span {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-width: 0;
+  padding: 0 8px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.shares-bar .me {
+  background: var(--me);
+}
+
+.shares-bar .specialist {
+  background: var(--specialist);
+}
+
+.shares-limits {
+  color: #44546f;
+  font-size: 13.5px;
+}

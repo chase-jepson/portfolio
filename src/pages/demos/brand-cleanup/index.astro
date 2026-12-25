@@ -1,0 +1,55 @@
+---
+import KitFonts from '../../../demos/kit/KitFonts.astro';
+import { App } from '../../../demos/brand-cleanup/App';
+import pageStyles from '../../../demos/brand-cleanup/css/page.css?inline';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Brand cleanup demo</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <KitFonts weights={[400, 500, 700]} />
+  </head>
+  <body>
+    <style is:inline set:html={pageStyles} />
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. With it on, you clean up an invented store’s brand list: one brand has six
+        spellings. You merge them, check the last brand on a verified list, and load its logos into the store.
+      </p>
+    </noscript>
+    <App client:load />
+    <script is:inline>
+      {
+        const showSpellings = () => {
+          const rows = [...document.querySelectorAll('.b-list tbody tr')];
+          const row = rows.find((each) => each.textContent.includes('Lantern Fig'));
+          const named = rows.find((each) => each.textContent.includes('LANTERNFIG'));
+          const box = [document.querySelector('.b-list > .k-table-wrap'), document.querySelector('.k-app__main')].find(
+            (each) => getComputedStyle(each).overflowY !== 'visible' && each.scrollHeight > each.clientHeight + 1,
+          );
+          if (!row || !named || !box) return;
+          const head = box.matches('.k-app__main') ? 8 : box.querySelector('thead').offsetHeight;
+          box.scrollTop += row.getBoundingClientRect().top - box.getBoundingClientRect().top - head;
+          const below = named.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom + 8;
+          if (below > 0) box.scrollTop += below;
+        };
+        showSpellings();
+        addEventListener('show-spellings', showSpellings);
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .no-script {
+    margin: 0;
+    padding: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+</style>

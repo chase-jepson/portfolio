@@ -1,0 +1,21 @@
+---
+import '../../../styles/fonts.css';
+import KitFonts from '../../../demos/kit/KitFonts.astro';
+import { App } from '../../../demos/catalog-health-score/App.tsx';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Catalog Health Score demo</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <KitFonts weights={[400, 500]} />
+  </head>
+  <body>
+    <noscript><p>This demo needs JavaScript. The text on the project page tells the same story.</p></noscript>
+    <App client:load />
+  </body>
+</html>

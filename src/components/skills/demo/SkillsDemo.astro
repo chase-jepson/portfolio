@@ -1,0 +1,108 @@
+---
+import './skills-demo.css';
+import CheckInPicture from './CheckInPicture.astro';
+import Panel from './Panel.astro';
+import PausePicture from './PausePicture.astro';
+import RotatePicture from './RotatePicture.astro';
+import WindDownPicture from './WindDownPicture.astro';
+import { checkIn } from './scenes/check-in';
+import { pause } from './scenes/pause';
+import { rotate } from './scenes/rotate';
+import { windDown } from './scenes/wind-down';
+import { checkInLines, pauseLines, rotateLines, windDownLines } from './transcripts';
+
+const tabs = [
+  { id: 'rotate', label: 'Hand off a project' },
+  { id: 'wind-down', label: 'Set a deadline' },
+  { id: 'check-in', label: 'Leave a decision open' },
+  { id: 'pause', label: 'Reschedule a restart' },
+];
+const REAL = 'The script output is real, cut to the fields that matter. The other lines are written by hand to follow the skill.';
+---
+
+<div class="skills-demo" data-skills-demo role="group" aria-label="Demo: the four commands">
+  <div class="tabs" role="tablist" aria-label="Commands">
+    {tabs.map(({ id, label }, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={id}
+        aria-controls={`${id}-panel`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? undefined : -1}
+        disabled
+      ><b>{label}</b> <code>/{id}</code></button>
+    ))}
+  </div>
+  <div class="panels">
+    <Panel
+      id="rotate"
+      isFirst
+      title="Can I close the old window?"
+      scene={rotate}
+      outcome="/rotate says not to close the old session while Retry uploads still works inside it. Once the new session has the report, it says I can close it."
+      notes={[
+        'The old session hands over my rules and every open task. A small file records which session is in charge.',
+        'A task stays with its agent. The old session only passes on the report.',
+        'It can’t lock the window. It can only tell me not to close it yet.',
+      ]}
+      source={`${REAL} A “lane” is one task with its own agent.`}
+      lines={rotateLines}
+    >
+      <RotatePicture />
+    </Panel>
+
+    <Panel
+      id="wind-down"
+      title="Will it really stop at 4?"
+      scene={windDown}
+      outcome="At 4:05 PM a new task is blocked, although the alarm rings only at 4:20 PM. The task that was already running can finish."
+      notes={[
+        '“In 2 hours” becomes one exact time in a file. Before each new task, the agent has to ask a script, and the script compares the time.',
+        'Only a new instruction from me can move the deadline. If the file can’t be read, no new task starts.',
+        'The last message is a prompt for the next session. It carries my limit on how many agents may run.',
+      ]}
+      source={REAL}
+      lines={windDownLines}
+    >
+      <WindDownPicture />
+    </Panel>
+
+    <Panel
+      id="check-in"
+      title="What if I can’t decide yet?"
+      scene={checkIn}
+      outcome="If I decide later, the question stays open and comes back at the next check-in. The highlighted answer is never chosen for me."
+      notes={[
+        'First a short update, then one question at a time.',
+        'Silence, a timeout or a highlighted option never counts as my answer.',
+        'It ends with one list of anything else it needs from me, so I can leave again.',
+      ]}
+      source="This command has no script. These lines are written by hand to follow the skill."
+      lines={checkInLines}
+    >
+      <CheckInPicture />
+    </Panel>
+
+    <Panel
+      id="pause"
+      title="Which alarm counts?"
+      scene={pause}
+      outcome="When the restart moves from 2 PM to 5 PM, the 2 PM alarm is rejected if it still rings. Only the 5 PM alarm can restart the work."
+      notes={[
+        'It saves a recovery file, stops the agents and then asks me how to restart. Every pause gets a number.',
+        'It also tries to delete the old alarm. This replay shows one that rings anyway.',
+        'An alarm rings only while the session is open and the computer is awake.',
+      ]}
+      source={`${REAL} In this run the old alarm rang right after the second pause, before I gave a new time.`}
+      lines={pauseLines}
+    >
+      <PausePicture />
+    </Panel>
+  </div>
+  <p class="replay">Scripted replay. Invented project. No AI runs here.</p>
+</div>
+
+<script>
+  import './start';
+</script>

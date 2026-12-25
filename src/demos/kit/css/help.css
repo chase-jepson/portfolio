@@ -1,0 +1,22 @@
+@layer kit {
+.k-help { position: relative; width: 620px; max-width: 100%; padding: 24px; border-radius: 12px; background: var(--k-overlay-card); box-shadow: var(--k-shadow-help); color: var(--k-ink); font: 400 14px/19.6px var(--k-font); text-align: center; }
+.k-help h3 { margin: 0 0 8px; font: 500 18px/21px var(--k-font); }
+.k-help p { margin: 0 0 12px; }
+.k-help__key { display: inline-block; margin: 0 0 12px; padding: 0; list-style: none; text-align: left; line-height: 25.2px; }
+.k-help__key li { display: flex; align-items: center; gap: 14px; height: 25.2px; }
+.k-help svg { display: block; width: 18px; height: 18px; }
+.k-help__key svg { position: relative; top: 0.5px; }
+.k-help table { width: 100%; border-collapse: collapse; line-height: 17px; }
+.k-help th { height: 33px; padding: 0 8px; font-weight: 700; }
+.k-help td { height: 35px; padding: 0 8px; }
+.k-help td:first-child { text-align: left; }
+.k-help tbody tr { border: solid var(--k-line); border-width: 1px 0; }
+.k-help tbody tr:hover { background: var(--k-field); }
+.k-help__go { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #000; cursor: pointer; }
+.k-help__all { display: flex; align-items: center; justify-content: center; width: 100px; height: 30px; margin-top: 10px; margin-bottom: 10px; }
+.k-help > .k-x { top: 17px; right: 11px; }
+
+@media (max-width: 760px) {
+  .k-help { padding: 24px 12px; }
+}
+}

@@ -1,0 +1,40 @@
+---
+import PauseButton from '../components/previews/PauseButton.astro';
+import CardGrid from '../components/work/CardGrid.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getNumbered } from '../lib/projects';
+import { absoluteUrl, collectionPage } from '../lib/structured-data';
+
+const title = `Personal projects: apps I designed and built · ${site.name}`;
+const rows = await getNumbered('project');
+---
+
+<BaseLayout
+  title={title}
+  description="Apps I designed and built on my own time: a training academy for dispensary teams, a usage widget, a control room for AI agents and a Mexican Spanish app."
+  schema={collectionPage({ url: absoluteUrl('/projects/'), name: title })}
+>
+  <h1 class="page-title">Apps</h1>
+  <p class="page-intro">I designed and built these on my own time. Each one has a demo you can use.</p>
+  <div class="tools"><a class="tap" href="/search/">Search by skill</a><PauseButton label="previews" /></div>
+  <CardGrid rows={rows} level={2} />
+</BaseLayout>
+
+<style>
+  .tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 22px;
+    margin: 20px 0 10px;
+    color: var(--muted);
+    font: 11px/1.6 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
+
+<script>
+  import '../components/previews/cards';
+</script>

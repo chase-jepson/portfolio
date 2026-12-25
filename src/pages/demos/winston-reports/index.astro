@@ -1,0 +1,43 @@
+---
+import '../../../demos/winston-reports/css/base.css';
+import '../../../demos/winston-reports/css/parts.css';
+import '../../../demos/winston-reports/css/controls.css';
+import '../../../demos/winston-reports/css/tables.css';
+import '../../../demos/winston-reports/css/stores.css';
+import '../../../demos/winston-reports/css/assortment.css';
+import '../../../demos/winston-reports/css/pricing.css';
+import '../../../demos/winston-reports/css/audit.css';
+import fontUrl from '../../../demos/winston-reports/fonts/hanken-grotesk.woff2?url';
+import { FIRST, REPORTS } from '../../../demos/winston-reports/reports';
+
+const first = (await REPORTS[FIRST].load()).html();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Winston reports demo (invented data)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="demo">
+      <header class="wn-strip">
+        <div class="wn-strip__tabs" role="group" aria-label="Choose a report">
+          {Object.entries(REPORTS).map(([id, { label }]) => <button type="button" data-tab={id} aria-pressed={id === FIRST ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <span class="wn-strip__label">Invented data</span>
+      </header>
+      <noscript><p class="no-script">The buttons and filters in these reports need JavaScript.</p></noscript>
+      <p class="wn-problem" role="status" data-problem></p>
+      <div data-report set:html={first} />
+    </div>
+    <script>
+      import { startDemo } from '../../../demos/winston-reports/start';
+      startDemo(document.getElementById('demo')!);
+    </script>
+  </body>
+</html>

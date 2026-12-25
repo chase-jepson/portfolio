@@ -1,0 +1,23 @@
+.pc-stage { position: relative; container-type: size; contain: layout; overflow: hidden; --k-app-height: 100%; }
+.pc-page { height: 100%; }
+
+.pc-dim { position: absolute; inset: 0; z-index: 10; }
+.pc-dim--50 { background: rgba(0, 0, 0, 0.5); }
+.pc-dim--80 { background: rgba(0, 0, 0, 0.8); }
+.pc-overlay { position: absolute; z-index: 10; outline: 0; }
+.pc-overlay:focus-visible { outline: 0; }
+
+.pc-overlay.pc-side { inset: 0 0 0 auto; height: 100%; max-height: 100%; }
+.pc-overlay.pc-window { inset: 0; margin: auto; height: fit-content; }
+
+.pc-stage .k-toast { left: 24px; transform: none; }
+@media (max-width: 760px) {
+  .pc-stage .k-toast { bottom: 88px; left: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pc-side.is-opening { animation: pc-slide 0.225s cubic-bezier(0, 0, 0.2, 1); }
+  .pc-window.is-opening, .pc-dim.is-opening { animation: pc-appear 0.2s ease-out; }
+}
+@keyframes pc-slide { from { transform: translateX(100%); } }
+@keyframes pc-appear { from { opacity: 0; } }

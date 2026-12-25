@@ -1,0 +1,6 @@
+@font-face { font-family: Roboto; src: url('../fonts/roboto-400.woff2') format('woff2'); font-weight: 400; font-display: optional; }
+@font-face { font-family: Roboto; src: url('../fonts/roboto-500.woff2') format('woff2'); font-weight: 500; font-display: optional; }
+@font-face { font-family: Roboto; src: url('../fonts/roboto-600.woff2') format('woff2'); font-weight: 600; font-display: optional; }
+@font-face { font-family: Roboto; src: url('../fonts/roboto-700.woff2') format('woff2'); font-weight: 700; font-display: optional; }
+@font-face { font-family: 'Roboto Fallback'; src: local('Arial'), local('ArialMT'); font-weight: 400 500; size-adjust: 100.3%; ascent-override: 92.5%; descent-override: 24.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Roboto Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'); font-weight: 600 700; size-adjust: 96%; ascent-override: 96.6%; descent-override: 25.4%; line-gap-override: 0%; }

@@ -1,0 +1,11 @@
+@layer kit {
+.k-log { margin: 0; padding: 0; list-style: none; font: 400 16px/24px var(--k-font); letter-spacing: 0.15008px; color: #000; }
+.k-log > li { position: relative; padding: 0 0 0 28px; }
+.k-log > li::before { content: ""; position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--k-timeline); }
+.k-log > li::after { content: ""; position: absolute; left: 6px; top: 32px; bottom: 0; width: 2px; background: var(--k-timeline); }
+.k-log time { padding-left: 2px; color: rgba(0, 0, 0, 0.6); }
+.k-log__when { margin: 0 0 8px; padding-left: 2px; color: rgba(0, 0, 0, 0.6); }
+.k-log__when time { padding: 0; }
+.k-log__what { margin: 0 0 4px; padding-left: 4px; font: inherit; font-weight: 500; }
+.k-log ul { margin: 0; padding: 0 0 20px 31.2px; list-style: disc; }
+}

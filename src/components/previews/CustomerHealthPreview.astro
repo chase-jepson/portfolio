@@ -1,0 +1,344 @@
+---
+
+const STEADY = [181, 186, 179, 188, 181, 189, 182, 187, 193];
+const FALLING = [189, 193, 186, 194, 188, 181, 92, 75, 79];
+const TOP = 268;
+
+const y = (sales: number) => Math.round((1 - sales / TOP) * 1000) / 10;
+const accounts = [
+  { id: 'steady', name: 'Saltmarrow', sales: STEADY },
+  { id: 'falling', name: 'Moonmilk', sales: FALLING },
+].map(({ sales, ...account }) => ({
+  ...account,
+  d: `M${sales.map((value, i) => `${(i * 100) / (sales.length - 1)} ${y(value)}`).join('L')}`,
+  stops: sales.map((value, i) => `--y${i}:${y(value)}%`).join(';'),
+}));
+---
+
+<div class="health">
+  <p class="ask"><span class="same">Same tier.</span> <span class="why">Why is one at risk?</span></p>
+  <div class="card">
+    <p class="title">Sales per day</p>
+    <div class="plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path class="grid" d="M0 100H100M0 66.7H100M0 33.3H100"></path>
+      </svg>
+      <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {accounts.map(({ id, d }) => <path class={id} d={d} />)}
+      </svg>
+      {accounts.map(({ id, stops }) => <div class:list={['head', id]} style={stops}><i /></div>)}
+    </div>
+    <div class="labels">
+      {
+        accounts.map(({ id, name, stops }) => (
+          <div class:list={['ride', id]} style={stops}>
+            <div class="label">
+              <b class="name">{name}</b>
+              <span class="tier">Tier 1</span>
+              <span class="band">
+                {id === 'falling' && <span class="was">Healthy</span>}
+                <span class="now">{id === 'falling' ? 'At Risk' : 'Healthy'}</span>
+              </span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .health {
+    --domo-line: #d3d3d2;
+    --domo-title: #333;
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #d1d1d1;
+    color: #55585a;
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+  }
+  .ask {
+    flex: none;
+    padding: 10px 16px 9px;
+    background: var(--paper-2);
+    color: var(--ink);
+    font-family: var(--title);
+    font-size: 21px;
+    line-height: 26px;
+  }
+  .why {
+    color: var(--accent);
+  }
+  .card {
+    position: relative;
+    flex: 1;
+    margin: 10px;
+    background: #fff;
+  }
+  .title {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    color: var(--domo-title);
+    font-size: 13px;
+  }
+  .plot,
+  .labels {
+    position: absolute;
+    top: 10px;
+    bottom: 12px;
+  }
+  .plot {
+    right: 136px;
+    left: 12px;
+  }
+  .labels {
+    right: 8px;
+    width: 116px;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  path {
+    fill: none;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .grid {
+    stroke: var(--domo-line);
+    stroke-width: 1;
+  }
+  path.steady {
+    stroke: #4e8cba;
+  }
+  path.falling {
+    stroke: #e45621;
+  }
+  .lines {
+    clip-path: inset(-10px var(--wipe) -10px -10px);
+  }
+  .head,
+  .ride {
+    position: absolute;
+    inset: 0;
+  }
+  .head {
+    --pose: translate(100%, var(--y8));
+
+    transform: var(--pose);
+  }
+  .head i {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #4e8cba;
+  }
+  .head.falling i {
+    background: #e45621;
+  }
+  .ride {
+    --pose: translateY(var(--y8));
+
+    transform: var(--pose);
+  }
+  .label {
+    position: absolute;
+    top: -41px;
+    left: 0;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 1px 5px;
+  }
+  .falling .label {
+    top: -2px;
+  }
+  .name {
+    grid-column: 1 / -1;
+    color: var(--domo-title);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tier,
+  .band > * {
+    padding: 0 5px;
+    border: 1px solid #a9adaf;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .band {
+    display: grid;
+    justify-items: start;
+  }
+  .band > * {
+    grid-area: 1 / 1;
+  }
+  .falling .now {
+    border-color: var(--domo-title);
+    background: var(--domo-title);
+    color: #fff;
+  }
+  .was {
+    visibility: hidden;
+  }
+
+  @container (max-width: 359.98px) {
+    .ask {
+      padding-inline: 12px;
+      font-size: 19px;
+    }
+    .card {
+      margin: 8px;
+    }
+    .plot {
+      right: 122px;
+      left: 10px;
+    }
+    .labels {
+      right: 6px;
+      width: 104px;
+    }
+  }
+  @container (max-width: 299.98px) {
+    .ask {
+      font-size: 17px;
+    }
+  }
+  @container (min-width: 480px) {
+    .ask {
+      padding-inline: 20px;
+      font-size: 23px;
+    }
+    .plot {
+      right: 156px;
+    }
+    .labels {
+      width: 134px;
+    }
+    .name {
+      font-size: 15px;
+    }
+    .label {
+      top: -44px;
+    }
+    .falling .label {
+      top: -3px;
+    }
+    .tier,
+    .band > * {
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lines {
+      animation: health-draw var(--loop) linear var(--loops);
+    }
+    .head {
+      animation: health-head var(--loop) linear var(--loops);
+    }
+    .ride {
+      animation: health-ride var(--loop) linear var(--loops);
+    }
+    .was {
+      animation: health-was var(--loop) step-end var(--loops);
+    }
+    .falling .now,
+    .why {
+      animation: health-now var(--loop) step-end var(--loops);
+    }
+  }
+  @keyframes health-draw {
+    0%,
+    3% {
+      --wipe: 100%;
+    }
+    39%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+  @keyframes health-head {
+    0%,
+    3% {
+      --pose: translate(0%, var(--y0));
+    }
+    7.5% {
+      --pose: translate(12.5%, var(--y1));
+    }
+    12% {
+      --pose: translate(25%, var(--y2));
+    }
+    16.5% {
+      --pose: translate(37.5%, var(--y3));
+    }
+    21% {
+      --pose: translate(50%, var(--y4));
+    }
+    25.5% {
+      --pose: translate(62.5%, var(--y5));
+    }
+    30% {
+      --pose: translate(75%, var(--y6));
+    }
+    34.5% {
+      --pose: translate(87.5%, var(--y7));
+    }
+    39%,
+    100% {
+      --pose: translate(100%, var(--y8));
+    }
+  }
+  @keyframes health-ride {
+    0%,
+    25.5% {
+      --pose: translateY(var(--y5));
+    }
+    30% {
+      --pose: translateY(var(--y6));
+    }
+    34.5% {
+      --pose: translateY(var(--y7));
+    }
+    39%,
+    100% {
+      --pose: translateY(var(--y8));
+    }
+  }
+  @keyframes health-was {
+    0% {
+      visibility: visible;
+    }
+    30%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes health-now {
+    0% {
+      visibility: hidden;
+    }
+    30%,
+    100% {
+      visibility: visible;
+    }
+  }
+</style>

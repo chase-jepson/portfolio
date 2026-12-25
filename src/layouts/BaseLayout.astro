@@ -1,0 +1,99 @@
+---
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/global.css';
+import regular from '../fonts/jost-400.woff2?url';
+import italic from '../fonts/jost-400-italic.woff2?url';
+import { site } from '../data/site';
+import SiteHeader from '../components/SiteHeader.astro';
+import ResumeLink from '../components/ResumeLink.astro';
+import cards from '../data/link-cards.json';
+import { breadcrumbs, profilePage, toJsonLd, webPage, type Crumb, type Node } from '../lib/structured-data';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: Node | null;
+  crumbs?: readonly Crumb[];
+  hasFooter?: boolean;
+  isIndexed?: boolean;
+}
+
+const { title, description, schema, crumbs, hasFooter = true, isIndexed = true } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const card = (cards as Record<string, { image: string; title: string; text: string }>)[Astro.url.pathname];
+const image = new URL(card?.image ?? site.ogImage.path, Astro.site).href;
+const imageAlt = card ? `${card.title}. ${card.text}` : site.ogImage.alt;
+const isAbout = Astro.url.pathname === '/about/';
+const data = isAbout ? profilePage() : schema === undefined ? webPage({ url, name: title }) : schema;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={italic} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {isIndexed ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    {data && <script is:inline type="application/ld+json" set:html={toJsonLd(data)} />}
+    {crumbs && <script is:inline type="application/ld+json" set:html={toJsonLd(breadcrumbs(crumbs))} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {isIndexed && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content={String(site.ogImage.width)} />
+    <meta property="og:image:height" content={String(site.ogImage.height)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="wrap">
+      <SiteHeader />
+      <main id="main"><slot /></main>
+      {hasFooter && (
+        <footer class="site-footer">
+          <a class="tap" href={site.linkedin} target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="tap" href={site.github} target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          <ResumeLink />
+        </footer>
+      )}
+    </div>
+  </body>
+</html>
+
+<style>
+  main {
+    margin-top: 44px;
+  }
+  @media (max-width: 640px) {
+    main {
+      margin-top: 24px;
+    }
+  }
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 18px;
+    margin-top: 56px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .site-footer a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+</style>

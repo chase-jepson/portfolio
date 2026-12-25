@@ -1,0 +1,151 @@
+.call {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: 12px;
+  height: 100%;
+  padding: 12px 14px 14px;
+  background: var(--la-desk);
+  color: var(--la-ink);
+  font: 400 14px/20px system-ui, sans-serif;
+}
+.call :is(h2, h3, h4, p, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+.call__path {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  list-style: none;
+}
+.call__path li:not(:last-child)::after {
+  margin: 0 10px;
+  color: var(--la-rust);
+  content: '→';
+}
+.call__text,
+.call__result section {
+  border: 1px solid #b9ae9c;
+  border-radius: 6px;
+  background: #fff;
+}
+.call__text {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.call__text::details-content {
+  display: contents;
+}
+.call__text summary {
+  flex: none;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--la-rule);
+  background: var(--la-paper);
+  cursor: pointer;
+}
+.call__text h2 {
+  display: inline;
+  font: 600 13px/18px system-ui, sans-serif;
+}
+.call__text ol {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  outline-offset: -2px;
+}
+.call__text li {
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.call__text b {
+  color: var(--la-muted);
+  font: 11px/14px var(--la-mono);
+}
+.call__side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.call__result {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.call__result section {
+  padding: 10px 14px 12px;
+}
+.call h3 {
+  margin-bottom: 6px;
+  font: 600 13px/18px system-ui, sans-serif;
+}
+.call h3 span {
+  color: var(--la-muted);
+  font-weight: 400;
+}
+.call h4 {
+  margin: 8px 0 2px;
+  font: 600 14px/20px system-ui, sans-serif;
+}
+.prompt p {
+  padding: 1px 6px;
+  font: 12.5px/18px var(--la-mono);
+}
+.prompt .is-new {
+  background: var(--sf-lit);
+}
+.summary ul {
+  padding-left: 18px;
+}
+.summary li {
+  padding: 1px 0;
+}
+.is-nobody {
+  padding: 0 4px;
+  background: #fbe4d8;
+}
+.is-name {
+  padding: 0 4px;
+  background: var(--sf-lit);
+}
+
+@media (max-width: 639.98px) {
+  .call {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    overflow-y: auto;
+  }
+  .call__path {
+    order: 0;
+    font-size: 12px;
+  }
+  .call__path li:not(:last-child)::after {
+    margin: 0 6px;
+  }
+  .call__side {
+    order: 1;
+    flex: none;
+  }
+  .call__result {
+    overflow: visible;
+  }
+  .call__result section {
+    padding: 8px 10px;
+  }
+  .call__text {
+    order: 2;
+    flex: none;
+  }
+  .call__text summary {
+    padding-block: 12px;
+  }
+}

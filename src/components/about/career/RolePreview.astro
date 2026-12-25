@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import leaf from '../../../demos/weedy/gifs/weedy.webp';
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const ROLLOUT = { from: 13, to: 90 } as const;
+const PICTURED = new Set(['weedy', 'migration-timeline', 'catalog-rollout', 'migration-rules']);
+---
+
+{
+  PICTURED.has(slug) && (
+    <span class:list={['scene', slug]} aria-hidden="true">
+      {slug === 'weedy' && (
+        <>
+          <Image class="leaf" src={leaf} alt="" width={96} height={100} />
+          <span class="bubble">High, I’m Weedy!</span>
+        </>
+      )}
+      {slug === 'migration-timeline' && (
+        <span class="code">
+          <span><b>select</b> p.product_name, b.brand_name</span>
+          <span><b>from</b> products p</span>
+          <span class="blank"><mark>left join</mark> brands b</span>
+          <span class="in"><b>on</b> b.brand_id = p.brand_id</span>
+        </span>
+      )}
+      {slug === 'catalog-rollout' && (
+        <svg viewBox="0 0 320 150" role="presentation">
+          <path class="base" d="M16 126H304" />
+          <path class="line" pathLength="1" d="M28 109 C 96 106, 128 98, 160 76 S 236 44, 284 40" />
+          <circle cx="28" cy="109" r="4.5" />
+          <circle class="end" cx="284" cy="40" r="5.5" />
+          <text x="20" y="96">{ROLLOUT.from}%</text>
+          <text class="end" x="262" y="33" text-anchor="end">{ROLLOUT.to}%</text>
+          <text class="small" x="16" y="143">active stores on Catalog, in 11 months</text>
+        </svg>
+      )}
+      {slug === 'migration-rules' && (
+        <span class="rule">
+          <span class="when">Name contains <mark>twig</mark></span>
+          <span class="product">Velvet Canoe Twig 1g</span>
+          <span class="move"><s>Flower</s> → <strong>Pre-Roll</strong></span>
+        </span>
+      )}
+    </span>
+  )
+}
+
+<style>
+  .scene {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 168px;
+    padding: 14px 18px;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: var(--scene, var(--paper-2));
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .weedy {
+    background: #dfe8d2;
+  }
+  .leaf {
+    width: 96px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .bubble {
+    position: relative;
+    margin-left: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #fff;
+    color: #1d1b18;
+    font-size: 17px;
+  }
+  .bubble::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    width: 14px;
+    height: 14px;
+    background: inherit;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .migration-timeline {
+    justify-content: flex-start;
+    background: #10141a;
+    color: #f2f4f7;
+  }
+  .code {
+    display: grid;
+    gap: 5px;
+    font: 13px/1.5 var(--mono);
+    white-space: nowrap;
+  }
+  .code b {
+    color: #8fc0ff;
+    font-weight: 400;
+  }
+  .in {
+    padding-left: 2ch;
+  }
+  mark {
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #ffd66b;
+    color: #1d1b18;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+  .base {
+    fill: none;
+    stroke: var(--rule);
+  }
+  .line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  circle {
+    fill: var(--paper);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+  circle.end {
+    fill: var(--accent);
+  }
+  text {
+    fill: var(--ink);
+    font: 24px var(--title);
+  }
+  text.end {
+    font-size: 34px;
+  }
+  text.small {
+    fill: var(--muted);
+    font: 10.5px var(--mono);
+  }
+  .rule {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    font-size: 16px;
+  }
+  .when {
+    margin-bottom: 4px;
+    font: 13px/1.6 var(--mono);
+  }
+  .product {
+    font-size: 19px;
+  }
+  .move s {
+    color: var(--muted);
+  }
+  strong {
+    color: var(--accent);
+    font-weight: 400;
+  }
+</style>

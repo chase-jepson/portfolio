@@ -1,0 +1,25 @@
+@layer kit {
+.k-body { padding: 0 32px 24px 51px; }
+.k-body__filters { padding: 20px 20px 0; }
+.k-body__applied { display: flex; justify-content: space-between; margin: 16px -20px 0 0; }
+.k-body__applied .k-reset { margin-top: -2px; }
+.k-body__tools { height: 62px; padding: 18px 0 4px 12px; }
+.k-body__pages { padding: 19px 12px 18px 56px; }
+
+.k-body--manage { padding: 16px 32px 24px 65px; }
+.k-body--manage .k-body__filters { display: flex; justify-content: space-between; gap: 8px; padding: 0; }
+.k-body--manage .k-body__tools { height: 64px; padding: 20px 0 4px; }
+.k-body--manage .k-body__pages { padding: 19px 12px 18px 54px; }
+.k-body--manage .k-pages li:first-child { margin-right: 16px; }
+.k-body--manage .k-pages li:last-child { margin-left: 16px; }
+
+@media (max-width: 760px) {
+  .k-body, .k-body--manage { padding: 0 16px 24px; }
+  .k-body__filters, .k-body--manage .k-body__filters { padding: 16px 0 0; }
+  .k-body__applied { margin-right: 0; }
+  .k-body--manage .k-pages li:first-child { margin-right: 0; }
+  .k-body--manage .k-pages li:last-child { margin-left: 0; }
+  .k-body__tools, .k-body--manage .k-body__tools { height: auto; padding: 16px 0 12px; }
+  .k-body__pages, .k-body--manage .k-body__pages { padding: 16px 0; }
+}
+}

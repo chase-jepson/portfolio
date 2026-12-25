@@ -1,0 +1,501 @@
+[
+  {
+    "id": 1,
+    "right": {
+      "sql": "select\n  product_name,\n  size\nfrom products\norder by product_name;",
+      "result": {
+        "columns": [
+          "product_name",
+          "size"
+        ],
+        "rows": [
+          [
+            "Canvas Tote",
+            "one size"
+          ],
+          [
+            "Grape Zeppelin",
+            "0.5g"
+          ],
+          [
+            "House Lighter",
+            "one size"
+          ],
+          [
+            "Plum Gummies",
+            "10pk"
+          ],
+          [
+            "Sleep Drops",
+            "1oz"
+          ],
+          [
+            "Static Plum",
+            "1g"
+          ],
+          [
+            "Twiggy Lane",
+            "1g"
+          ],
+          [
+            "Velvet Canoe",
+            "3.5g"
+          ]
+        ]
+      }
+    },
+    "wrong": [
+      {
+        "sql": "select *\nfrom products\norder by product_name;",
+        "feedback": "The order is right, but the star keeps every column. Name the two you need.",
+        "result": {
+          "columns": [
+            "product_id",
+            "product_name",
+            "brand_id",
+            "category",
+            "size",
+            "status",
+            "deleted_on"
+          ],
+          "rows": [
+            [
+              108,
+              "Canvas Tote",
+              null,
+              "Merch",
+              "one size",
+              "inactive",
+              null
+            ],
+            [
+              104,
+              "Grape Zeppelin",
+              4,
+              "Vape",
+              "0.5g",
+              "active",
+              null
+            ],
+            [
+              105,
+              "House Lighter",
+              null,
+              "Merch",
+              "one size",
+              "active",
+              null
+            ],
+            [
+              102,
+              "Plum Gummies",
+              3,
+              "Edible",
+              "10pk",
+              "active",
+              null
+            ],
+            [
+              106,
+              "Sleep Drops",
+              3,
+              "Tincture",
+              "1oz",
+              "active",
+              "2026-03-02"
+            ],
+            [
+              103,
+              "Static Plum",
+              2,
+              "Preroll",
+              "1g",
+              "inactive",
+              null
+            ],
+            [
+              107,
+              "Twiggy Lane",
+              1,
+              "Flower",
+              "1g",
+              "active",
+              null
+            ],
+            [
+              101,
+              "Velvet Canoe",
+              1,
+              "Flower",
+              "3.5g",
+              "active",
+              null
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "right": {
+      "sql": "select\n  product_id,\n  product_name\nfrom products\nwhere status = 'active'\n  and deleted_on is null\norder by product_id;",
+      "result": {
+        "columns": [
+          "product_id",
+          "product_name"
+        ],
+        "rows": [
+          [
+            101,
+            "Velvet Canoe"
+          ],
+          [
+            102,
+            "Plum Gummies"
+          ],
+          [
+            104,
+            "Grape Zeppelin"
+          ],
+          [
+            105,
+            "House Lighter"
+          ],
+          [
+            107,
+            "Twiggy Lane"
+          ]
+        ]
+      }
+    },
+    "wrong": [
+      {
+        "sql": "select\n  product_id,\n  product_name\nfrom products\nwhere status = 'active'\n  and deleted_on = null\norder by product_id;",
+        "feedback": "Zero rows. Nothing ever equals null, so this filter throws everything away. Use is null.",
+        "result": {
+          "columns": [
+            "product_id",
+            "product_name"
+          ],
+          "rows": []
+        }
+      },
+      {
+        "sql": "select\n  product_id,\n  product_name\nfrom products\nwhere status = 'active'\norder by product_id;",
+        "feedback": "Close. Sleep Drops was deleted in March, but its status still says active.",
+        "result": {
+          "columns": [
+            "product_id",
+            "product_name"
+          ],
+          "rows": [
+            [
+              101,
+              "Velvet Canoe"
+            ],
+            [
+              102,
+              "Plum Gummies"
+            ],
+            [
+              104,
+              "Grape Zeppelin"
+            ],
+            [
+              105,
+              "House Lighter"
+            ],
+            [
+              106,
+              "Sleep Drops"
+            ],
+            [
+              107,
+              "Twiggy Lane"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "right": {
+      "sql": "select\n  product_name,\n  case\n    when brand_id is not null then 'Yes'\n    else 'No'\n  end as has_brand\nfrom products\norder by product_id;",
+      "result": {
+        "columns": [
+          "product_name",
+          "has_brand"
+        ],
+        "rows": [
+          [
+            "Velvet Canoe",
+            "Yes"
+          ],
+          [
+            "Plum Gummies",
+            "Yes"
+          ],
+          [
+            "Static Plum",
+            "Yes"
+          ],
+          [
+            "Grape Zeppelin",
+            "Yes"
+          ],
+          [
+            "House Lighter",
+            "No"
+          ],
+          [
+            "Sleep Drops",
+            "Yes"
+          ],
+          [
+            "Twiggy Lane",
+            "Yes"
+          ],
+          [
+            "Canvas Tote",
+            "No"
+          ]
+        ]
+      }
+    },
+    "wrong": [
+      {
+        "sql": "select\n  product_name,\n  case\n    when brand_id = null then 'No'\n    else 'Yes'\n  end as has_brand\nfrom products\norder by product_id;",
+        "feedback": "Everything says Yes, even the lighter. brand_id = null is never true, so every row falls through to else.",
+        "result": {
+          "columns": [
+            "product_name",
+            "has_brand"
+          ],
+          "rows": [
+            [
+              "Velvet Canoe",
+              "Yes"
+            ],
+            [
+              "Plum Gummies",
+              "Yes"
+            ],
+            [
+              "Static Plum",
+              "Yes"
+            ],
+            [
+              "Grape Zeppelin",
+              "Yes"
+            ],
+            [
+              "House Lighter",
+              "Yes"
+            ],
+            [
+              "Sleep Drops",
+              "Yes"
+            ],
+            [
+              "Twiggy Lane",
+              "Yes"
+            ],
+            [
+              "Canvas Tote",
+              "Yes"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "right": {
+      "sql": "select\n  p.product_name,\n  b.brand_name\nfrom products p\nleft join brands b\n  on b.brand_id = p.brand_id\norder by p.product_id;",
+      "result": {
+        "columns": [
+          "product_name",
+          "brand_name"
+        ],
+        "rows": [
+          [
+            "Velvet Canoe",
+            "Marrowby Farm"
+          ],
+          [
+            "Plum Gummies",
+            "Tansy & Tock"
+          ],
+          [
+            "Static Plum",
+            "Brindlewick"
+          ],
+          [
+            "Grape Zeppelin",
+            "Pocket Comet"
+          ],
+          [
+            "House Lighter",
+            null
+          ],
+          [
+            "Sleep Drops",
+            "Tansy & Tock"
+          ],
+          [
+            "Twiggy Lane",
+            "Marrowby Farm"
+          ],
+          [
+            "Canvas Tote",
+            null
+          ]
+        ]
+      }
+    },
+    "wrong": [
+      {
+        "sql": "select\n  p.product_name,\n  b.brand_name\nfrom products p\njoin brands b\n  on b.brand_id = p.brand_id\norder by p.product_id;",
+        "feedback": "Two products vanished without an error. A plain join drops any row with no match. In a migration, that is a product the store loses.",
+        "result": {
+          "columns": [
+            "product_name",
+            "brand_name"
+          ],
+          "rows": [
+            [
+              "Velvet Canoe",
+              "Marrowby Farm"
+            ],
+            [
+              "Plum Gummies",
+              "Tansy & Tock"
+            ],
+            [
+              "Static Plum",
+              "Brindlewick"
+            ],
+            [
+              "Grape Zeppelin",
+              "Pocket Comet"
+            ],
+            [
+              "Sleep Drops",
+              "Tansy & Tock"
+            ],
+            [
+              "Twiggy Lane",
+              "Marrowby Farm"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "right": {
+      "sql": "select brand_name\nfrom west_store_brands\nunion\nselect brand_name\nfrom east_store_brands\norder by brand_name;",
+      "result": {
+        "columns": [
+          "brand_name"
+        ],
+        "rows": [
+          [
+            "Brindlewick"
+          ],
+          [
+            "Marrowby Farm"
+          ],
+          [
+            "Pocket Comet"
+          ],
+          [
+            "Tansy & Tock"
+          ]
+        ]
+      }
+    },
+    "wrong": [
+      {
+        "sql": "select brand_name\nfrom west_store_brands\nunion all\nselect brand_name\nfrom east_store_brands\norder by brand_name;",
+        "feedback": "Six rows, and two brands appear twice. union all keeps repeats. Drop the word all.",
+        "result": {
+          "columns": [
+            "brand_name"
+          ],
+          "rows": [
+            [
+              "Brindlewick"
+            ],
+            [
+              "Marrowby Farm"
+            ],
+            [
+              "Marrowby Farm"
+            ],
+            [
+              "Pocket Comet"
+            ],
+            [
+              "Pocket Comet"
+            ],
+            [
+              "Tansy & Tock"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "right": {
+      "sql": "with for_sale as (\n  select *\n  from products\n  where status = 'active'\n    and deleted_on is null\n)\nselect distinct\n  b.brand_name\nfrom for_sale f\njoin brands b\n  on b.brand_id = f.brand_id\norder by b.brand_name;",
+      "result": {
+        "columns": [
+          "brand_name"
+        ],
+        "rows": [
+          [
+            "Marrowby Farm"
+          ],
+          [
+            "Pocket Comet"
+          ],
+          [
+            "Tansy & Tock"
+          ]
+        ]
+      }
+    },
+    "wrong": [
+      {
+        "sql": "with for_sale as (\n  select *\n  from products\n  where status = 'active'\n    and deleted_on is null\n)\nselect\n  b.brand_name\nfrom for_sale f\njoin brands b\n  on b.brand_id = f.brand_id\norder by b.brand_name;",
+        "feedback": "Marrowby Farm shows up twice because it has two products for sale. Add distinct.",
+        "result": {
+          "columns": [
+            "brand_name"
+          ],
+          "rows": [
+            [
+              "Marrowby Farm"
+            ],
+            [
+              "Marrowby Farm"
+            ],
+            [
+              "Pocket Comet"
+            ],
+            [
+              "Tansy & Tock"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+]

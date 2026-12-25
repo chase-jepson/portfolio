@@ -1,0 +1,258 @@
+---
+import { ROCKETLANE, contactMessage, type ServicePage } from '../../data/consulting';
+import { SERVICE_LIST } from '../../data/services';
+import { site } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllEntries } from '../../lib/projects';
+import { absoluteUrl, service as serviceNode } from '../../lib/structured-data';
+import InquiryLink from '../forms/InquiryLink.astro';
+import ConnectionMap from './ConnectionMap.astro';
+import Contact from './Contact.astro';
+import ProofList from './ProofList.astro';
+import Specimen from './Specimen.astro';
+import './consulting.css';
+
+interface Props {
+  service: ServicePage;
+}
+
+const { service } = Astro.props;
+const isRocketlane = service.slug === ROCKETLANE.slug;
+const hasMap = service.inquiry === ROCKETLANE.inquiry;
+const parent = isRocketlane
+  ? { href: `/consulting/${service.inquiry}/`, name: SERVICE_LIST.find(({ id }) => id === service.inquiry)!.name }
+  : { href: '/consulting/', name: 'Consulting' };
+const entries = await getAllEntries();
+const proof = service.proof.flatMap(({ slug, note }) => {
+  const entry = entries.find(({ id }) => id === slug);
+  return entry ? [{ slug, note, title: entry.data.title }] : [];
+});
+const answer = service.answer.replace(/ (\S+)$/, '\u00a0$1');
+const crumbs = [
+  { name: 'Consulting', path: '/consulting/' },
+  ...(isRocketlane ? [{ name: parent.name, path: parent.href }] : []),
+  { name: service.name, path: `/consulting/${service.slug}/` },
+];
+const schema = serviceNode({
+  url: absoluteUrl(`/consulting/${service.slug}/`),
+  name: service.name,
+  description: service.description,
+  serviceType: service.serviceType,
+});
+---
+
+<BaseLayout title={`${service.title} · ${site.name}`} description={service.description} schema={schema} crumbs={crumbs}>
+  <div class="consulting">
+    <p class="breadcrumb"><a class="tap" href={parent.href}>← {parent.name}</a></p>
+    <h1 class="page-title">{service.h1}</h1>
+    <p class="page-intro">{answer}</p>
+    <p class="ask"><InquiryLink class="tap" service={service.inquiry}>Discuss a project</InquiryLink></p>
+
+    {hasMap && <ConnectionMap />}
+    {hasMap && !isRocketlane && (
+      <p class="ask"><a class="tap" href={`/consulting/${ROCKETLANE.slug}/#what`}>My Rocketlane setup <span aria-hidden="true">→</span></a></p>
+    )}
+
+    <div class:list={['open', { single: hasMap }]}>
+      {!hasMap && <Specimen id={service.inquiry} />}
+      <section aria-labelledby="what">
+        <h2 id="what" class="label">What you get</h2>
+        <ul role="list">
+          {service.deliverables.map((text) => <li>{text}</li>)}
+        </ul>
+      </section>
+    </div>
+
+    <div class="questions">
+      {
+        service.questions.map(({ question, answer: paragraphs, points, link }) => (
+          <details>
+            <summary>
+              <h2>{question}</h2>
+            </summary>
+            <div class="prose">
+              {paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {points && (
+                <dl>
+                  {points.map(({ term, text }) => (
+                    <div>
+                      <dt>{term}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {link && (
+                <p>
+                  <a class="tap" href={link.href}>
+                    {link.text} <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+              )}
+            </div>
+          </details>
+        ))
+      }
+      {
+        service.story && (
+          <details class="story">
+            <summary>
+              <h2>How did you learn this?</h2>
+            </summary>
+            <ol role="list">
+              {service.story.map(({ company, part, text }) => (
+                <li>
+                  <h3 class="employer">{company}</h3>
+                  <p class="part">{part}</p>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )
+      }
+    </div>
+
+    {proof.length > 0 && <ProofList items={proof} credit={service.credit} />}
+
+    <Contact message={contactMessage(service)} service={service.inquiry} />
+  </div>
+</BaseLayout>
+
+<style>
+  .open {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 28px 56px;
+    margin-top: 28px;
+  }
+  .open.single {
+    grid-template-columns: minmax(0, 760px);
+  }
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .open li {
+    position: relative;
+    max-width: 62ch;
+    padding: 0 0 12px 22px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .open li::before {
+    content: '';
+    position: absolute;
+    top: 0.75em;
+    left: 2px;
+    width: 9px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .ask {
+    margin: 14px 0 0;
+    font-size: 18px;
+  }
+  .ask a {
+    text-underline-offset: 4px;
+  }
+  .questions {
+    margin-top: 36px;
+    border-bottom: 1px solid var(--rule);
+  }
+  details {
+    border-top: 1px solid var(--rule);
+  }
+  summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 6px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    flex: none;
+    color: var(--accent);
+    content: '+';
+    content: '+' / '';
+    font: 22px/1 var(--mono);
+  }
+  [open] > summary::after {
+    content: '−';
+    content: '−' / '';
+  }
+  summary:hover {
+    background: var(--paper-2);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  summary h2 {
+    font-size: 22px;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .prose,
+  .story ol {
+    padding: 4px 6px 12px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 28px;
+    margin: 8px 0 16px;
+  }
+  dt {
+    color: var(--accent);
+    font: 22px/1.3 var(--title);
+  }
+  dd {
+    margin: 2px 0 0;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .story ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+  .story h3 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+  .story p {
+    margin: 6px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .story .part {
+    margin: 0;
+    color: var(--accent);
+    font-style: italic;
+  }
+  @media (max-width: 760px) {
+    .open,
+    .story ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .open {
+      margin-top: 18px;
+    }
+  }
+  @media (max-width: 480px) {
+    dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+</style>

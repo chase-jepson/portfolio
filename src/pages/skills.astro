@@ -1,0 +1,56 @@
+---
+import JostBold from '../components/JostBold.astro';
+import SkillsDemo from '../components/skills/demo/SkillsDemo.astro';
+import SkillResults from '../components/skills/SkillResults.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description =
+  'Four Claude Code skills I designed to manage AI agents. Try each one: hand off a project, set a deadline, leave a decision open or reschedule a restart.';
+---
+
+<BaseLayout title="AI skills: Claude Code skills to manage agents · Chase Jepson" description={description}>
+  <JostBold slot="head" />
+  <h1 class="page-title">AI skills</h1>
+  <p class="page-intro">
+    I often have several AI agents working on the same project while I’m away. I designed four commands to decide who
+    owns each task, what needs my approval and when work should stop.
+  </p>
+
+  <section aria-labelledby="try">
+    <h2 id="try" class="sr-only">Try the four commands</h2>
+    <SkillsDemo />
+    <p class="note">
+      I designed and directed these skills. Claude wrote most of the text and code. Codex drafted three briefs.
+    </p>
+  </section>
+
+  <section aria-labelledby="tests">
+    <h2 id="tests">What the tests show</h2>
+    <SkillResults />
+  </section>
+</BaseLayout>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  section + section {
+    margin-top: 48px;
+  }
+  h2:not(.sr-only) {
+    margin-bottom: 10px;
+    font-size: 32px;
+    line-height: 1.2;
+  }
+  .note {
+    max-width: 56ch;
+    margin: 14px 0 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+</style>

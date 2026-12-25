@@ -1,0 +1,391 @@
+---
+const SIDES = [
+  { id: 'regular', name: 'Identical', index: '103.8', gap: '3.8%', side: 'above market' },
+  { id: 'everyday', name: 'Full menu', index: '97.5', gap: '2.5%', side: 'below market' },
+];
+const FULL_BAR = 5;
+const share = (gap: string) => `${(Number.parseFloat(gap) / FULL_BAR) * 50}%`;
+---
+
+<div class="pricing">
+  <div class="tag">
+    <p class="product">Price index <small>One invented store</small></p>
+    <p class="price"><span class="full">{SIDES[0]!.index}</span><span class="cut">{SIDES[1]!.index}</span></p>
+    <p class="deal">100 = MARKET</p>
+  </div>
+  <div class="answer">
+    <p class="ask">What do we compare?</p>
+    <p class="choice">
+      <i class="thumb"></i>
+      {SIDES.map(({ id, name }) => <span class={id}>{name}</span>)}
+    </p>
+    <div class="verdict">
+      {SIDES.map(({ id, gap, side }) => <p class={id}><b>{gap}</b> <span>{side}</span></p>)}
+    </div>
+  </div>
+  <div class="scale">
+    <i class="over" style={`width:${share(SIDES[0]!.gap)}`}></i>
+    <i class="under" style={`width:${share(SIDES[1]!.gap)}`}></i>
+    <i class="middle"></i>
+  </div>
+  <p class="ends"><span>Cheaper</span><span>Market</span><span>Pricier</span></p>
+</div>
+
+<style>
+  .pricing {
+    --wn-navy: #1b2942;
+    --wn-muted: #5f6776;
+
+    display: grid;
+    grid-template-columns: 138px minmax(0, 1fr);
+    align-content: center;
+    gap: 0 20px;
+    height: 100%;
+    padding: 0 20px;
+    background: #f0eee9;
+    color: var(--wn-navy);
+    font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+  }
+
+  .tag {
+    overflow: hidden;
+    border: 1px solid #e8ddcc;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgb(27 41 66 / 0.14);
+    text-align: center;
+  }
+  .product {
+    padding-top: 10px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .product small {
+    display: block;
+    color: var(--wn-muted);
+    font-size: 11px;
+    font-weight: 400;
+  }
+  .price {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .price > * {
+    grid-area: 1 / 1;
+  }
+  .deal {
+    padding: 6px 0;
+    background: var(--wn-navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .answer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ask {
+    font-weight: 700;
+  }
+  .choice {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 200px;
+    border: 1px solid var(--wn-navy);
+    border-radius: 9px;
+    background: #fff;
+    font-weight: 600;
+    line-height: 26px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .thumb {
+    --pose: translateX(100%);
+
+    position: absolute;
+    inset: 0 50% 0 0;
+    background: var(--wn-navy);
+    transform: var(--pose);
+  }
+  .choice span {
+    position: relative;
+  }
+  .choice .everyday {
+    color: #fff;
+  }
+  .verdict {
+    display: grid;
+  }
+  .verdict p {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .verdict b {
+    font-size: 34px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .verdict .regular {
+    color: #a85812;
+  }
+  .verdict .everyday {
+    color: #1a7a42;
+  }
+
+  .scale,
+  .ends {
+    grid-column: 1 / -1;
+  }
+  .scale {
+    position: relative;
+    margin-top: 20px;
+    height: 18px;
+    border-radius: 9px;
+    background: #dfdacd;
+  }
+  .scale i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+  .over {
+    left: 50%;
+    border-radius: 0 9px 9px 0;
+    background: #c26a1c;
+    clip-path: inset(0 var(--wipe) 0 0 round 0 9px 9px 0);
+  }
+  .under {
+    right: 50%;
+    border-radius: 9px 0 0 9px;
+    background: #23a257;
+    clip-path: inset(0 0 0 var(--wipe) round 9px 0 0 9px);
+  }
+  .scale .middle {
+    top: -5px;
+    bottom: -5px;
+    left: calc(50% - 1px);
+    width: 2px;
+    background: var(--wn-navy);
+  }
+  .ends {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    margin-top: 8px;
+    color: var(--wn-muted);
+    font-size: 12px;
+  }
+  .ends :last-child {
+    text-align: right;
+  }
+
+  .full,
+  .verdict .regular,
+  .over {
+    visibility: hidden;
+  }
+
+  @container (max-width: 429.98px) {
+    .pricing {
+      grid-template-columns: 122px minmax(0, 1fr);
+      gap: 0 14px;
+      padding-inline: 14px;
+    }
+    .verdict p {
+      flex-direction: column;
+      gap: 1px;
+      font-size: 14px;
+    }
+    .verdict b {
+      font-size: 30px;
+    }
+  }
+  @container (max-width: 309.98px) {
+    .pricing {
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 0 12px;
+      padding-inline: 10px;
+      font-size: 12px;
+    }
+    .price {
+      font-size: 28px;
+    }
+    .deal {
+      font-size: 11px;
+    }
+  }
+  @container (min-width: 480px) {
+    .pricing {
+      grid-template-columns: 164px minmax(0, 1fr);
+      gap: 0 26px;
+      padding-inline: 26px;
+    }
+    .verdict b {
+      font-size: 42px;
+    }
+    .verdict p {
+      font-size: 19px;
+    }
+    .price {
+      font-size: 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .thumb {
+      animation: pricing-thumb var(--loop) ease-in-out var(--loops);
+    }
+    .choice .regular {
+      animation: pricing-first var(--loop) var(--loops);
+    }
+    .choice .everyday {
+      animation: pricing-second var(--loop) var(--loops);
+    }
+    .price {
+      transform: var(--pose);
+      animation: pricing-turn var(--loop) var(--loops);
+    }
+    .full {
+      animation: pricing-before var(--loop) step-end var(--loops);
+    }
+    .cut {
+      animation: pricing-after var(--loop) step-end var(--loops);
+    }
+    .verdict .regular {
+      animation: pricing-above var(--loop) step-end var(--loops);
+    }
+    .verdict .everyday {
+      animation: pricing-below var(--loop) step-end var(--loops);
+    }
+    .over {
+      animation:
+        pricing-above var(--loop) step-end var(--loops),
+        pricing-empty var(--loop) var(--loops);
+    }
+    .under {
+      animation: pricing-fill var(--loop) var(--loops);
+    }
+  }
+  @keyframes pricing-thumb {
+    0%,
+    22% {
+      --pose: translateX(0%);
+    }
+    24.5%,
+    100% {
+      --pose: translateX(100%);
+    }
+  }
+  @keyframes pricing-first {
+    0%,
+    22% {
+      color: #fff;
+    }
+    24.5%,
+    100% {
+      color: var(--wn-navy);
+    }
+  }
+  @keyframes pricing-second {
+    0%,
+    22% {
+      color: var(--wn-navy);
+    }
+    24.5%,
+    100% {
+      color: #fff;
+    }
+  }
+  @keyframes pricing-turn {
+    0%,
+    24% {
+      --pose: scaleY(1);
+      animation-timing-function: ease-in;
+    }
+    26% {
+      --pose: scaleY(0);
+      animation-timing-function: ease-out;
+    }
+    28.5%,
+    100% {
+      --pose: scaleY(1);
+    }
+  }
+  @keyframes pricing-before {
+    0% {
+      visibility: visible;
+    }
+    26%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes pricing-after {
+    0% {
+      visibility: hidden;
+    }
+    26%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes pricing-above {
+    0% {
+      visibility: visible;
+    }
+    31%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes pricing-below {
+    0% {
+      visibility: hidden;
+    }
+    31%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes pricing-empty {
+    0% {
+      --wipe: 100%;
+    }
+    8%,
+    25% {
+      --wipe: 0%;
+      animation-timing-function: ease-in;
+    }
+    31%,
+    100% {
+      --wipe: 100%;
+    }
+  }
+  @keyframes pricing-fill {
+    0%,
+    31% {
+      --wipe: 100%;
+      animation-timing-function: ease-out;
+    }
+    37%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+</style>

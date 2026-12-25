@@ -1,0 +1,38 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/fonts.css';
+import '../../../demos/customer-health-score/demo.css';
+import '../../../demos/customer-health-score/responsive.css';
+import domoRegular from '../../../demos/go-live-forecast/fonts/open-sans-400.woff2?url';
+import domoBold from '../../../demos/go-live-forecast/fonts/open-sans-600.woff2?url';
+import siteRegular from '../../../fonts/jost-400.woff2?url';
+import { shell } from '../../../demos/customer-health-score/views';
+
+const { markup } = shell();
+const FONTS = [domoRegular, domoBold, siteRegular];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    {FONTS.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <title>Customer Health dashboard, reconstructed (invented data)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. Two invented Tier 1 customers are worth about the same. One is At Risk because
+        its sales at the register fell. Its customer success manager’s rating is older than the fall, so it still says No Risk.
+      </p>
+    </noscript>
+    <main id="demo" set:html={markup} />
+    <script>
+      import { startDemo } from '../../../demos/customer-health-score/start';
+      startDemo(document.getElementById('demo')!);
+    </script>
+  </body>
+</html>

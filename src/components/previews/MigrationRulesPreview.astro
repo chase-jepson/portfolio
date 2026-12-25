@@ -1,0 +1,406 @@
+---
+import { ARRIVALS, PRODUCTS, READY_RULES } from '../../demos/migration-rules/data/data';
+import { matches } from '../../demos/migration-rules/logic/match';
+
+const JAR = 'Twiggy Lane 3.5g Jar';
+const [word, exception] = READY_RULES.twigs.when.filter(({ field }) => field === 'name').map(({ value }) => value) as [string, string];
+const shown = [PRODUCTS[0]!, PRODUCTS[1]!, PRODUCTS.find(({ name }) => name === JAR)!, PRODUCTS[3]!, ARRIVALS[0]!];
+const rows = shown.map((product) => {
+  const at = product.name.toLowerCase().indexOf(word);
+  return {
+    before: product.name.slice(0, at),
+    hit: product.name.slice(at, at + word.length),
+    after: product.name.slice(at + word.length),
+    from: product.start!.category,
+    to: READY_RULES.twigs.then.category,
+    isNew: ARRIVALS.includes(product),
+    isTrapped: matches(product, READY_RULES.firstTry.when) && !matches(product, READY_RULES.twigs.when),
+  };
+});
+---
+
+<div class="rules">
+  <div class="rule">
+    <p>
+      <b>When</b> <span class="wide">the name has</span> <span class="chip">{word}</span>
+      <b>➝</b> <span class="chip place">{rows[0]!.to}</span>
+      <span class="unless"><b>unless</b> <span class="chip">{exception}</span></span>
+    </p>
+  </div>
+  <ul>
+    {
+      rows.map(({ before, hit, after, from, to, isNew, isTrapped }, index) => (
+        <li class:list={{ moved: !isTrapped && !isNew, jar: isTrapped, new: isNew }} style={`--index:${index}`}>
+          <span class="name">{before}<mark>{hit}</mark>{after}</span>
+          {isTrapped && <span class="oops">Not a pre-roll!</span>}
+          {isNew && <span class="tag">next file</span>}
+          <span class="at"><span class="from">{from}</span><span class="to">{to}</span></span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .rules {
+    --k-green: #a9e079;
+    --k-green-wash: #e8f7cd;
+    --k-green-strong: #8ccc52;
+    --k-green-dark: #1a4007;
+    --k-ink: #0f1709;
+    --k-text: #595959;
+    --k-line: #e6e6e6;
+    --k-search: #f7f7f7;
+    --k-error: #bd4141;
+    --k-error-back: #fde3e3;
+
+    height: 100%;
+    background: #fff;
+    color: var(--k-ink);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  p,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    height: 53px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--k-line);
+    background: var(--k-search);
+    font-size: 14px;
+  }
+  .rule p,
+  .unless {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .rule b {
+    color: var(--k-text);
+    font-weight: 500;
+  }
+  .chip {
+    padding: 3px 11px;
+    border: 1px solid #bfbfbf;
+    border-radius: 14px;
+    background: #fff;
+    font-weight: 700;
+  }
+  .chip.place {
+    border-color: var(--k-green-strong);
+    background: var(--k-green);
+  }
+  .unless {
+    opacity: var(--fade);
+    transform: var(--pose);
+  }
+  .unless .chip {
+    border-color: var(--k-error);
+    color: var(--k-error);
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 32.6px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--k-line);
+  }
+  li:last-child {
+    border-bottom: 0;
+  }
+  .jar {
+    background: #fff;
+  }
+  .moved,
+  .new {
+    background: var(--k-green-wash);
+    box-shadow: inset 3px 0 var(--k-green-strong);
+  }
+  .name {
+    font-weight: 500;
+  }
+  .new,
+  .jar .name {
+    transform: var(--pose);
+  }
+  mark {
+    border-radius: 3px;
+    background: var(--k-green);
+    color: inherit;
+  }
+  .jar mark {
+    background: none;
+  }
+  .at {
+    display: grid;
+    margin-left: auto;
+    text-align: right;
+  }
+  .at span {
+    grid-area: 1 / 1;
+  }
+  .to {
+    color: var(--k-green-dark);
+    font-weight: 700;
+  }
+  .from {
+    color: var(--k-text);
+  }
+  .jar .to,
+  :is(.moved, .new) .from,
+  .oops {
+    visibility: hidden;
+  }
+  .oops,
+  .tag {
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .oops {
+    background: var(--k-error);
+    color: #fff;
+  }
+  .tag {
+    background: var(--k-green-dark);
+    color: #fff;
+  }
+
+  @container (max-width: 419.98px) {
+    .wide {
+      display: none;
+    }
+  }
+  @container (max-width: 339.98px) {
+    .rule,
+    li {
+      padding-inline: 9px;
+    }
+    .rule {
+      font-size: 12px;
+    }
+    .rule p,
+    .unless {
+      gap: 4px;
+    }
+    .chip {
+      padding-inline: 7px;
+    }
+    li {
+      font-size: 12px;
+    }
+    .oops,
+    .tag {
+      margin-left: 5px;
+      padding-inline: 4px;
+    }
+  }
+  @container (min-width: 480px) {
+    .rule,
+    li {
+      padding-inline: 20px;
+    }
+    .rule {
+      font-size: 16px;
+    }
+    li {
+      font-size: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .moved,
+    .jar {
+      animation: rules-row var(--loop) step-end calc(var(--index) * 0.09s) var(--loops) backwards;
+    }
+    .moved .to {
+      animation: rules-to var(--loop) step-end calc(var(--index) * 0.09s) var(--loops) backwards;
+    }
+    .moved .from {
+      animation: rules-from var(--loop) step-end calc(var(--index) * 0.09s) var(--loops) backwards;
+    }
+    .moved mark {
+      animation: rules-mark var(--loop) step-end var(--loops);
+    }
+    .jar {
+      animation-name: rules-jar;
+    }
+    .jar mark {
+      animation: rules-jar-mark var(--loop) step-end var(--loops);
+    }
+    .jar .to {
+      animation: rules-jar-to var(--loop) step-end var(--loops);
+    }
+    .jar .from {
+      animation: rules-jar-from var(--loop) step-end var(--loops);
+    }
+    .jar .name {
+      animation: rules-shake var(--loop) var(--loops);
+    }
+    .oops {
+      animation: rules-oops var(--loop) step-end var(--loops);
+    }
+    .unless {
+      animation: rules-unless var(--loop) ease-out var(--loops);
+    }
+    .new {
+      animation: rules-arrive var(--loop) cubic-bezier(0.2, 0.7, 0.2, 1) var(--loops);
+    }
+  }
+  @keyframes rules-mark {
+    0% {
+      background: transparent;
+    }
+    6%,
+    100% {
+      background: var(--k-green);
+    }
+  }
+  @keyframes rules-row {
+    0% {
+      background: #fff;
+      box-shadow: inset 3px 0 #fff;
+    }
+    12%,
+    100% {
+      background: var(--k-green-wash);
+      box-shadow: inset 3px 0 var(--k-green-strong);
+    }
+  }
+  @keyframes rules-to {
+    0% {
+      visibility: hidden;
+    }
+    12%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes rules-from {
+    0% {
+      visibility: visible;
+    }
+    12%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes rules-jar {
+    0% {
+      background: #fff;
+      box-shadow: none;
+    }
+    12% {
+      background: var(--k-green-wash);
+      box-shadow: inset 3px 0 var(--k-green-strong);
+    }
+    19% {
+      background: var(--k-error-back);
+      box-shadow: inset 3px 0 var(--k-error);
+    }
+    33%,
+    100% {
+      background: #fff;
+      box-shadow: none;
+    }
+  }
+  @keyframes rules-jar-mark {
+    0% {
+      background: none;
+    }
+    6% {
+      background: var(--k-green);
+    }
+    33%,
+    100% {
+      background: none;
+    }
+  }
+  @keyframes rules-jar-to {
+    0% {
+      visibility: hidden;
+    }
+    14.5% {
+      visibility: visible;
+    }
+    35%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes rules-jar-from {
+    0% {
+      visibility: visible;
+    }
+    14.5% {
+      visibility: hidden;
+    }
+    35%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes rules-shake {
+    0%,
+    21% {
+      --pose: translateX(0);
+    }
+    22% {
+      --pose: translateX(5px);
+    }
+    23.5% {
+      --pose: translateX(-4px);
+    }
+    25%,
+    100% {
+      --pose: translateX(0);
+    }
+  }
+  @keyframes rules-oops {
+    0% {
+      visibility: hidden;
+    }
+    21% {
+      visibility: visible;
+    }
+    35%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes rules-unless {
+    0%,
+    30% {
+      --fade: 0;
+      --pose: translateY(-14px);
+    }
+    33%,
+    100% {
+      --fade: 1;
+      --pose: translateY(0);
+    }
+  }
+  @keyframes rules-arrive {
+    0%,
+    41% {
+      --pose: translateY(34px);
+    }
+    47%,
+    100% {
+      --pose: translateY(0);
+    }
+  }
+</style>

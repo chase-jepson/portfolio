@@ -1,0 +1,435 @@
+---
+import { newPhoto, HERO, listings } from '../../demos/catalog-health-score/listings';
+import { ProductPhoto } from '../../demos/catalog-health-score/photos';
+import { SECTIONS, type SectionId } from '../../demos/catalog-health-score/rubric';
+
+const SHORT: Record<SectionId, string> = { image: 'Photo', description: 'Words', productDetails: 'Details', attributes: 'Tags' };
+const NAMES = ['photo', 'words', 'details', 'tags'];
+
+const product = listings.find(({ id }) => id === HERO)!;
+const photo = newPhoto(product, []);
+const totals = SECTIONS.map((_, at) => SECTIONS.slice(0, at + 1).reduce((sum, { weight }) => sum + weight, 0));
+const steps = totals.map((total, at) => `--${NAMES[at]}:${total}`).join(';');
+---
+
+<div class="health" style={steps}>
+  <p class="head"><b>{product.name}</b> <span>{product.category}</span></p>
+  <div class="main">
+    <div class="tile">
+      <span class="none">No photo</span>
+      <div class="picture"><ProductPhoto id={photo} /></div>
+    </div>
+    <div class="says">
+      <p class="ask">Add one photo</p>
+      <p class="worth"><b>+{totals[0]}</b> points for one photo</p>
+    </div>
+    <div class="ring">
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="health-low" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fca5a5" /><stop offset="1" stop-color="#dc2626" /></linearGradient>
+          <linearGradient id="health-fair" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fcd34d" /><stop offset="1" stop-color="#d97706" /></linearGradient>
+          <linearGradient id="health-strong" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#a9e079" /><stop offset="1" stop-color="#5c9432" /></linearGradient>
+        </defs>
+        <circle class="track" cx="50" cy="50" r="44"></circle>
+        <circle class="fill" cx="50" cy="50" r="44" pathLength="100" transform="rotate(-90 50 50)"></circle>
+      </svg>
+      <b class="score"></b>
+    </div>
+  </div>
+  <div class="bar" style={`grid-template-columns:${SECTIONS.map(({ weight }) => `${weight}fr`).join(' ')}`}>
+    {
+      SECTIONS.map(({ id, weight }, at) => (
+        <div class:list={['part', NAMES[at]]}>
+          <span class="points">
+            <i />
+            <b>{weight}</b>
+          </span>
+          {SHORT[id]}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  @property --health-score {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  .health {
+    --k-green: #a9e079;
+    --k-green-soft: #dbf5b3;
+    --k-ink: #0f1709;
+    --k-text: #595959;
+    --k-band: #f5f5f5;
+    --k-line-control: #bfbfbf;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100%;
+    padding: 13px 20px 12px;
+    background: #fff;
+    color: var(--k-ink);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  p {
+    margin: 0;
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 15px;
+  }
+  .head span {
+    color: var(--k-text);
+    font-size: 12px;
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+  }
+  .tile,
+  .ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+  }
+  .tile {
+    border-radius: 10px;
+    background: var(--k-band);
+    overflow: hidden;
+  }
+  .none {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--k-line-control);
+    border-radius: 10px;
+    color: var(--k-text);
+    font-size: 12px;
+  }
+  .picture {
+    position: absolute;
+    inset: 0;
+    transform: var(--pose);
+  }
+  .picture :global(svg) {
+    display: block;
+    transform: scale(1.2);
+  }
+
+  .says {
+    display: grid;
+    align-items: center;
+  }
+  .says p {
+    grid-area: 1 / 1;
+  }
+  .ask {
+    font-family: var(--title);
+    font-size: 24px;
+    line-height: 1.1;
+    visibility: hidden;
+  }
+  .worth {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 12px;
+    max-width: 200px;
+    font-size: 14px;
+    text-wrap: balance;
+    opacity: var(--fade);
+    transform: var(--pose);
+  }
+  .worth b {
+    font-family: var(--title);
+    font-size: 52px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .ring {
+    --health-score: 100;
+  }
+  .ring svg {
+    position: absolute;
+    inset: 0;
+  }
+  circle {
+    fill: none;
+    stroke-width: 9;
+  }
+  .track {
+    stroke: #edf0ea;
+  }
+  .fill {
+    stroke: url(#health-strong);
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: calc(100 - var(--health-score));
+  }
+  .score {
+    color: #416923;
+    counter-reset: score calc(var(--health-score));
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .score::before {
+    content: counter(score);
+  }
+
+  .bar {
+    display: grid;
+    gap: 3px;
+  }
+  .part {
+    min-width: 0;
+    color: var(--k-text);
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  .points {
+    position: relative;
+    display: block;
+    height: 20px;
+    margin-bottom: 2px;
+    padding-left: 6px;
+    border-radius: 4px;
+    background: var(--k-band);
+    color: var(--k-ink);
+    font-size: 12px;
+    line-height: 20px;
+    overflow: hidden;
+  }
+  .points i {
+    position: absolute;
+    inset: 0;
+    background: var(--k-green-soft);
+    clip-path: inset(0 var(--wipe) 0 0);
+  }
+  .photo .points i {
+    background: var(--k-green);
+  }
+  .photo {
+    color: var(--k-ink);
+  }
+  .points b {
+    position: relative;
+    font-weight: 500;
+  }
+
+  @container (max-width: 459.98px) {
+    .main {
+      gap: 14px;
+    }
+    .worth {
+      display: block;
+    }
+    .worth b {
+      display: block;
+      font-size: 44px;
+    }
+    .worth,
+    .ask {
+      max-width: 104px;
+    }
+  }
+  @container (max-width: 379.98px) {
+    .worth b {
+      font-size: 37px;
+    }
+  }
+  @container (max-width: 339.98px) {
+    .health {
+      padding-inline: 14px;
+    }
+    .main {
+      gap: 10px;
+    }
+    .tile,
+    .ring {
+      width: 86px;
+      height: 86px;
+    }
+    .score {
+      font-size: 27px;
+    }
+    .worth {
+      font-size: 12px;
+    }
+    .worth b {
+      font-size: 31px;
+    }
+    .ask {
+      font-size: 19px;
+    }
+    .points {
+      padding-left: 5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .picture {
+      animation: health-photo var(--loop) var(--loops);
+    }
+    .ask {
+      animation: health-ask var(--loop) step-end var(--loops);
+    }
+    .worth {
+      animation: health-worth var(--loop) var(--loops);
+    }
+    .ring {
+      animation: health-score var(--loop) var(--loops);
+    }
+    .fill {
+      animation: health-stroke var(--loop) step-end var(--loops);
+    }
+    .score {
+      animation: health-ink var(--loop) step-end var(--loops);
+    }
+    .photo i {
+      animation: health-part-photo var(--loop) var(--loops);
+    }
+    .words i {
+      animation: health-part-words var(--loop) var(--loops);
+    }
+    .details i {
+      animation: health-part-details var(--loop) var(--loops);
+    }
+    .tags i {
+      animation: health-part-tags var(--loop) var(--loops);
+    }
+  }
+  @keyframes health-photo {
+    0%,
+    8% {
+      --pose: translateY(-110%);
+      animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+    }
+    14%,
+    100% {
+      --pose: translateY(0);
+    }
+  }
+  @keyframes health-ask {
+    0% {
+      visibility: visible;
+    }
+    14%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes health-worth {
+    0%,
+    14% {
+      --fade: 0;
+      --pose: translateY(12px);
+    }
+    17%,
+    100% {
+      --fade: 1;
+      --pose: translateY(0);
+    }
+  }
+  @keyframes health-score {
+    0%,
+    14% {
+      --health-score: 0;
+    }
+    23%,
+    32% {
+      --health-score: var(--photo);
+    }
+    36%,
+    38% {
+      --health-score: var(--words);
+    }
+    42%,
+    44% {
+      --health-score: var(--details);
+    }
+    48%,
+    100% {
+      --health-score: var(--tags);
+    }
+  }
+  @keyframes health-stroke {
+    0% {
+      stroke: url(#health-low);
+    }
+    34% {
+      stroke: url(#health-fair);
+    }
+    47%,
+    100% {
+      stroke: url(#health-strong);
+    }
+  }
+  @keyframes health-ink {
+    0% {
+      color: #b91c1c;
+    }
+    34% {
+      color: #92400e;
+    }
+    47%,
+    100% {
+      color: #416923;
+    }
+  }
+  @keyframes health-part-photo {
+    0%,
+    14% {
+      --wipe: 100%;
+    }
+    23%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+  @keyframes health-part-words {
+    0%,
+    32% {
+      --wipe: 100%;
+    }
+    36%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+  @keyframes health-part-details {
+    0%,
+    38% {
+      --wipe: 100%;
+    }
+    42%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+  @keyframes health-part-tags {
+    0%,
+    44% {
+      --wipe: 100%;
+    }
+    48%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+</style>

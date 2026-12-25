@@ -1,0 +1,504 @@
+---
+import { useAiScene } from './use-ai-scene';
+
+const { label, plan, before, after, alert } = await useAiScene();
+const { session, weekly } = after;
+const days = after.bars.map((height, day) => ({ height, was: (before.bars[day] / height).toFixed(2) }));
+---
+
+<div class="use-ai">
+  <div class="menubar">
+    <b>UseAI</b>
+    <span class="invented">Invented data</span>
+    <svg viewBox="0 0 24 24" width="14" height="14">
+      <circle cx="12" cy="12" r="9.5"></circle>
+      <path d="M12 13.5 15.5 7.5M6 13h.01M7.8 8.2h.01M12 6h.01M18 13h.01"></path>
+      <circle cx="12" cy="14" r="1.6"></circle>
+    </svg>
+    <span>Mon 9:41 AM</span>
+  </div>
+
+  <div class="window">
+    <div class="provider"><i>▾</i>Claude</div>
+    <div class="card" style={`--from:${before.session.percent};--to:${session.percent};--week:${weekly.percent}`}>
+      <div class="header"><i>▾</i><b>{label}</b><span class="chip">{plan}</span></div>
+      <div class="window-row">
+        <span class="name">Session</span>
+        <span class="tokens">
+          <span class="old">{before.session.tokens}<i>|</i></span>
+          <span class="new">{session.tokens}<i>|</i></span>
+        </span>
+        <b class="percent session"></b>
+      </div>
+      <div class="bar session"><i></i><i class="critical"></i></div>
+      <div class="resets">resets in {session.resets}</div>
+      <div class="window-row">
+        <span class="name">Weekly · all models</span>
+        <span class="tokens"><span class="week">{weekly.tokens}<i>|</i></span></span>
+        <b class="percent weekly"></b>
+      </div>
+      <div class="bar weekly"><i></i></div>
+      <div class="resets">resets in {weekly.resets}</div>
+      <div class="spark">
+        {
+          days.map(({ height, was }, index) => (
+            <i style={`--index:${index};--was:${was};height:${height}px`} />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="alert">
+    <svg viewBox="0 0 32 32" width="32" height="32">
+      <rect width="32" height="32" rx="7.5" fill="#1a1a1e"></rect>
+      <circle cx="16" cy="16" r="8.5" fill="none" stroke="#35353c" stroke-width="3"></circle>
+      <path
+        d="M16 7.5a8.5 8.5 0 1 1-8.1 11.1"
+        fill="none"
+        stroke="#d97757"
+        stroke-width="3"
+        stroke-linecap="round"></path>
+      <circle cx="16" cy="16" r="1.5" fill="#e8e6e3"></circle>
+    </svg>
+    <div>
+      <b>UseAI</b>
+      <p>{alert.replace(' —', '\u00a0—')}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  @property --grow {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 1;
+  }
+  @property --use-ai-percent {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .use-ai {
+    --bg: #16161a;
+    --card: #1f1f24;
+    --card-border: #2c2c33;
+    --text: #e8e6e3;
+    --muted: #8b8b93;
+    --accent: #d97757;
+    --ok: #5b8def;
+    --critical: #e05252;
+    --track: #33333b;
+    --desk-text: #f2efea;
+    --desk-line: rgb(255 255 255 / 0.14);
+
+    position: relative;
+    height: 100%;
+    background:
+      radial-gradient(90% 80% at 85% 110%, rgb(176 98 66 / 0.42), transparent 70%),
+      radial-gradient(80% 90% at 0% 0%, rgb(92 88 96 / 0.55), transparent 70%),
+      linear-gradient(160deg, #3c3a3e, #262427 60%, #1f1d1f);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .menubar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 22px;
+    padding: 0 12px;
+    background: rgb(20 19 21 / 0.55);
+    color: var(--desk-text);
+  }
+  .invented {
+    margin-right: auto;
+    color: #b9b5b0;
+    font-size: 11px;
+  }
+  .menubar svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  .window {
+    position: absolute;
+    top: 28px;
+    left: max(12px, 50% - 236px);
+    width: 300px;
+    height: 220px;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--bg);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 18px 50px rgb(0 0 0 / 0.5);
+  }
+  .provider {
+    margin: 0 0 8px 2px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 12px;
+    text-transform: uppercase;
+  }
+  .provider i,
+  .header i {
+    margin-right: 5px;
+    font-size: 9px;
+    font-style: normal;
+  }
+  .card {
+    padding: 9px 10px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    line-height: 16px;
+  }
+  .header i {
+    color: var(--muted);
+  }
+  .header b {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .chip {
+    margin-left: 6px;
+    padding: 0 7px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 99px;
+    color: var(--accent);
+    font-size: 10px;
+    line-height: 14px;
+  }
+  .window-row {
+    display: flex;
+    align-items: baseline;
+    margin: 6px 0 3px;
+  }
+  .name {
+    margin-right: auto;
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .tokens {
+    display: grid;
+    justify-items: end;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .tokens i {
+    margin: 0 5px;
+    font-style: normal;
+  }
+  .tokens > * {
+    grid-area: 1 / 1;
+  }
+  .old {
+    opacity: 0;
+  }
+  .percent {
+    --use-ai-percent: var(--used);
+
+    counter-reset: percent var(--use-ai-percent);
+    font-weight: 600;
+  }
+  .percent::before {
+    content: counter(percent, two-digits) '%';
+  }
+  .session {
+    --used: var(--to);
+  }
+  .weekly {
+    --used: var(--week);
+  }
+  .percent.session {
+    color: #e56c6c;
+  }
+  .bar {
+    position: relative;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--track);
+    overflow: hidden;
+  }
+  .bar i {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: var(--ok);
+    transform: translateX(calc(var(--used) * 1% - 100%));
+  }
+  .bar .critical {
+    background: var(--critical);
+  }
+  .resets {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10.5px;
+  }
+  .spark {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 14px;
+    margin-top: 9px;
+  }
+  .spark i {
+    flex: 1;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--accent) 30%, var(--track));
+    transform-origin: bottom;
+  }
+  .spark i:last-child {
+    background: var(--accent);
+  }
+
+  .alert {
+    position: absolute;
+    top: 26px;
+    right: max(8px, 50% - 243px);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 222px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: #38363a;
+    box-shadow:
+      inset 0 0 0 1px var(--desk-line),
+      0 2px 8px rgb(0 0 0 / 0.3);
+    color: var(--desk-text);
+    line-height: 15px;
+  }
+  .alert svg {
+    flex: none;
+  }
+  .alert p {
+    margin: 0;
+    text-wrap: balance;
+    white-space: normal;
+  }
+  .alert b {
+    font-weight: 600;
+  }
+
+  @container (max-width: 439.98px) {
+    .window {
+      left: calc(50% - 150px);
+    }
+    .alert {
+      top: 23px;
+      right: 8px;
+      left: 8px;
+      width: auto;
+      padding: 6px 10px;
+    }
+    .alert svg {
+      width: 28px;
+      height: 28px;
+    }
+    .alert p {
+      white-space: nowrap;
+    }
+  }
+  @container (max-width: 315.98px) {
+    .window {
+      left: 5px;
+      width: calc(100% - 10px);
+      padding-inline: 6px;
+    }
+    .card {
+      padding-inline: 7px;
+    }
+    .name {
+      letter-spacing: 0;
+    }
+    .alert {
+      right: 5px;
+      left: 5px;
+    }
+    .alert svg {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .percent.weekly {
+      animation: use-ai-count var(--loop) var(--loops);
+    }
+    .bar.weekly i {
+      animation: use-ai-fill var(--loop) var(--loops);
+    }
+    .percent.session {
+      animation: use-ai-session-count var(--loop) var(--loops);
+    }
+    .bar.session i {
+      animation: use-ai-session-fill var(--loop) var(--loops);
+    }
+    .bar.session .critical {
+      animation-name: use-ai-session-fill, use-ai-critical;
+    }
+    .week {
+      animation: use-ai-week var(--loop) var(--loops);
+    }
+    .old {
+      animation: use-ai-old var(--loop) var(--loops);
+    }
+    .new {
+      animation: use-ai-new var(--loop) var(--loops);
+    }
+    .spark i {
+      transform: var(--pose) scaleY(var(--grow));
+      animation:
+        use-ai-day var(--loop) calc(var(--index) * 0.05s) var(--loops) backwards,
+        use-ai-rescale var(--loop) var(--loops);
+    }
+    .alert {
+      opacity: var(--fade);
+      transform: var(--pose);
+      animation: use-ai-alert var(--loop) var(--loops);
+    }
+  }
+  @keyframes use-ai-count {
+    0%,
+    3% {
+      --use-ai-percent: 0;
+    }
+    13%,
+    100% {
+      --use-ai-percent: var(--used);
+    }
+  }
+  @keyframes use-ai-fill {
+    0%,
+    3% {
+      transform: translateX(-100%);
+    }
+    13%,
+    100% {
+      transform: translateX(calc(var(--used) * 1% - 100%));
+    }
+  }
+  @keyframes use-ai-session-count {
+    0%,
+    3% {
+      --use-ai-percent: 0;
+      color: var(--text);
+    }
+    13%,
+    23% {
+      --use-ai-percent: var(--from);
+      color: var(--text);
+    }
+    29%,
+    100% {
+      --use-ai-percent: var(--used);
+      color: #e56c6c;
+    }
+  }
+  @keyframes use-ai-session-fill {
+    0%,
+    3% {
+      transform: translateX(-100%);
+    }
+    13%,
+    23% {
+      transform: translateX(calc(var(--from) * 1% - 100%));
+    }
+    29%,
+    100% {
+      transform: translateX(calc(var(--used) * 1% - 100%));
+    }
+  }
+  @keyframes use-ai-critical {
+    0%,
+    25% {
+      opacity: 0;
+    }
+    29%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes use-ai-day {
+    0%,
+    3% {
+      --pose: scaleY(0);
+    }
+    11%,
+    100% {
+      --pose: scale(1);
+    }
+  }
+  @keyframes use-ai-rescale {
+    0%,
+    23% {
+      --grow: var(--was);
+    }
+    29%,
+    100% {
+      --grow: 1;
+    }
+  }
+  @keyframes use-ai-week {
+    0%,
+    13% {
+      opacity: 0;
+    }
+    15%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes use-ai-old {
+    0%,
+    13% {
+      opacity: 0;
+    }
+    15%,
+    22.9% {
+      opacity: 1;
+    }
+    23%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes use-ai-new {
+    0%,
+    29% {
+      opacity: 0;
+    }
+    31%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes use-ai-alert {
+    0%,
+    31% {
+      --fade: 0;
+      --pose: translateX(110%);
+      animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+    37%,
+    100% {
+      --fade: 1;
+      --pose: scale(1);
+    }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+import { story } from './story';
+---
+
+<section class="part light-22" id="mycology" aria-labelledby="mycology-title">
+  <div class="part-in grow">
+    <figure class="bench needs-js">
+      <canvas
+        class="block"
+        role="img"
+        aria-label="Time-lapse: white mycelium spreads through a brown block, and then mushrooms come up out of it."
+        data-timelapse></canvas>
+      <figcaption>Simulated: sped up, and simplified.</figcaption>
+    </figure>
+    <div class="words">
+      <span class="eyebrow">22:00 · Every other month, a new grow</span>
+      <h2 id="mycology-title">Fast feedback</h2>
+      <p>I like mycology because it grows fast, and you can see results quickly. You can also test new techniques frequently.</p>
+      <PhotoSlot photo={story.mycology.photo} sizes="(min-width: 960px) 360px, 100vw" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .grow {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .bench {
+    margin: 0;
+  }
+  .block {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 920 / 500;
+  }
+  figcaption {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .words > :global(.photo) {
+    margin-top: 22px;
+  }
+  @media (max-width: 760px) {
+    .grow {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .words {
+      display: contents;
+    }
+    .words > :global(*) {
+      grid-column: 1;
+    }
+    .bench {
+      grid-row: 4;
+      margin-top: 10px;
+    }
+  }
+</style>

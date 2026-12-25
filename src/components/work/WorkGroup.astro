@@ -1,0 +1,105 @@
+---
+import { countLabel } from '../../lib/work';
+import type { ProjectEntry } from '../../lib/projects';
+import CardGrid from './CardGrid.astro';
+
+interface Props {
+  id: string;
+  name: string;
+  rows: { id: string; number: string; data: ProjectEntry['data'] }[];
+}
+
+const { id, name, rows } = Astro.props;
+---
+
+<section class="group" aria-labelledby={id}>
+  <div class="head">
+    <h2 id={id}>{name}</h2>
+    <p class="count">{countLabel(rows.length)}</p>
+  </div>
+  <div class="body"><CardGrid rows={rows} level={3} /></div>
+</section>
+
+<style>
+  .group {
+    position: relative;
+    margin-top: 52px;
+  }
+  .group:first-of-type {
+    margin-top: 16px;
+  }
+  .group::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    height: 1px;
+    background: var(--ink);
+    transform-origin: left;
+  }
+  @supports (animation-timeline: view()) {
+    .group::before {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+  .head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0 10px;
+    background: var(--paper);
+  }
+  .body {
+    padding-top: 6px;
+  }
+  h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    scroll-margin-top: 24px;
+  }
+  h2:target {
+    color: var(--accent);
+  }
+  .count {
+    flex: none;
+    margin: 0;
+    color: var(--muted);
+    font: 11px/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 1000px) {
+    .group {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 32px;
+      margin-top: 64px;
+    }
+    .group:first-of-type {
+      margin-top: 24px;
+    }
+    .head {
+      top: 20px;
+      display: block;
+      align-self: start;
+      padding: 16px 0;
+    }
+    .body {
+      padding-top: 20px;
+    }
+    .count {
+      margin-top: 6px;
+    }
+  }
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>

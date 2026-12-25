@@ -1,0 +1,26 @@
+@layer kit {
+.k-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.k-cat { display: flex; flex-direction: column; align-items: center; width: 76px; height: 90px; padding: 6px 4px 4px; border: 2px solid var(--k-tile); border-radius: 12px; background: transparent; color: #000; cursor: pointer; }
+.k-cat:hover { background: var(--k-green-mist); }
+.k-cat__icon { display: grid; place-items: center; width: 51px; height: 43px; border-radius: 8px; background: var(--k-tile); }
+.k-cat__icon .k-icon { font-size: 24px; color: #262626; }
+.k-cat__name { margin-top: 6px; font: 600 10px/12px var(--k-font); letter-spacing: 0.15px; text-transform: uppercase; }
+.k-cat[aria-pressed="true"] { background: var(--k-green-strong); }
+.k-cat[aria-pressed="true"] .k-cat__icon { background: var(--k-white); }
+
+.k-names__head, .k-names__group { display: flex; gap: 12px; height: 41px; padding: 12px 16px 0; border-top: 1px solid var(--k-line-table); font: 600 14px/17px var(--k-font); letter-spacing: 0.56px; text-transform: uppercase; color: var(--k-text-muted); }
+.k-names__head span:first-child { width: 320px; margin-left: 44px; }
+.k-names__group { color: var(--k-text); background: var(--k-band); }
+.k-names__row { display: flex; align-items: center; gap: 12px; min-height: 65px; padding: 12px 16px; border-top: 1px solid var(--k-line-table); }
+.k-names__row > .k-icon-btn { margin: 0 2px; }
+.k-names__cat { display: flex; align-items: center; gap: 12px; width: 320px; font: 400 14px/20px var(--k-font); color: var(--k-text-muted); }
+.k-names__cat b { margin-right: -4px; font-weight: 700; color: var(--k-ink); }
+.k-names__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--k-band); }
+.k-names__input { width: 420px; max-width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 13.008px; background: var(--k-field); color: var(--k-ink); font: 400 14px/20px var(--k-font); letter-spacing: 0.13132px; }
+
+@media (max-width: 760px) {
+  .k-names__head span:first-child { width: auto; margin-left: 0; }
+  .k-names__row { flex-wrap: wrap; }
+  .k-names__cat { flex: 1; width: auto; min-width: 200px; }
+}
+}

@@ -1,0 +1,15 @@
+@font-face {
+  font-family: Jost;
+  src: url('../fonts/jost-600.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: optional;
+  size-adjust: 106%;
+}
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 700;
+  ascent-override: 113.4%;
+  descent-override: 39.8%;
+  line-gap-override: 0%;
+}

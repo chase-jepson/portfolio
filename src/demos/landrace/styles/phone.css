@@ -1,0 +1,64 @@
+.card-foot,
+.card-chart {
+  margin-top: 1rem;
+}
+@media (max-width: 19.99rem) {
+  .card-foot {
+    margin-top: 0.5rem;
+  }
+}
+@media (min-height: 36rem) and (min-width: 20rem) {
+  .summary-card {
+    align-self: flex-start;
+    min-height: calc(100dvh - var(--bar-in-scan) - 10.8125rem);
+  }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+  .card-chart {
+    flex: 1;
+    max-height: 22rem;
+  }
+}
+@media (min-height: 40rem) and (min-width: 20rem) {
+  .card-rank {
+    font-size: 5rem;
+  }
+  .card-number {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+  .card-bar {
+    height: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scan-bar {
+    transform-origin: left;
+    animation: scan-fill var(--scan-ms) linear both;
+  }
+  .scan-menu,
+  .scan-tick {
+    animation: scan-wait 1ms calc(var(--scan-ms) * (var(--scan-step) + 1) / (var(--scan-steps) + 1)) both;
+  }
+  .scan-tick {
+    animation-name: scan-tick;
+  }
+}
+@keyframes scan-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes scan-wait {
+  from {
+    color: var(--text-secondary);
+  }
+}
+@keyframes scan-tick {
+  from {
+    opacity: 0;
+  }
+}

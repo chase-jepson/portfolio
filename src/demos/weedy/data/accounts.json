@@ -1,0 +1,170 @@
+{
+  "today": "2030-06-14",
+  "accounts": [
+    {
+      "id": "AC-01",
+      "name": "Marble Otter - Quay Street",
+      "owner": "Nadia Voss",
+      "city": "Quay Harbor",
+      "state": "CA",
+      "churn_risk": "0 - No Risk",
+      "projected_churn_date": null,
+      "churn_note": null,
+      "last_check_in": null,
+      "last_on_site_visit": null,
+      "case_in_sample_cases": "WD-01",
+      "stores": [
+        {
+          "id": "AC-01-S1",
+          "name": "Marble Otter - Quay Street",
+          "address": "marble-otter-quay-street",
+          "status": "Live"
+        }
+      ]
+    },
+    {
+      "id": "AC-02",
+      "name": "Velvet Teapot",
+      "owner": "Nadia Voss",
+      "city": "Lower Finch",
+      "state": "NY",
+      "churn_risk": "0 - No Risk",
+      "projected_churn_date": null,
+      "churn_note": null,
+      "last_check_in": "2030-05-20",
+      "last_on_site_visit": null,
+      "case_in_sample_cases": "WD-03",
+      "stores": [
+        {
+          "id": "AC-02-S1",
+          "name": "Velvet Teapot",
+          "address": "velvet-teapot",
+          "status": "Live"
+        }
+      ]
+    },
+    {
+      "id": "AC-03",
+      "name": "Little Comet Collective",
+      "owner": "Nadia Voss",
+      "city": "Tern Bay",
+      "state": "NJ",
+      "churn_risk": "0 - No Risk",
+      "projected_churn_date": null,
+      "churn_note": null,
+      "last_check_in": "2030-05-28",
+      "last_on_site_visit": null,
+      "case_in_sample_cases": "WD-09",
+      "stores": [
+        {
+          "id": "AC-03-S1",
+          "name": "Little Comet Collective",
+          "address": "little-comet",
+          "status": "Live"
+        }
+      ]
+    },
+    {
+      "id": "AC-04",
+      "name": "Quiet Harbor",
+      "owner": "Nadia Voss",
+      "city": "Gannet Point",
+      "state": "MA",
+      "churn_risk": "0 - No Risk",
+      "projected_churn_date": null,
+      "churn_note": null,
+      "last_check_in": "2030-06-11",
+      "last_on_site_visit": null,
+      "case_in_sample_cases": "WD-04",
+      "stores": [
+        {
+          "id": "AC-04-S1",
+          "name": "Quiet Harbor",
+          "address": "quiet-harbor",
+          "status": "Live"
+        }
+      ]
+    },
+    {
+      "id": "AC-05",
+      "name": "Wandering Fig - Pine Hall",
+      "owner": "Nadia Voss",
+      "city": "Pine Hall",
+      "state": "AZ",
+      "churn_risk": "2 - Med Risk",
+      "projected_churn_date": null,
+      "churn_note": "Upset about the labels. Call this week.",
+      "last_check_in": "2030-05-30",
+      "last_on_site_visit": null,
+      "case_in_sample_cases": "WD-05",
+      "stores": [
+        {
+          "id": "AC-05-S1",
+          "name": "Wandering Fig - Pine Hall",
+          "address": "wandering-fig-pine-hall",
+          "status": "Live"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "id": "CO-01",
+      "first_name": "Pat",
+      "last_name": "Lindqvist",
+      "account": "AC-01",
+      "email": "pat@marble-otter.example",
+      "phone": null,
+      "job_title": "Store manager",
+      "source": "Other"
+    },
+    {
+      "id": "CO-02",
+      "first_name": "Pat",
+      "last_name": "Lindqvist",
+      "account": "AC-04",
+      "email": "pat@quiet-harbor.example",
+      "phone": null,
+      "job_title": "Store manager",
+      "source": "Other"
+    },
+    {
+      "id": "CO-03",
+      "first_name": "Pat",
+      "last_name": "Lindqvist",
+      "account": "AC-05",
+      "email": "pat@wandering-fig.example",
+      "phone": null,
+      "job_title": "Owner",
+      "source": "Other"
+    }
+  ],
+  "leads": [
+    {
+      "id": "LE-01",
+      "name": "Noor Haddad",
+      "email": "noor@little-comet.example"
+    }
+  ],
+  "calls": [
+    {
+      "id": "CA-01",
+      "title": "Velvet Teapot - June check-in",
+      "account": "AC-02",
+      "brief": "Noor runs the floor now. The team wants a refresher on returns.",
+      "highlights": "Next step: send the returns video. Book 30 minutes for June 24."
+    }
+  ],
+  "handoffs_waiting": [
+    {
+      "id": "HO-01",
+      "account": "AC-01",
+      "shows": "Marble Otter - Quay Street",
+      "case_in_sample_cases": "WD-01",
+      "implementation_manager": "Robin Vale",
+      "customer_success_manager": "Nadia Voss",
+      "survey_status": "IM Complete",
+      "their_half": "Path P04 in sample-cases.json"
+    }
+  ]
+}

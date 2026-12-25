@@ -1,0 +1,83 @@
+{
+  "title": "How closely each field moved with online sales",
+  "note": "Indexed for a chart: the photo field is set to 100 and everything else is relative to it. These come from a real analysis in March 2026, and they're cleared for this page.",
+  "must_say_next_to_the_chart": "This shows which fields moved with sales. It does not show that filling them in causes sales. Even the strongest link, the photo, is weak.",
+  "left_out": "Products with fewer than 5 online order lines in 6 months, samples, promos, and sales that could not be matched to a product in the catalog. Has a category is left off because every product had one.",
+  "fields": [
+    {
+      "field": "Has a photo",
+      "index": 100,
+      "decision": "kept"
+    },
+    {
+      "field": "Has a classification",
+      "index": 75,
+      "decision": "kept"
+    },
+    {
+      "field": "Description over 100 characters",
+      "index": 65,
+      "decision": "kept"
+    },
+    {
+      "field": "Description mentions the classification",
+      "index": 54,
+      "decision": "kept"
+    },
+    {
+      "field": "Description mentions the brand",
+      "index": 33,
+      "decision": "kept"
+    },
+    {
+      "field": "Description mentions a tagged effect",
+      "index": 30,
+      "decision": "kept"
+    },
+    {
+      "field": "Has an effect tag",
+      "index": 26,
+      "decision": "kept"
+    },
+    {
+      "field": "Description mentions the category",
+      "index": 22,
+      "decision": "kept"
+    },
+    {
+      "field": "Has two or more photos",
+      "index": 18,
+      "decision": "saved for later"
+    },
+    {
+      "field": "Description mentions the subcategory",
+      "index": 18,
+      "decision": "dropped"
+    },
+    {
+      "field": "Description mentions the product name",
+      "index": 17,
+      "decision": "kept"
+    },
+    {
+      "field": "Description mentions a tagged flavor",
+      "index": 13,
+      "decision": "kept"
+    },
+    {
+      "field": "Has a flavor tag",
+      "index": 4,
+      "decision": "kept"
+    },
+    {
+      "field": "Has a specific subcategory",
+      "index": 4,
+      "decision": "kept"
+    },
+    {
+      "field": "Has a brand",
+      "index": -6,
+      "decision": "dropped"
+    }
+  ]
+}

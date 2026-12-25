@@ -1,0 +1,29 @@
+---
+---
+
+<span class="clock" data-clock><span aria-hidden="true">◆ </span>Mexico City<span data-time></span></span>
+
+<style>
+  .clock {
+    display: inline-block;
+    min-width: calc(24 * (1ch + 0.08em));
+    color: var(--accent);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  import { formatCdmxTime } from '../lib/clock';
+
+  const TICK_MS = 15_000;
+  const el = document.querySelector<HTMLElement>('[data-time]');
+  const update = () => {
+    if (el) el.textContent = ` · ${formatCdmxTime(new Date())}`;
+    document.dispatchEvent(new Event('cdmx-tick'));
+  };
+  update();
+  setInterval(update, TICK_MS);
+</script>

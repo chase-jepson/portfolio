@@ -1,0 +1,142 @@
+{
+  "/consulting/customer-implementation/": {
+    "image": "/cards/consulting-customer-implementation.png",
+    "title": "Customer Implementation",
+    "text": "I help software companies get customers from the first planning call to a successful launch. I work with customers to configure the system, test their workflows and train their teams."
+  },
+  "/consulting/data-migration/": {
+    "image": "/cards/consulting-data-migration.png",
+    "title": "Data Migration",
+    "text": "I map the old data to the new system, work through duplicates and exceptions with your team, then check the results before you switch."
+  },
+  "/consulting/development/": {
+    "image": "/cards/consulting-development.png",
+    "title": "Development",
+    "text": "I build custom software, integrations and automations. We test a working version together, try the cases most likely to break it and put it into production."
+  },
+  "/consulting/internal-software-implementation/": {
+    "image": "/cards/consulting-internal-software-implementation.png",
+    "title": "Internal Software Implementation",
+    "text": "I help your team choose and set up the software it uses, connect it to the tools you already rely on and train the people who will run it."
+  },
+  "/consulting/product-management/": {
+    "image": "/cards/consulting-product-management.png",
+    "title": "Product Management",
+    "text": "I talk to customers, turn their problems into prototypes and help your team decide what to build. I stay involved through release to see what people use and what needs to change."
+  },
+  "/consulting/retail-operations/": {
+    "image": "/cards/consulting-retail-operations.png",
+    "title": "Retail Operations",
+    "text": "I help retailers decide what to stock, spot inventory problems and train new employees."
+  },
+  "/consulting/rocketlane-setup/": {
+    "image": "/cards/consulting-rocketlane-setup.png",
+    "title": "Rocketlane setup",
+    "text": "I set up Rocketlane so each launch date lives in one place and the other tools follow it."
+  },
+  "/work/brand-cleanup/": {
+    "image": "/cards/brand-cleanup.png",
+    "title": "Brand Cleanup and Verified Brands",
+    "text": "A store merges its duplicate brands. Then one button adds the logos and descriptions I checked by hand."
+  },
+  "/work/bulk-price-update/": {
+    "image": "/cards/bulk-price-update.png",
+    "title": "Bulk price update",
+    "text": "Retailers change every price from one file, and can undo it. My first idea was nothing like it."
+  },
+  "/work/catalog-health-score/": {
+    "image": "/cards/catalog-health-score.png",
+    "title": "Catalog Health Score",
+    "text": "I gave indica, sativa or hybrid no points. In six months of online sales, only photos ranked higher."
+  },
+  "/work/catalog-rollout/": {
+    "image": "/cards/catalog-rollout.png",
+    "title": "Catalog rollout",
+    "text": "I planned the move to Treez’s new product system, and ran every migration myself."
+  },
+  "/work/chido-guey/": {
+    "image": "/cards/chido-guey.png",
+    "title": "Chido Güey",
+    "text": "An offline-first app that teaches you to talk like a local in Mexico City, slang included."
+  },
+  "/work/corc/": {
+    "image": "/cards/corc.png",
+    "title": "Corc the Cyborg",
+    "text": "A native Mac control room for running many Claude and Codex agents at once."
+  },
+  "/work/customer-health-score/": {
+    "image": "/cards/customer-health-score.png",
+    "title": "Customer Health Score",
+    "text": "A Domo dashboard that asked two questions. What is a customer worth, and how is it doing?"
+  },
+  "/work/distributor-migration/": {
+    "image": "/cards/distributor-migration.png",
+    "title": "Distributor Migration Service",
+    "text": "One file loads suppliers into many stores. I took it from request to production in nine days."
+  },
+  "/work/go-live-forecast/": {
+    "image": "/cards/go-live-forecast.png",
+    "title": "Go-Live Forecast",
+    "text": "A year-end forecast that didn’t trust promised dates, and one line that showed how to reach the goal."
+  },
+  "/work/help-inside-the-app/": {
+    "image": "/cards/help-inside-the-app.png",
+    "title": "Help inside the app",
+    "text": "I used Pendo to build help that waits for your click."
+  },
+  "/work/landrace-ops/": {
+    "image": "/cards/landrace-ops.png",
+    "title": "Landrace Ops",
+    "text": "A training academy and market scans for dispensary operators."
+  },
+  "/work/launch-automation/": {
+    "image": "/cards/launch-automation.png",
+    "title": "Implementation Automation",
+    "text": "One form told every team. I connected Rocketlane, Salesforce, Jira and Slack behind a store launch."
+  },
+  "/work/migration-rules/": {
+    "image": "/cards/migration-rules.png",
+    "title": "Catalog Migration Service",
+    "text": "It asks when it isn’t sure. Teach it one rule, and later files follow it too."
+  },
+  "/work/migration-timeline/": {
+    "image": "/cards/migration-timeline.png",
+    "title": "How I Built a Migration System",
+    "text": "I built a template, extended a colleague’s query, directed AI agents on a migration service, trained a specialist."
+  },
+  "/work/prompt-to-product/": {
+    "image": "/cards/prompt-to-product.png",
+    "title": "Prototype to Product",
+    "text": "I prompt a clickable version of a feature, so people can argue about something real."
+  },
+  "/work/recommendation-prototype/": {
+    "image": "/cards/recommendation-prototype.png",
+    "title": "Product Recommendation Engine",
+    "text": "A working prototype of suggestions for the register. Fixed rules decide, and sometimes they suggest nothing."
+  },
+  "/work/sales-demo/": {
+    "image": "/cards/sales-demo.png",
+    "title": "The sales demo",
+    "text": "I rebuilt the demo account our salespeople still use: two believable stores, and shoppers worth showing."
+  },
+  "/work/use-ai/": {
+    "image": "/cards/use-ai.png",
+    "title": "Use AI",
+    "text": "An always-on-top Mac widget for Claude and Codex usage."
+  },
+  "/work/weedy/": {
+    "image": "/cards/weedy.png",
+    "title": "Weedy",
+    "text": "A Salesforce assistant with a personality. The team said what happened, and it did the paperwork."
+  },
+  "/work/winston-adoption/": {
+    "image": "/cards/winston-adoption.png",
+    "title": "Winston Adoption",
+    "text": "A banner, two popups and eight starter tasks that showed stores what Winston, Treez’s AI teammate, could do."
+  },
+  "/work/winston-reports/": {
+    "image": "/cards/winston-reports.png",
+    "title": "Winston reports",
+    "text": "Three reports by Winston, Treez’s AI teammate. I shaped the first, designed the second and redesigned the third."
+  }
+}

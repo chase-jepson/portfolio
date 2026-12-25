@@ -1,0 +1,71 @@
+---
+import HighlightsStrip from '../components/HighlightsStrip.astro';
+import Hero from '../components/home/Hero.astro';
+import Intro from '../components/home/Intro.astro';
+import ProjectIndex from '../components/home/ProjectIndex.astro';
+import Specimen from '../components/home/Specimen.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { toHomeHighlight, type HomeProject } from '../lib/home-data';
+import { factOf } from '../lib/home-facts';
+import { hasPreview } from '../components/previews/registry';
+import { featured } from '../lib/home-features';
+import { getAllEntries } from '../lib/projects';
+import { webSite } from '../lib/structured-data';
+
+const projects = featured(await getAllEntries(), hasPreview).map(({ id, data }) => ({ id, data, fact: factOf(id) }));
+const [first] = projects;
+const homeData: HomeProject[] = projects.map(({ data }) => ({
+  title: data.title,
+  highlights: data.highlights.map(toHomeHighlight),
+}));
+---
+
+<BaseLayout title={site.homeTitle} description={site.homeDescription} schema={webSite()} hasFooter={false}>
+  <div class="columns">
+    <div><Hero /></div>
+    <div class="specimen-slot"><Specimen projects={projects} /></div>
+    <div class="intro-slot"><Intro /></div>
+    <div class="index-slot"><ProjectIndex projects={projects} /></div>
+  </div>
+  <div class="strip">
+    <HighlightsStrip
+      label={first.data.title}
+      highlights={first.data.highlights}
+      swaps={projects.map(({ data }) => data.highlights)}
+    />
+    <script
+      is:inline
+      type="application/json"
+      id="home-data"
+      set:html={JSON.stringify(homeData).replaceAll('<', '\\u003c')}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px 56px;
+  }
+  .index-slot {
+    display: grid;
+  }
+  @media (min-width: 900px) {
+    .columns {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+    }
+    .index-slot {
+      grid-area: 1 / 2 / span 3;
+    }
+  }
+  .strip {
+    margin-top: 48px;
+  }
+</style>
+
+<script>
+  import '../components/home/home';
+</script>

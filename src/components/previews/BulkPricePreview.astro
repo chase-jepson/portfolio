@@ -1,0 +1,339 @@
+---
+import { CATALOG } from '../../demos/bulk-price-update/data/catalog';
+import { SAMPLE, fixSample } from '../../demos/bulk-price-update/data/sample';
+import { applyImport } from '../../demos/bulk-price-update/logic/apply';
+import { setPrices } from '../../demos/bulk-price-update/logic/catalog';
+import { showPrice } from '../../demos/bulk-price-update/logic/money';
+import { readPriceFile } from '../../demos/bulk-price-update/logic/price-file';
+import { undoGroup } from '../../demos/bulk-price-update/logic/undo';
+
+const COLUMNS = 5;
+const ROWS = 4;
+const EDITED_AT = 2 * COLUMNS + 2;
+const EDIT = { productId: 'PRD-1001', skuId: 'SKU-2001', value: 3100 };
+
+const { catalog, changes } = applyImport(CATALOG, fixSample(readPriceFile(SAMPLE)));
+const nextDay = setPrices(catalog, [EDIT]);
+const isPlain = ({ before, imported }: (typeof changes)[number]) => typeof before === 'number' && typeof imported !== 'string';
+const plain = changes.filter(isPlain).map((change) => ({
+  name: change.product,
+  before: showPrice(change.before),
+  after: showPrice(change.imported),
+  isEdited: undoGroup(nextDay, change) === 'changed',
+}));
+const others = plain.filter(({ isEdited }) => !isEdited).slice(0, COLUMNS * ROWS - 1);
+const cells = others.toSpliced(EDITED_AT, 0, plain.find(({ isEdited }) => isEdited)!);
+const waveOf = (at: number) => (at % COLUMNS) + Math.floor(at / COLUMNS);
+const LAST_WAVE = COLUMNS + ROWS - 2;
+---
+
+<div class="prices">
+  <div class="top">
+    <p class="says">
+      <span class="file">One file, every price</span>
+      <span class="edit">Then an edit by hand</span>
+      <span class="undo">Undo keeps the edit</span>
+    </p>
+    <p class="button"><span class="import">Import</span><span class="press">Undo</span><span class="done">Undone</span></p>
+  </div>
+  <div class="wall">
+    {
+      cells.map(({ name, before, after, isEdited }, at) => (
+        <div class:list={['cell', { edited: isEdited }]} style={`--in:${waveOf(at)};--out:${LAST_WAVE - waveOf(at)}`}>
+          <p class="price"><span>{name}</span>{before}</p>
+          <div class="back">
+            <p class="price new"><span>{name}</span>{after}</p>
+          </div>
+          {isEdited && <p class="price kept"><span>{name}</span>{showPrice(EDIT.value)}</p>}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .prices {
+    --k-green: #a9e079;
+    --k-green-soft: #dbf5b3;
+    --k-ink: #0f1709;
+    --k-text: #595959;
+    --k-field: #f0f0f0;
+    --k-line: #e6e6e6;
+    --k-applied: #fcc8a2;
+    --k-warning: #b45210;
+
+    display: grid;
+    grid-template-rows: 48px minmax(0, 1fr);
+    height: 100%;
+    background: #fff;
+    color: var(--k-ink);
+    white-space: nowrap;
+  }
+  p {
+    margin: 0;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 16px 0 20px;
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+  .says {
+    display: grid;
+    font-family: var(--title);
+    font-size: 21px;
+  }
+  .says span,
+  .button span {
+    grid-area: 1 / 1;
+  }
+  .button {
+    display: grid;
+    flex: none;
+    font-size: 13px;
+    line-height: 28px;
+    text-align: center;
+  }
+  .button span {
+    padding: 0 12px;
+    border-radius: 14px;
+    transform: var(--pose);
+  }
+  .import,
+  .press {
+    background: var(--k-green);
+    color: var(--k-ink);
+  }
+  .done {
+    background: var(--k-field);
+    color: var(--k-text);
+  }
+
+  .wall {
+    display: grid;
+    grid-template: repeat(4, 1fr) / repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--k-line);
+  }
+  .cell {
+    position: relative;
+    border: solid var(--k-line);
+    border-width: 0 1px 1px 0;
+  }
+  .price,
+  .back {
+    position: absolute;
+    inset: 0;
+  }
+  .price {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10px;
+    font-size: 15px;
+    line-height: 18px;
+    text-align: center;
+  }
+  .price span {
+    overflow: hidden;
+    color: var(--k-text);
+    font-size: 11px;
+    line-height: 14px;
+    text-overflow: ellipsis;
+  }
+  .new,
+  .back {
+    clip-path: inset(0 var(--wipe) 0 0);
+  }
+  .new {
+    background: var(--k-green-soft);
+    font-weight: 500;
+  }
+  .kept {
+    inset: -1px;
+    z-index: 1;
+    transform: var(--pose);
+    border: 2px solid var(--k-warning);
+    border-radius: 4px;
+    background: var(--k-applied);
+    font-weight: 500;
+  }
+  .kept span {
+    color: var(--k-ink);
+    font-weight: 400;
+  }
+  .back,
+  .file,
+  .edit,
+  .import,
+  .press {
+    visibility: hidden;
+  }
+
+  @container (max-width: 519.98px) {
+    .price {
+      padding: 0 2px;
+    }
+    .price span {
+      display: none;
+    }
+  }
+  @container (max-width: 339.98px) {
+    .top {
+      padding: 0 10px 0 14px;
+    }
+    .says {
+      font-size: 18px;
+    }
+    .price {
+      font-size: 13px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .new {
+      animation: price-in var(--loop) calc(var(--in) * 0.06s) var(--loops) backwards;
+    }
+    .back {
+      animation: price-back var(--loop) calc(var(--out) * 0.06s) var(--loops) backwards;
+    }
+    .kept {
+      animation: price-kept var(--loop) var(--loops);
+    }
+    .file {
+      animation: price-file var(--loop) step-end var(--loops);
+    }
+    .edit {
+      animation: price-edit var(--loop) step-end var(--loops);
+    }
+    .undo,
+    .done {
+      animation: price-undo var(--loop) step-end var(--loops);
+    }
+    .import {
+      animation: price-import var(--loop) var(--loops);
+    }
+    .press {
+      animation: price-press var(--loop) var(--loops);
+    }
+  }
+  @keyframes price-in {
+    0%,
+    6% {
+      --wipe: 100%;
+    }
+    10%,
+    100% {
+      --wipe: 0%;
+    }
+  }
+  @keyframes price-back {
+    0%,
+    35% {
+      --wipe: 0%;
+      visibility: visible;
+    }
+    39.9% {
+      --wipe: 100%;
+      visibility: visible;
+    }
+    40%,
+    100% {
+      --wipe: 0%;
+      visibility: hidden;
+    }
+  }
+  @keyframes price-kept {
+    0%,
+    22.9% {
+      --pose: scale(1.5);
+      visibility: hidden;
+    }
+    23% {
+      --pose: scale(1.5);
+      visibility: visible;
+    }
+    26%,
+    100% {
+      --pose: scale(1);
+      visibility: visible;
+    }
+  }
+  @keyframes price-file {
+    0% {
+      visibility: visible;
+    }
+    23%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes price-edit {
+    0% {
+      visibility: hidden;
+    }
+    23% {
+      visibility: visible;
+    }
+    35%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes price-undo {
+    0% {
+      visibility: hidden;
+    }
+    35%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes price-import {
+    0%,
+    4% {
+      --pose: scale(1);
+      visibility: visible;
+    }
+    6% {
+      --pose: scale(0.86);
+    }
+    8%,
+    17.9% {
+      --pose: scale(1);
+      visibility: visible;
+    }
+    18%,
+    100% {
+      --pose: scale(1);
+      visibility: hidden;
+    }
+  }
+  @keyframes price-press {
+    0%,
+    17.9% {
+      --pose: scale(1);
+      visibility: hidden;
+    }
+    18%,
+    31% {
+      --pose: scale(1);
+      visibility: visible;
+    }
+    33% {
+      --pose: scale(0.86);
+      visibility: visible;
+    }
+    34.9% {
+      --pose: scale(1);
+      visibility: visible;
+    }
+    35%,
+    100% {
+      --pose: scale(1);
+      visibility: hidden;
+    }
+  }
+</style>

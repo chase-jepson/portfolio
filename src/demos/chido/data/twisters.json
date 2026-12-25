@@ -1,0 +1,64 @@
+[
+  {
+    "id": "tres-tristes",
+    "es": "Tres tristes tigres tragaban trigo en un trigal",
+    "en": "Three sad tigers ate wheat in a wheat field",
+    "phonetic": "TREHS TREES-tehs TEE-grehs trah-GAH-bahn TREE-goh ehn oon tree-GAHL",
+    "words": [
+      "tres",
+      "tristes",
+      "tigres",
+      "tragaban",
+      "trigo",
+      "trigal"
+    ],
+    "level": "Beginner"
+  },
+  {
+    "id": "pablito",
+    "es": "Pablito clavó un clavito, ¿qué clavito clavó Pablito?",
+    "en": "Little Pablo drove a little nail, what little nail did Pablo drive?",
+    "phonetic": "pah-BLEE-toh klah-BOH oon klah-BEE-toh keh klah-BEE-toh klah-BOH pah-BLEE-toh",
+    "words": [
+      "Pablito",
+      "clavó",
+      "clavito"
+    ],
+    "level": "Beginner"
+  },
+  {
+    "id": "poco-coco",
+    "es": "Como poco coco como, poco coco compro",
+    "en": "Since I eat little coconut, I buy little coconut",
+    "phonetic": "KOH-moh POH-koh KOH-koh KOH-moh POH-koh KOH-koh KOHM-proh",
+    "words": [
+      "poco",
+      "coco",
+      "como",
+      "compro"
+    ],
+    "level": "Intermediate"
+  },
+  {
+    "id": "pancha-plancha",
+    "es": "Pancha plancha con cuatro planchas, ¿con cuántas planchas Pancha plancha?",
+    "en": "Pancha irons with four irons, with how many irons does Pancha iron?",
+    "phonetic": "PAHN-chah PLAHN-chah kohn KWAH-troh PLAHN-chahs kohn KWAHN-tahs PLAHN-chahs PAHN-chah PLAHN-chah",
+    "words": [
+      "Pancha",
+      "plancha",
+      "planchas"
+    ],
+    "level": "Advanced"
+  },
+  {
+    "id": "parangaricutirimicuaro",
+    "es": "Parangaricutirimícuaro",
+    "en": "Parangaricutirimícuaro (a play on Parangaricutiro, a town in Michoacán)",
+    "phonetic": "pah-rahn-gah-ree-koo-tee-ree-MEE-kwah-roh",
+    "words": [
+      "Parangaricutirimícuaro"
+    ],
+    "level": "Advanced"
+  }
+]

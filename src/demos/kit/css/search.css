@@ -1,0 +1,16 @@
+@layer kit {
+.k-search { position: relative; display: flex; align-items: center; width: 252px; height: 40px; padding-left: 12px; border-radius: 12px; background: var(--k-search); }
+.k-search .k-icon { margin-top: 2px; font-size: 18px; }
+.k-search input { flex: 1; min-width: 0; height: 38px; margin-left: 17px; padding: 0 12px 0 0; border: 0; background: transparent; color: var(--k-ink); font: 400 15.4px/22px var(--k-font); letter-spacing: 0.144452px; }
+.k-search input::placeholder { color: var(--k-text); opacity: 1; }
+.k-search:focus-within { outline: 2px solid var(--k-green-dark); outline-offset: 2px; }
+.k-search input:focus-visible { outline: 0; }
+.k-search--wide { width: 288px; padding-left: 14px; border-radius: 16px; }
+.k-search--wide .k-icon { margin-top: 0; font-size: 20px; }
+.k-search--wide input { margin-left: 24px; font-size: 16px; letter-spacing: 0.13132px; }
+
+@media (max-width: 640px) {
+  .k-search, .k-search--wide { width: 100%; height: 44px; }
+  .k-search input { height: 100%; font-size: 16px; }
+}
+}

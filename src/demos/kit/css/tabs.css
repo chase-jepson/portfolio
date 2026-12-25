@@ -1,0 +1,24 @@
+@layer kit {
+.k-tabs { display: flex; }
+.k-tab {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; height: 48px; padding: 12px;
+  border: 2px solid transparent; background: transparent; color: var(--k-text); text-decoration: none; white-space: nowrap; cursor: pointer;
+  font: 400 14px/20px var(--k-font); letter-spacing: var(--k-track-tab);
+}
+.k-topbar .k-tab { height: 64px; }
+.k-tab:hover { background: var(--k-green-mist); border-color: var(--k-green-mist); }
+.k-tab[aria-current], .k-tab[aria-selected="true"] { color: var(--k-green-link); }
+.k-tab[aria-current]::after, .k-tabs--line .k-tab[aria-selected="true"]::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: -2px; height: 2px; background: var(--k-green-link); }
+.k-tab:focus-visible { outline-offset: -4px; }
+.k-tabbar { padding: 0 32px 0 65px; background: var(--k-white); border-bottom: 1px solid var(--k-line); }
+
+.k-tabs--pill .k-tab { border-radius: 16px; }
+.k-tabs--pill .k-tab[aria-selected="true"] { font-weight: 500; color: var(--k-ink); background: var(--k-green-soft); border-color: var(--k-green-soft); }
+.k-pillbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 32px 16px 65px; background: var(--k-band); }
+
+@media (max-width: 760px) {
+  .k-tabbar, .k-pillbar { padding-left: 16px; padding-right: 16px; }
+  .k-tabs { overflow-x: auto; scrollbar-width: none; }
+  .k-pillbar { flex-wrap: wrap; }
+}
+}

@@ -1,0 +1,108 @@
+---
+import { project } from './about/map/camera';
+import dots from './about/map/dots.json';
+
+const HEIGHT = 200;
+const GAP = 6;
+const STEP = 2;
+const START = { lon: -118, lat: 41 };
+const HOME = { lon: -99.133, lat: 19.432 };
+const PIN = { x: -84, y: 74 };
+
+const { x0, y0, cell, rows } = dots.levels.find(({ id }) => id === 'americas')!;
+const start = project(START.lon, START.lat);
+const [startColumn, startRow] = [Math.round((start.x - x0) / cell), Math.round((start.y - y0) / cell)];
+const pixels = (cells: number) => (cells / STEP) * GAP;
+
+const land = rows
+  .split('|')
+  .slice(startRow, startRow + (HEIGHT / GAP) * STEP)
+  .flatMap((row, r) => {
+    if (r % STEP !== 0 || !row) return [];
+    return row.split(' ').flatMap((run) => {
+      const [from, length] = run.split('.').map(Number) as [number, number];
+      const first = Math.ceil((from - startColumn) / STEP);
+      const last = Math.floor((from + length - 1 - startColumn) / STEP);
+      return last < first ? [] : [`M${first * GAP} ${pixels(r) + GAP / 2}h${(last - first) * GAP + 0.1}`];
+    });
+  })
+  .join('');
+
+const city = project(HOME.lon, HOME.lat);
+const home = { x: Math.round(pixels((city.x - x0) / cell - startColumn)), y: Math.round(pixels((city.y - y0) / cell - startRow)) };
+const way = `M${home.x} ${home.y}Q${(home.x + PIN.x) / 2 - 20} ${home.y + 10} ${PIN.x} ${PIN.y}`;
+---
+
+<div class="off-map" aria-hidden="true">
+  <svg width="1" height={HEIGHT}>
+    <path class="land" d={land}></path>
+    <path class="way" d={way}></path>
+    <circle class="home" cx={home.x} cy={home.y} r="4"></circle>
+    <g class="pin">
+      <circle class="halo" cx={PIN.x} cy={PIN.y} r="10"></circle>
+      <circle class="dot" cx={PIN.x} cy={PIN.y} r="5"></circle>
+    </g>
+    <text x={PIN.x} y={PIN.y - 18}>You are here</text>
+  </svg>
+</div>
+
+<style>
+  .off-map {
+    height: 200px;
+    margin-top: 24px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--paper-2) 45%, var(--paper));
+  }
+  svg {
+    display: block;
+    margin-left: 48%;
+    overflow: visible;
+  }
+  .land {
+    fill: none;
+    stroke: var(--muted);
+    stroke-dasharray: 0 6;
+    stroke-linecap: round;
+    stroke-width: 2.7;
+    opacity: 0.5;
+  }
+  .way {
+    fill: none;
+    stroke: var(--accent);
+    stroke-dasharray: 5 5;
+    stroke-width: 1.6;
+  }
+  .home {
+    fill: var(--ink);
+  }
+  .halo {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0.4;
+  }
+  .dot {
+    fill: var(--accent);
+  }
+  text {
+    fill: var(--ink);
+    font: 11px var(--mono);
+    text-anchor: middle;
+  }
+  .pin {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pin {
+      animation: land 0.45s 0.3s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+    }
+  }
+  @keyframes land {
+    from {
+      transform: scale(0);
+    }
+  }
+</style>

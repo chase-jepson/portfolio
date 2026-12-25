@@ -1,0 +1,48 @@
+---
+import type { Highlight } from '../../lib/highlight';
+import { leadResults } from '../../lib/lead-line';
+
+interface Props {
+  role: string;
+  roleShort?: string;
+  highlights: Highlight[];
+}
+
+const { role, roleShort = role, highlights } = Astro.props;
+---
+
+<p class="lead-line">
+  <span class="sr-only">Role: </span><span>{roleShort}</span>
+  {leadResults(highlights).map(({ value, words }) => <span class="result"> <i aria-hidden="true">·</i> <b>{value}</b> {words}</span>)}
+</p>
+
+<style>
+  .lead-line {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .result {
+    color: var(--ink);
+  }
+  b {
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  i {
+    margin: 0 3px;
+    font-style: normal;
+  }
+  @media (max-width: 640px) {
+    .result {
+      display: block;
+    }
+    .result::first-letter {
+      text-transform: uppercase;
+    }
+    i {
+      display: none;
+    }
+  }
+</style>

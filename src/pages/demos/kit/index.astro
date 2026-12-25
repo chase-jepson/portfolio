@@ -1,0 +1,34 @@
+---
+import KitFonts from '../../../demos/kit/KitFonts.astro';
+import { BrandsDemo } from '../../../demos/kit/gallery/BrandsDemo';
+import HtmlParts from '../../../demos/kit/gallery/HtmlParts.astro';
+import { MigrationDemo } from '../../../demos/kit/gallery/MigrationDemo';
+import { PartsDemo } from '../../../demos/kit/gallery/PartsDemo';
+import { ProductsDemo } from '../../../demos/kit/gallery/ProductsDemo';
+import SalesforceParts from '../../../demos/kit/gallery/SalesforceParts.astro';
+import '../../../demos/kit/gallery/gallery.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Parts for the work demos</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <KitFonts weights={[400, 500, 600, 700]} />
+  </head>
+  <body>
+    <div class="g-page" id="top">
+      <h1>Parts for the work demos</h1>
+      <p>I use these parts in several demos. Every store, brand, product, person, price, and date here is invented.</p>
+      <div class="g-app" id="products"><ProductsDemo client:load /></div>
+      <div class="g-app" id="brands"><BrandsDemo client:load /></div>
+      <div class="g-app" id="migration"><MigrationDemo client:load /></div>
+      <PartsDemo client:load />
+      <HtmlParts />
+      <SalesforceParts />
+    </div>
+  </body>
+</html>

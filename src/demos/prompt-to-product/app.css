@@ -1,0 +1,66 @@
+@import '../../styles/tokens.css';
+
+html, body { height: 100%; }
+body { background: var(--paper); }
+
+.p2p { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100vh; height: 100dvh; color: var(--ink); font-family: var(--text); }
+.p2p-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 10px 14px 0; }
+.p2p button { font-family: inherit; }
+.p2p-bar button, .p2p-note button { cursor: pointer; }
+.p2p-bar :focus-visible, .p2p-note :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.p2p-tabs { display: flex; gap: 4px; }
+.p2p-tabs button { min-height: 44px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 16px; }
+.p2p-tabs button:hover { color: var(--ink); }
+.p2p-tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); }
+
+.p2p-switch { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper-2); }
+.p2p-switch button { min-height: 44px; padding: 3px 20px; border: 0; border-radius: 999px; background: none; color: var(--ink); font-size: 16px; line-height: 18px; text-align: center; }
+.p2p-switch b { display: block; font-weight: 400; }
+.p2p-switch span { color: var(--muted); font: 11px/14px var(--mono); }
+.p2p-switch button:hover { background: #ece5d8; }
+.p2p-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper-2); }
+.p2p-switch button[aria-pressed="true"] span { color: #cfc6b8; }
+
+.p2p-note { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 6px 14px 8px; }
+.p2p-note p { max-width: 112ch; margin: 0; font-size: 15px; line-height: 21px; text-wrap: pretty; }
+.p2p-note q { font-style: italic; quotes: '“' '”'; }
+.p2p-note button { flex: none; min-height: 36px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 999px; background: linear-gradient(#ffe37a, #ffe37a) 12px 24px / calc(100% - 24px) 4px no-repeat var(--paper-2); color: var(--ink); font-size: 14px; white-space: nowrap; }
+.p2p-note .is-plain { background: var(--paper-2); }
+.p2p-note button[aria-pressed="true"] { border-color: var(--ink); background: #ffe37a; }
+
+.p2p-stage { border-top: 1px solid var(--ink); background: #fff; view-transition-name: stage; }
+
+.p2p .is-same { border-radius: 2px; }
+.is-marked .is-same { background: #ffe37a; color: #0f1709; }
+@media (prefers-reduced-motion: no-preference) {
+  .p2p--shipped .p2p-stage .is-same { animation: p2p-mark 2.4s ease-out 0.35s backwards; }
+  .is-marked .p2p-stage .is-same { animation: none; }
+}
+@keyframes p2p-mark {
+  0%, 55% { background: #ffe37a; }
+  100% { background: rgba(255, 227, 122, 0); }
+}
+
+::highlight(stayed) { background-color: #ffe37a; color: #0f1709; }
+
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-old(stage) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(stage) { mix-blend-mode: normal; animation: p2p-wipe 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes p2p-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@media (max-width: 760px) {
+  .p2p-wide { display: none; }
+  .p2p-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 6px 10px 0; }
+  .p2p-tabs { justify-content: space-between; }
+  .p2p-tabs button { flex: 1; padding: 0 4px; font-size: 15px; white-space: nowrap; }
+  .p2p-switch button { padding: 3px 8px; }
+  .p2p-note { align-items: flex-start; gap: 10px; min-height: 82px; padding: 8px 12px; }
+  .p2p-note p { font-size: 14px; line-height: 19px; }
+  .p2p-note button { min-height: 44px; padding: 0 10px; font-size: 13px; line-height: 15px; white-space: normal; width: 84px; background-position: 10px 38px; background-size: calc(100% - 20px) 3px; }
+}
+
+@media (max-height: 560px) {
+  .p2p { height: auto; min-height: 100dvh; grid-template-rows: auto auto 100dvh; }
+}

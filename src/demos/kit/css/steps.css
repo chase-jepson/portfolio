@@ -1,0 +1,25 @@
+@layer kit {
+.k-steps { display: flex; margin: 0; padding: 0; list-style: none; font: 400 14px/20px var(--k-font); letter-spacing: var(--k-track-table); color: var(--k-text); }
+.k-steps li { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.k-steps li + li::before { content: ""; position: absolute; top: 16px; left: calc(-50% + 32px); right: calc(50% + 32px); height: 2px; background: var(--k-line-control); }
+.k-step-dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--k-line); letter-spacing: 0; }
+.k-steps li[aria-current] { font-weight: 500; color: var(--k-ink); }
+.k-steps li[aria-current] .k-step-dot { font-weight: 400; background: var(--k-green); }
+
+.k-steps--dark { font-size: 11px; line-height: 16px; letter-spacing: 0; color: var(--k-text-select-label); }
+.k-steps--dark li { flex: 0 0 28px; gap: 4px; white-space: nowrap; }
+.k-steps--dark li + li::before { content: none; }
+.k-steps--dark .k-step-line { flex: 1 1 0; height: 2px; margin: 13px 14px 0; background: var(--k-line); }
+.k-steps--dark .k-step-dot { width: 28px; height: 28px; border: 2px solid var(--k-line-control); background: var(--k-band); font-size: 12px; font-weight: 500; }
+.k-steps--dark li[aria-current] .k-step-dot { border-color: var(--k-green-dark); background: var(--k-green-dark); color: var(--k-white); font-weight: 500; }
+.k-steps li.is-done .k-step-dot { background: var(--k-green); }
+.k-step-go { display: flex; flex-direction: column; align-items: center; gap: inherit; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.k-steps--dark li.is-done .k-step-dot { border-color: var(--k-green); background: var(--k-green); color: var(--k-green-dark); }
+.k-steps--dark .k-step-line.is-done { background: var(--k-green); }
+.k-steps .k-step-dot .k-icon { color: inherit; font-size: 18px; }
+
+@media (max-width: 640px) {
+  .k-steps { font-size: 12px; line-height: 16px; }
+  .k-steps--dark { font-size: 11px; }
+}
+}

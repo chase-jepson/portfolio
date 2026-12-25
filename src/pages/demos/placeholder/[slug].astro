@@ -1,0 +1,60 @@
+---
+import '../../../styles/tokens.css';
+import '../../../styles/global.css';
+import { demos } from '../../../demos/registry';
+import { getAllEntries } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getAllEntries();
+  return projects
+    .filter(({ data }) => demos[data.demo]?.kind === 'placeholder')
+    .map(({ id, data }) => ({
+      params: { slug: id },
+      props: { title: data.title },
+    }));
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`${title} demo (coming soon)`}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main>
+      <h1>{title}</h1>
+      <p>Full demo coming soon.</p>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 24px;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  h1,
+  p {
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(36px, 8vw, 72px);
+    line-height: 1.1;
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font: 12px var(--mono);
+    letter-spacing: 0.06em;
+  }
+</style>

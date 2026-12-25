@@ -1,0 +1,240 @@
+---
+import PauseButton from '../components/previews/PauseButton.astro';
+import SearchBox from '../components/search/SearchBox.astro';
+import CardGrid from '../components/work/CardGrid.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllEntries, getNumbered } from '../lib/projects';
+import { search } from '../lib/search';
+import { BUTTONS, otherPages, toSearchEntry } from '../lib/search-index';
+import { absoluteUrl, collectionPage } from '../lib/structured-data';
+
+const title = `Search projects by software, skill or retail term · ${site.name}`;
+const entries = (await getAllEntries()).map(toSearchEntry);
+const rows = [...(await getNumbered('project')), ...(await getNumbered('work'))];
+const groups = BUTTONS.map(({ kind, names }) => ({ kind, tools: names.map((name) => ({ name, count: search(entries, name).length })) }));
+const missing = groups.flatMap(({ tools }) => tools).filter(({ count }) => count === 0);
+if (missing.length > 0) throw new Error(`no project for ${missing.map(({ name }) => name).join(', ')}: see src/lib/search-index.ts`);
+const data = JSON.stringify({ projects: entries, pages: otherPages }).replaceAll('<', '\\u003c');
+---
+
+<BaseLayout
+  title={title}
+  description="Find my projects by software, skill or retail term: Salesforce, Rocketlane, SQL, data migration, training, pricing, point of sale and more."
+  schema={collectionPage({ url: absoluteUrl('/search/'), name: title })}
+>
+  <h1 class="page-title">Search</h1>
+  <div class="find"><SearchBox id="search" /></div>
+  <a class="skip" href="#results">Skip to the results</a>
+  <div class="groups">
+    {
+      groups.map(({ kind, tools }) => (
+        <div class="group">
+          <h2 id={`by-${kind.toLowerCase()}`}>{kind}</h2>
+          <ul class="tools" role="list" aria-labelledby={`by-${kind.toLowerCase()}`}>
+            {tools.map(({ name, count }) => (
+              <li>
+                <a href={`/search/?q=${encodeURIComponent(name)}`} data-tool={name}>
+                  {name} <span>{count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <button class="more" type="button" data-more aria-expanded="false" aria-describedby={`by-${kind.toLowerCase()}`}>More</button>
+        </div>
+      ))
+    }
+  </div>
+  <div class="bar">
+    <p data-status role="status">All {entries.length} projects</p>
+    <PauseButton label="previews" />
+  </div>
+  <div id="results" data-results tabindex="-1"><CardGrid rows={rows} level={2} isNumbered={false} /></div>
+  <div class="others" data-others hidden>
+    <h2>See also</h2>
+    <ul role="list"></ul>
+  </div>
+  <script is:inline type="application/json" id="search-data" set:html={data} />
+</BaseLayout>
+
+<style>
+  .find {
+    margin-top: 18px;
+  }
+  .skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .groups {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+  }
+  @media (max-width: 640px) {
+    .groups {
+      gap: 4px;
+      margin-top: 8px;
+    }
+  }
+  .group {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px 16px;
+  }
+  .group h2 {
+    padding-top: 9px;
+    color: var(--muted);
+    font: 11px/1.5 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (scripting: none) {
+    .groups {
+      display: none;
+    }
+  }
+  .group:not(.open) li:nth-child(n + 7):not(:has([aria-current])) {
+    display: none;
+  }
+  @media (max-width: 1119px) {
+    .group:not(.open) li:nth-child(n + 6):not(:has([aria-current])) {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .group {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0;
+    }
+    .group h2 {
+      padding-top: 0;
+    }
+    .group .tools {
+      grid-area: 2 / 1 / auto / span 2;
+    }
+    .group:not(.open) li:nth-child(n + 4):not(:has([aria-current])) {
+      display: none;
+    }
+  }
+  .more {
+    min-height: 34px;
+    margin-right: -8px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .more:hover {
+    color: var(--ink);
+  }
+  .tools a {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+    color: var(--ink);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .tools a:hover {
+    border-color: var(--ink);
+  }
+  .tools a[aria-current] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .tools span {
+    color: var(--muted);
+    font: 11px var(--mono);
+  }
+  .tools a[aria-current] span {
+    color: inherit;
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 22px;
+    min-height: 44px;
+    margin: 18px 0 8px;
+    color: var(--muted);
+    font: 11px/1.6 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .bar p {
+    margin: 0;
+    scroll-margin-top: 12px;
+  }
+  .bar :global(.pause) {
+    flex: none;
+  }
+  [data-results] :global(.card[hidden]) {
+    display: none;
+  }
+  [data-results] :global(.reason) {
+    margin: 8px 0 0;
+    padding-left: 10px;
+    border-left: 2px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  [data-results] :global(.reason span) {
+    color: var(--muted);
+  }
+  [data-results] :global(mark) {
+    background: #f1d9a8;
+    color: inherit;
+  }
+  .others {
+    margin-top: 40px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+  }
+  .others h2 {
+    font-size: 21px;
+  }
+  .others ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .others :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 640px), (pointer: coarse) {
+    .tools a,
+    .more {
+      min-height: 44px;
+    }
+  }
+</style>
+
+<script>
+  import '../components/previews/cards';
+  import '../components/search/results';
+</script>

@@ -1,0 +1,419 @@
+---
+import sample from '../../demos/distributor-migration/data/sample-distributors.csv?raw';
+import { loadCsv } from '../../demos/distributor-migration/logic/load-file';
+import { reviewRows, setCell } from '../../demos/distributor-migration/logic/review';
+import { TODAY, addTerm, freshStores } from '../../demos/distributor-migration/logic/stores';
+import { SAMPLE_FIXES, SOMEONES_EDIT } from '../../demos/distributor-migration/sample';
+
+const [EDITED, NO_TERM] = ['store-2', 'store-4'];
+const SHOWN = 4;
+const rows = SAMPLE_FIXES.reduce((now, { line, key, good }) => setCell(now, line, key, good), loadCsv(sample).rows);
+const stores = addTerm(freshStores(), NO_TERM!, 'Net 45').slice(0, SHOWN);
+const plans = reviewRows(rows, stores, TODAY).plans.map((plan) => ({
+  ...plan,
+  name: stores.find(({ id }) => id === plan.storeId)!.name.split(' - ').at(-1)!.replace(' Street', ''),
+  isStopped: plan.storeId === EDITED,
+}));
+---
+
+<div class="import">
+  <p class="says">
+    <span class="split">One file, four stores</span>
+    <span class="plans">Each store gets its own plan</span>
+    <span class="stop">One store changed. Only that one stops.</span>
+  </p>
+  <p class="file">suppliers.csv</p>
+  <div class="stores">
+    {
+      plans.map(({ name, rows: suppliers, counts, isStopped }, index) => (
+        <section class:list={['store', { stopped: isStopped }]} style={`--index:${index}`}>
+          <div class="about">
+            <p class="name">{name}</p>
+            {isStopped ? <p class="pill">Stopped</p> : <p class="count"><b>{counts.create}</b> new</p>}
+          </div>
+          <div class="squares">
+            {suppliers.map(({ name: supplier, action }, at) => (
+              <i class:list={[action, { edit: isStopped && supplier === SOMEONES_EDIT.name }]} style={`--at:${at}`} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+  <p class="key"><span class="create">new</span><span class="update">changed</span><span class="unchanged">the same</span></p>
+</div>
+
+<style>
+  .import {
+    --k-green-dark: #1a4007;
+    --k-green-strong: #8ccc52;
+    --k-ink: #0f1709;
+    --k-text: #595959;
+    --k-line: #e6e6e6;
+    --k-line-drawer: #e0e0e0;
+    --k-applied: #fcc8a2;
+    --k-error: #bd4141;
+    --k-error-back: #fde3e3;
+    --k-band: #f5f5f5;
+
+    position: relative;
+    height: 100%;
+    background: var(--k-band);
+    color: var(--k-ink);
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+
+    --pad: 12px;
+    --gap: 7px;
+    --cols: 2;
+    --high: 69px;
+    --dot: 9px;
+    --wide: calc((100cqi - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    --squares: calc(5 * var(--dot) + 8px);
+  }
+  p {
+    margin: 0;
+  }
+  .says {
+    display: grid;
+    align-items: center;
+    height: 40px;
+    padding: 0 var(--pad);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .says span {
+    grid-area: 1 / 1;
+  }
+  .split,
+  .plans {
+    visibility: hidden;
+  }
+  .stores {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--wide));
+    gap: var(--gap);
+    padding: 0 var(--pad);
+  }
+  .store {
+    --col: 0;
+    --row: 0;
+
+    position: relative;
+    height: var(--high);
+  }
+  .store:nth-child(even) {
+    --col: 1;
+  }
+  .store:nth-child(n + 3) {
+    --row: 1;
+  }
+  .about {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: space-between;
+    justify-items: start;
+    padding: 7px 9px 8px;
+    border: 1px solid var(--k-line);
+    border-radius: 10px;
+    background: #fff;
+    opacity: var(--fade);
+  }
+  .stopped .about {
+    border-color: var(--k-error);
+    background: var(--k-error-back);
+  }
+  .name {
+    font-weight: 500;
+  }
+  .count {
+    color: var(--k-text);
+    font-size: 11px;
+  }
+  .count b {
+    color: var(--k-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .pill {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--k-error);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .squares {
+    position: absolute;
+    top: calc((var(--high) - var(--squares)) / 2);
+    right: 8px;
+    --from-x: calc(50cqi - var(--pad) - var(--col) * (var(--wide) + var(--gap)) - var(--wide) + 8px + var(--squares) / 2);
+    --from-y: calc(60px - var(--row) * (var(--high) + var(--gap)) - var(--high) / 2);
+    display: grid;
+    grid-template-columns: repeat(5, var(--dot));
+    grid-auto-rows: var(--dot);
+    gap: 2px;
+    transform: var(--pose);
+  }
+  .create {
+    --color: var(--k-green-strong);
+  }
+  .update {
+    --color: var(--k-applied);
+  }
+  .unchanged {
+    --color: var(--k-line-drawer);
+  }
+  .squares i,
+  .key span::before {
+    border-radius: 2px;
+    background: var(--color);
+  }
+  .stopped .squares i {
+    border: 1px solid #d9a5a5;
+    background: #fff;
+  }
+  .stopped .squares .edit {
+    border-color: var(--k-error);
+    background: var(--k-error);
+  }
+  .key {
+    display: flex;
+    opacity: var(--fade);
+    gap: 14px;
+    padding: 9px var(--pad) 0;
+    color: var(--k-text);
+    font-size: 11px;
+  }
+  .key span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .key span::before {
+    width: 9px;
+    height: 9px;
+    content: '';
+  }
+  .file {
+    --fade: 0;
+
+    position: absolute;
+    top: 52px;
+    left: calc(50% - 66px);
+    width: 132px;
+    height: 128px;
+    padding-top: 100px;
+    border: 1px solid #bfbfbf;
+    border-radius: 6px 26px 6px 6px;
+    background: #fff;
+    font-weight: 500;
+    text-align: center;
+    opacity: var(--fade);
+  }
+
+  @container (max-width: 339.98px) {
+    .import {
+      --dot: 7px;
+    }
+    .says {
+      font-size: 13px;
+    }
+  }
+  @container (min-width: 480px) {
+    .import {
+      --pad: 20px;
+      --gap: 10px;
+      --cols: 4;
+      --high: 134px;
+      --dot: 11px;
+
+      font-size: 13px;
+    }
+    .says {
+      height: 48px;
+      font-size: 18px;
+    }
+    .store:nth-child(n) {
+      --col: var(--index);
+      --row: 0;
+    }
+    .about {
+      padding: 8px 10px 9px;
+    }
+    .squares {
+      --from-x: calc(50cqi - var(--pad) - var(--col) * (var(--wide) + var(--gap)) - var(--wide) / 2);
+      --from-y: calc(20px - var(--squares) / 2);
+
+      top: 32px;
+      right: calc((100% - var(--squares)) / 2);
+    }
+  }
+  @container (min-width: 700px) {
+    .import {
+      --dot: 13px;
+      --high: 140px;
+    }
+    .squares {
+      top: 30px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .file {
+      animation: suppliers-file var(--loop) var(--loops);
+    }
+    .split {
+      animation: suppliers-split var(--loop) step-end var(--loops);
+    }
+    .plans {
+      animation: suppliers-plans var(--loop) step-end var(--loops);
+    }
+    .stop {
+      animation: suppliers-stop var(--loop) step-end var(--loops);
+    }
+    .about,
+    .key {
+      animation: suppliers-about var(--loop) var(--loops);
+    }
+    .stopped .about {
+      animation:
+        suppliers-about var(--loop) var(--loops),
+        suppliers-card var(--loop) step-end var(--loops);
+    }
+    .squares {
+      animation: suppliers-fan var(--loop) var(--loops);
+    }
+    .squares i {
+      animation: suppliers-square var(--loop) step-end calc(var(--index) * 0.14s + var(--at) * 0.018s) var(--loops) backwards;
+    }
+    .stopped .squares i {
+      animation: suppliers-kept var(--loop) step-end var(--loops);
+    }
+    .stopped .squares .edit {
+      animation: suppliers-edit var(--loop) step-end var(--loops);
+    }
+    .count {
+      animation: suppliers-count var(--loop) step-end var(--loops);
+    }
+    .pill {
+      animation: suppliers-stop var(--loop) step-end var(--loops);
+    }
+  }
+  @keyframes suppliers-file {
+    0%,
+    7% {
+      --fade: 1;
+    }
+    10%,
+    100% {
+      --fade: 0;
+    }
+  }
+  @keyframes suppliers-split {
+    0% {
+      visibility: visible;
+    }
+    19%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes suppliers-plans {
+    0% {
+      visibility: hidden;
+    }
+    19% {
+      visibility: visible;
+    }
+    36%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes suppliers-stop {
+    0% {
+      visibility: hidden;
+    }
+    36%,
+    100% {
+      visibility: visible;
+    }
+  }
+  @keyframes suppliers-about {
+    0%,
+    12% {
+      --fade: 0;
+    }
+    18%,
+    100% {
+      --fade: 1;
+    }
+  }
+  @keyframes suppliers-card {
+    0% {
+      border-color: var(--k-line);
+      background: #fff;
+    }
+    36%,
+    100% {
+      border-color: var(--k-error);
+      background: var(--k-error-back);
+    }
+  }
+  @keyframes suppliers-fan {
+    0%,
+    8% {
+      --pose: translate(var(--from-x), var(--from-y));
+      animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+    }
+    18%,
+    100% {
+      --pose: translate(0, 0);
+    }
+  }
+  @keyframes suppliers-square {
+    0% {
+      background: var(--k-green-dark);
+    }
+    21%,
+    100% {
+      background: var(--color);
+    }
+  }
+  @keyframes suppliers-kept {
+    0% {
+      border-color: var(--k-green-dark);
+      background: var(--k-green-dark);
+    }
+    36%,
+    100% {
+      border-color: #d9a5a5;
+      background: #fff;
+    }
+  }
+  @keyframes suppliers-edit {
+    0% {
+      border-color: var(--k-green-dark);
+      background: var(--k-green-dark);
+    }
+    33%,
+    100% {
+      border-color: var(--k-error);
+      background: var(--k-error);
+    }
+  }
+  @keyframes suppliers-count {
+    0% {
+      visibility: hidden;
+    }
+    24%,
+    100% {
+      visibility: visible;
+    }
+  }
+</style>

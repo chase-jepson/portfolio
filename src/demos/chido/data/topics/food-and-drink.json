@@ -1,0 +1,242 @@
+[
+  {
+    "id": "71a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b46",
+    "es": "Tacos al pastor",
+    "en": "Pork tacos cooked on a vertical spit",
+    "blank": "Deme cinco ___ con todo y una orden de volcanes.",
+    "answer": "tacos al pastor",
+    "note": "CDMX's signature taco. Marinated pork cooked on a trompo (vertical spit) with pineapple on top. 'Con todo' means with everything — cilantro, onion, salsa, lime. Never skip the piña.",
+    "phonetic": "TA-kos AL pas-TOR",
+    "register": "both"
+  },
+  {
+    "id": "81a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b47",
+    "es": "Mercado",
+    "en": "Market (indoor public market)",
+    "blank": "Vamos al ___ de Medellín por chiles y especias.",
+    "answer": "mercado",
+    "note": "CDMX has hundreds of permanent indoor markets. Famous ones: La Merced (huge), San Juan (gourmet), Medellín (Colombian/tropical).",
+    "phonetic": "mehr-KAH-doh",
+    "register": "both"
+  },
+  {
+    "id": "91a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b48",
+    "es": "¿Tienen mesa para dos?",
+    "en": "Do you have a table for two?",
+    "blank": "Buenas noches, ___ No tenemos reservación.",
+    "answer": "¿tienen mesa para dos?",
+    "note": "Walk-ins are common in CDMX. Reservations ('reservación') are only needed at trendy or high-end spots. For popular places on weekends, arrive early or expect a wait.",
+    "phonetic": "TYEH-nen ME-sa PA-ra DOS",
+    "register": "formal"
+  },
+  {
+    "id": "a1b1c2d3-e4f5-4a6b-7c8d-9e0f1a2b3c4d",
+    "es": "Elote",
+    "en": "Corn on the cob",
+    "blank": "¿Me da un ___ con mayonesa, chile y limón?",
+    "answer": "elote",
+    "note": "Slathered with mayo, chili powder, lime, and cheese. Sold by 'eloteros' on street corners, especially at night. A CDMX street food essential. You will get messy.",
+    "phonetic": "eh-LOH-teh",
+    "register": "both"
+  },
+  {
+    "id": "23bff93a-f891-5ca0-bc56-dab00998f60a",
+    "es": "Un café de olla",
+    "en": "Traditional Mexican coffee",
+    "blank": "¿Me da ___, por favor? Con piloncillo.",
+    "answer": "un café de olla",
+    "note": "Sweet cinnamon-spiced coffee made in a clay pot. A CDMX classic.",
+    "phonetic": "UN ka-FE DE O-ya",
+    "register": "both"
+  },
+  {
+    "id": "b14c8b9f-e2a9-56d4-8f6b-e785d9026ee1",
+    "es": "Los antojitos",
+    "en": "Mexican snacks / street food",
+    "blank": "Vamos por unos ___ al mercado.",
+    "answer": "antojitos",
+    "note": "Catch-all term for Mexican street snacks: quesadillas, sopes, tlacoyos, gorditas, etc.",
+    "phonetic": "LOS an-to-HI-tos",
+    "register": "both"
+  },
+  {
+    "id": "f994ef43-4935-504f-a13d-4f2ff42f05d5",
+    "es": "La cuenta, por favor",
+    "en": "The check, please",
+    "blank": "Ya terminamos. ¿Nos trae ___?",
+    "answer": "la cuenta, por favor",
+    "note": "In Mexico, the waiter won't bring the check until you ask. It's considered rude to rush.",
+    "phonetic": "LA KUEN-ta POR fa-BOR",
+    "register": "formal"
+  },
+  {
+    "id": "60b05d43-4227-5325-9143-9cda7af194b3",
+    "es": "El mandado",
+    "en": "The groceries / grocery shopping",
+    "blank": "Voy a hacer ___ al súper. ¿Se te ofrece algo?",
+    "answer": "el mandado",
+    "note": "Mexican Spanish for grocery shopping. 'El súper' = the supermarket.",
+    "phonetic": "EL man-DA-do",
+    "register": "both"
+  },
+  {
+    "id": "A2010000-0000-0000-0000-000000000001",
+    "es": "Los chilaquiles",
+    "en": "Chilaquiles (tortilla chips in salsa)",
+    "blank": "Unos ___ verdes con pollo y crema, para curar la cruda.",
+    "answer": "chilaquiles",
+    "note": "THE Mexican breakfast. Fried tortilla chips bathed in salsa (green or red), topped with cream, cheese, onion, and optionally chicken or egg. The eternal question: '¿Verdes o rojos?' Every fonda, restaurant, and family has their version.",
+    "phonetic": "LOS chi-la-KI-les",
+    "register": "both"
+  },
+  {
+    "id": "A2020000-0000-0000-0000-000000000001",
+    "es": "Pica mucho",
+    "en": "It's very spicy",
+    "blank": "Aguas, esa salsa ___. No le pongas tanta.",
+    "answer": "pica mucho",
+    "note": "Warning or observation. A local's 'no pica' might still melt your face. Always start with a tiny taste. 'Aguas' = watch out.",
+    "phonetic": "PI-ka MU-cho",
+    "register": "both"
+  },
+  {
+    "id": "A2030000-0000-0000-0000-000000000001",
+    "es": "¿Cuánto es lo menos?",
+    "en": "What's the lowest you'll go?",
+    "blank": "Me gusta esta bolsa. ___",
+    "answer": "¿Cuánto es lo menos?",
+    "note": "Direct negotiation opener at tianguis and street markets. Not rude — it's expected. The vendor states a price, you ask this, they come down a little. This is the dance.",
+    "phonetic": "KUAN-to ES LO ME-nos",
+    "register": "casual"
+  },
+  {
+    "id": "72b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c56",
+    "es": "Con todo",
+    "en": "With everything (all toppings)",
+    "blank": null,
+    "answer": null,
+    "note": "Standard taco order phrase. 'Todo' typically means cilantro, onion, salsa, and lime. If you don't want something, specify: 'Con todo menos cilantro.'",
+    "phonetic": "KON TO-do",
+    "register": "both"
+  },
+  {
+    "id": "82b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c57",
+    "es": "Comida corrida",
+    "en": "Set lunch menu (soup, main, drink, dessert)",
+    "blank": "La ___ del mercado está a setenta pesos e incluye sopa, guisado, agua y postre.",
+    "answer": "comida corrida",
+    "note": "Usually includes: sopa (soup), arroz (rice), guisado (main dish), agua (drink), and postre (dessert).",
+    "phonetic": "ko-MI-da ko-RRI-da",
+    "register": "both"
+  },
+  {
+    "id": "92b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c58",
+    "es": "La carta / El menú",
+    "en": "The menu",
+    "blank": "¿Nos puede traer ___, por favor? — Sí, ahorita se la traigo.",
+    "answer": "la carta",
+    "note": "Both 'carta' and 'menú' are used. The 'menú del día' is a fixed-price daily menu (like comida corrida but at a restaurant).",
+    "phonetic": "LA KAR-ta / EL me-NU",
+    "register": "formal"
+  },
+  {
+    "id": "a2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c59",
+    "es": "Esquite",
+    "en": "Corn kernels in a cup (with toppings)",
+    "blank": "Un ___ con todo, bien calientito, por favor.",
+    "answer": "esquite",
+    "note": "Same flavors as elote but served in a cup — corn kernels with mayo, cheese, chili, lime, and sometimes epazote. Easier to eat on the go. In other parts of Mexico it's called 'trolelote.'",
+    "phonetic": "es-KI-te",
+    "register": "both"
+  },
+  {
+    "id": "bdb609ec-d320-59f4-8e02-b1119bed5783",
+    "es": "Un agua de horchata",
+    "en": "A horchata drink",
+    "blank": "Quiero ___, bien fría.",
+    "answer": "un agua de horchata",
+    "note": "Rice-based sweet drink. Aguas frescas are everywhere in CDMX — jamaica, tamarindo, horchata.",
+    "phonetic": "UN AG-wa DE or-CHA-ta",
+    "register": "both"
+  },
+  {
+    "id": "43db07ec-138c-5c1d-81f0-9745db721b65",
+    "es": "Una quesadilla",
+    "en": "A quesadilla",
+    "blank": "___ de huitlacoche, por favor.",
+    "answer": "Una quesadilla",
+    "note": "In CDMX, quesadillas may or may NOT have cheese. Yes, this is controversial. Specify 'con queso' if you want cheese.",
+    "phonetic": "U-na ke-sa-DI-ya",
+    "register": "both"
+  },
+  {
+    "id": "ddc02c18-23f9-5b52-af46-0e1ebb9bb592",
+    "es": "¿Aceptan tarjeta?",
+    "en": "Do you accept card?",
+    "blank": "¿___ o es solo efectivo?",
+    "answer": "Aceptan tarjeta",
+    "note": "Many small places are cash-only. Always carry some cash in CDMX.",
+    "phonetic": "a-SEP-tan tar-HE-ta",
+    "register": "both"
+  },
+  {
+    "id": "9b1952dd-1f29-5e06-8e26-fd1bb73488d9",
+    "es": "El tianguis",
+    "en": "The open-air market",
+    "blank": "___ de mi colonia es los martes. Tienen fruta baratísima.",
+    "answer": "El tianguis",
+    "note": "Weekly rotating street markets.",
+    "phonetic": "EL TIAN-gis",
+    "register": "both"
+  },
+  {
+    "id": "A2010000-0000-0000-0000-000000000002",
+    "es": "Rojos o verdes",
+    "en": "Red or green (chilaquiles question)",
+    "blank": null,
+    "answer": null,
+    "note": "The first question when ordering chilaquiles. Rojos = red salsa (usually chile-based, richer). Verdes = green salsa (tomatillo-based, tangier). This question reveals your personality. Chilangos have strong opinions — be ready for debate.",
+    "phonetic": "RRO-hos O BER-des",
+    "register": "both"
+  },
+  {
+    "id": "A2020000-0000-0000-0000-000000000002",
+    "es": "Enchilarse",
+    "en": "To burn your mouth on chili",
+    "blank": "Con esa salsa de habanero es fácil ___. Ten cuidado.",
+    "answer": "enchilarse",
+    "note": "Reflexive verb — 'me enchilé' (I got spiced). It's when the heat hits and your mouth is on fire. Mexicans will laugh lovingly at your pain. The cure: milk or bread. Water makes it worse.",
+    "phonetic": "en-chi-LAR-se",
+    "register": "casual"
+  },
+  {
+    "id": "A2030000-0000-0000-0000-000000000002",
+    "es": "Está muy caro, bájele",
+    "en": "It's too expensive, lower the price",
+    "blank": "___ un poco y se lo compro.",
+    "answer": "Está muy caro, bájele",
+    "note": "Direct but friendly negotiation tactic. Smile when you say it. 'Bájele' = bring it down (using usted form for respect). The vendor expects this — the first price is often not the real price at a tianguis.",
+    "phonetic": "es-TA MUI KA-ro BA-he-le",
+    "register": "casual"
+  },
+  {
+    "id": "73c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d66",
+    "es": "Orden",
+    "en": "Order / Serving (typically 3-5 tacos)",
+    "blank": "Una ___ de suadero y una de longaniza, por favor.",
+    "answer": "orden",
+    "note": "An 'orden' at most taquerías is 3-5 tacos. You can also order by number: 'Deme tres de pastor.' Ask '¿Cuántos trae la orden?' (How many come in an order?) if unsure.",
+    "phonetic": "OR-den",
+    "register": "both"
+  },
+  {
+    "id": "83c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d67",
+    "es": "Fonda",
+    "en": "Small family-run eatery",
+    "blank": "La ___ de doña Lupe tiene la mejor sopa de tortilla del mercado.",
+    "answer": "fonda",
+    "note": "Fondas specialize in home-style cooking. Finding 'your' fonda is a CDMX rite of passage.",
+    "phonetic": "FON-da",
+    "register": "both"
+  }
+]

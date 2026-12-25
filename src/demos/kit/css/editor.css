@@ -1,0 +1,16 @@
+@layer kit {
+.k-editor-bar { display: grid; place-items: center; height: 52px; background: var(--k-green-dark); color: #fafafa; font: 400 14px/20px var(--k-font); }
+.k-editor-title { display: flex; align-items: center; gap: 12px; margin: 0; font: 400 23.008px/32px var(--k-font); color: var(--k-ink); }
+.k-editor-title > .k-icon { width: 56px; height: 56px; padding: 16px; border-radius: 8px; background: var(--k-green-wash); }
+.k-h-panel { margin: 0; font: 400 23.008px/32px var(--k-font); color: var(--k-ink); }
+.k-path { width: 208px; margin: 0; padding: 0; list-style: none; }
+.k-path li { position: relative; height: 64px; }
+.k-path li:last-child { height: 24px; }
+.k-path li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 20px; width: 2px; height: 48px; background: var(--k-green-dark); }
+.k-path li.is-now::after { top: 24px; height: 44px; }
+.k-path button { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; height: 24px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--k-ink); font: 400 15.008px/24px var(--k-font); letter-spacing: 0.160736px; white-space: nowrap; cursor: pointer; }
+.k-path button::before { content: ""; flex: none; width: 8px; height: 8px; margin: 0 5px; border-radius: 50%; background: var(--k-green-dark); }
+.k-path li.is-now button::before { width: 14px; height: 14px; margin: 0 2px; background: radial-gradient(circle, #fff 1.7px, var(--k-green-dark) 2.1px); }
+.k-path button:hover, .k-path .is-hover { color: var(--k-green-link); }
+.k-path button:hover::before, .k-path .is-hover::before { background: var(--k-green); }
+}

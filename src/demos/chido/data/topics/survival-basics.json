@@ -1,0 +1,242 @@
+[
+  {
+    "id": "c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+    "es": "¿Qué onda?",
+    "en": "What's up? / How's it going?",
+    "blank": "¡Hey, ___! ¿Cómo has estado?",
+    "answer": "qué onda",
+    "note": "The most common casual greeting in CDMX. Use with friends, peers, or anyone your age in informal settings. Never use in formal situations.",
+    "phonetic": "keh-ON-dah",
+    "register": "casual"
+  },
+  {
+    "id": "10a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b4c",
+    "es": "Disculpe",
+    "en": "Excuse me (to get attention)",
+    "blank": "___, ¿sabe dónde queda el Oxxo más cercano?",
+    "answer": "Disculpe",
+    "note": "Formal way to get someone's attention. Use this with strangers. 'Disculpa' is the informal version. In CDMX, starting with 'Disculpe' makes people much more willing to help.",
+    "phonetic": "dees-KOOL-peh",
+    "register": "formal"
+  },
+  {
+    "id": "11a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b40",
+    "es": "¿Cuánto cuesta?",
+    "en": "How much does it cost?",
+    "blank": "Oiga, ¿___ el kilo de aguacate?",
+    "answer": "cuánto cuesta",
+    "note": "The single most important money phrase. Use it everywhere: mercados, tianguis, taxis. 'Cuestan' is plural — '¿Cuánto cuestan los tacos?'",
+    "phonetic": "KUAN-to KUES-ta",
+    "register": "both"
+  },
+  {
+    "id": "21a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b41",
+    "es": "Por favor",
+    "en": "Please",
+    "blank": "Un café con leche, ___.",
+    "answer": "por favor",
+    "note": "Always add this when making any request. Mexicans value politeness highly. Omitting 'por favor' can make you seem rude even if you don't mean to be.",
+    "phonetic": "por fah-BOR",
+    "register": "both"
+  },
+  {
+    "id": "9e990bf6-bf3a-5c25-b9e2-e5da007bf712",
+    "es": "¡Auxilio!",
+    "en": "Help!",
+    "blank": "___ ¡Se me cayó la cartera en el metro!",
+    "answer": "¡Auxilio!",
+    "note": "More dramatic than 'ayuda.' Use when you really need urgent help.",
+    "phonetic": "auk-SI-lio",
+    "register": "both"
+  },
+  {
+    "id": "43b08314-6851-5da4-9bb4-35c1ed4b2337",
+    "es": "¿Qué hora es?",
+    "en": "What time is it?",
+    "blank": "Oye, ___ Se me murió el celular.",
+    "answer": "¿qué hora es?",
+    "note": null,
+    "phonetic": "KEH O-ra ES",
+    "register": "both"
+  },
+  {
+    "id": "ea57c994-38e2-572a-bd7d-0045e90f75c5",
+    "es": "Está lloviendo a cántaros",
+    "en": "It's pouring rain",
+    "blank": "No salgas, ___. Se va a inundar Insurgentes.",
+    "answer": "está lloviendo a cántaros",
+    "note": "CDMX rainy season makes this essential. Streets flood regularly.",
+    "phonetic": "es-TA yo-BIEN-do A KAN-ta-ros",
+    "register": "both"
+  },
+  {
+    "id": "d4e5f6a7-b8c9-4d0e-1f2a-3b4c5d6e7f80",
+    "es": "Hola",
+    "en": "Hello / Hi",
+    "blank": "___, buenas tardes, ¿cómo está?",
+    "answer": "Hola",
+    "note": "Universal greeting that works in any context. Safe default when you're unsure of formality level. Often paired with 'buenas tardes' or 'buenos días' for extra politeness.",
+    "phonetic": "OH-lah",
+    "register": "both"
+  },
+  {
+    "id": "20b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "es": "¿Me puede ayudar?",
+    "en": "Can you help me?",
+    "blank": "Disculpe, ___ No encuentro la salida del metro.",
+    "answer": "¿me puede ayudar?",
+    "note": "Polite formal request for help. 'Puede' uses usted form. For casual situations with peers, say '¿Me puedes ayudar?'",
+    "phonetic": "ME PUE-de a-yu-DAR",
+    "register": "formal"
+  },
+  {
+    "id": "12b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c50",
+    "es": "Pesos",
+    "en": "Pesos (Mexican currency)",
+    "blank": "Son ciento cincuenta ___ por los tres tacos y el agua.",
+    "answer": "pesos",
+    "note": "Mexican peso (MXN). In casual speech, people sometimes say 'varos' or 'bolas' instead of pesos. Prices are almost always in pesos unless explicitly stated otherwise.",
+    "phonetic": "PE-sos",
+    "register": "both"
+  },
+  {
+    "id": "22b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c51",
+    "es": "Gracias",
+    "en": "Thank you",
+    "blank": "Muchas ___ por la ayuda, muy amable.",
+    "answer": "gracias",
+    "note": "Say it constantly. Mexicans appreciate gratitude. 'Muchas gracias' (many thanks) is stronger. 'Mil gracias' (a thousand thanks) for extra emphasis.",
+    "phonetic": "GRAH-syahs",
+    "register": "both"
+  },
+  {
+    "id": "48577b12-673b-542b-8b6e-7b715359c447",
+    "es": "No entiendo",
+    "en": "I don't understand",
+    "blank": "Perdón, ___. ¿Me lo puedes repetir más despacio?",
+    "answer": "no entiendo",
+    "note": "Always pair with a polite request to repeat.",
+    "phonetic": "NO en-TIEN-do",
+    "register": "both"
+  },
+  {
+    "id": "56f79697-998f-51c3-a719-5740dc9fc6a4",
+    "es": "Ahorita",
+    "en": "Right now / In a bit / Eventually",
+    "blank": "___ vengo, no me tardo.",
+    "answer": "Ahorita",
+    "note": "The most Mexican word ever. Can mean 'right now' or 'sometime in the indefinite future.' Context is everything.",
+    "phonetic": "ah-oh-REE-tah",
+    "register": "casual"
+  },
+  {
+    "id": "eef21dcc-a72a-5b4e-87e7-64b4f24334bd",
+    "es": "Está nublado",
+    "en": "It's cloudy",
+    "blank": "___, pero no creo que llueva.",
+    "answer": "Está nublado",
+    "note": "CDMX has a lot of overcast days, especially during the rainy season.",
+    "phonetic": "es-TA nu-BLA-do",
+    "register": "both"
+  },
+  {
+    "id": "41467a92-654d-5c85-804c-0e89f633a592",
+    "es": "¿Me hace precio?",
+    "en": "Can you give me a deal?",
+    "blank": "Si le compro dos, ___",
+    "answer": "¿me hace precio?",
+    "note": "Standard way to negotiate at markets. Never use this at a regular store.",
+    "phonetic": "ME A-se PRE-sio",
+    "register": "casual"
+  },
+  {
+    "id": "e5f6a7b8-c9d0-4e1f-2a3b-4c5d6e7f8091",
+    "es": "Me llamo...",
+    "en": "My name is...",
+    "blank": "Hola, ___ Chase, mucho gusto.",
+    "answer": "me llamo",
+    "note": "Standard way to introduce yourself. Literally means 'I call myself.' Works in both casual and formal contexts.",
+    "phonetic": "ME YA-mo",
+    "register": "both"
+  },
+  {
+    "id": "13c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d60",
+    "es": "Varos",
+    "en": "Pesos / Bucks (slang)",
+    "blank": "¿Tienes cambio de quinientos ___? Es que solo traigo billete grande.",
+    "answer": "varos",
+    "note": "Slang for pesos, very common in CDMX casual conversation. 'Me costó mil varos' = 'It cost me a thousand pesos.' Only use in casual contexts.",
+    "phonetic": "BA-ros",
+    "register": "casual"
+  },
+  {
+    "id": "23c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d61",
+    "es": "De nada",
+    "en": "You're welcome",
+    "blank": "—Gracias por el aventón. —___, para eso estamos.",
+    "answer": "De nada",
+    "note": "Standard response to 'gracias.' You'll also hear 'no hay de qué' (don't mention it) or 'para servirle' (at your service, more formal).",
+    "phonetic": "deh NAH-dah",
+    "register": "both"
+  },
+  {
+    "id": "8b4b0824-f14a-5b90-9afd-3a5fc5a7e8b5",
+    "es": "¿Habla inglés?",
+    "en": "Do you speak English?",
+    "blank": "Disculpe, ___ Necesito encontrar la embajada.",
+    "answer": "¿habla inglés?",
+    "note": null,
+    "phonetic": "A-bla in-GLES",
+    "register": "formal"
+  },
+  {
+    "id": "e81f31dd-6b0c-5924-ad53-bf43de65f601",
+    "es": "Al rato",
+    "en": "In a while / Later",
+    "blank": "Te veo ___ en el café.",
+    "answer": "al rato",
+    "note": "Vague time reference. Could be 30 minutes or 3 hours. Very Mexican.",
+    "phonetic": "AL RRA-to",
+    "register": "casual"
+  },
+  {
+    "id": "20137a0c-a582-5f9c-9f2b-d198daeba083",
+    "es": "La temporada de lluvias",
+    "en": "The rainy season",
+    "blank": "En ___ siempre cargo paraguas.",
+    "answer": "la temporada de lluvias",
+    "note": "Afternoons are when it rains hardest in CDMX.",
+    "phonetic": "LA tem-po-RA-da DE YU-bias",
+    "register": "both"
+  },
+  {
+    "id": "1ff16fab-0fbc-5540-af36-95ff208d7f81",
+    "es": "Está muy caro",
+    "en": "It's too expensive",
+    "blank": "No, ___. ¿No tiene algo más barato?",
+    "answer": "está muy caro",
+    "note": "Useful at tianguis. Vendors often start high expecting negotiation.",
+    "phonetic": "es-TA MUI KA-ro",
+    "register": "both"
+  },
+  {
+    "id": "f6a7b8c9-d0e1-4f2a-3b4c-5d6e7f809102",
+    "es": "Mucho gusto",
+    "en": "Nice to meet you",
+    "blank": "Soy Ana, ___. ¿Tú de dónde eres?",
+    "answer": "mucho gusto",
+    "note": "Said when meeting someone for the first time. In CDMX, you'll often hear it paired with a handshake or a kiss on the cheek (one cheek, not two like in Spain).",
+    "phonetic": "MU-cho GUS-to",
+    "register": "both"
+  },
+  {
+    "id": "40d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f",
+    "es": "¿Cómo se dice...?",
+    "en": "How do you say...?",
+    "blank": "Oye, ¿___ 'receipt' en español?",
+    "answer": "cómo se dice",
+    "note": "Use this to learn new words on the fly. People in CDMX love helping you learn Spanish. You can point at something and ask '¿Cómo se dice esto?'",
+    "phonetic": "KO-mo SE DI-se",
+    "register": "both"
+  }
+]

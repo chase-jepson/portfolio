@@ -1,0 +1,1089 @@
+{
+  "paths": {
+    "P01": {
+      "tool": "implementation",
+      "try_first": [
+        {
+          "screen": "kickoff",
+          "values": {
+            "kickoff_date": "2030-04-25",
+            "follow_up_email": "send",
+            "projected_go_live": "2030-06-03",
+            "description": "First store. Opens after the final inspection."
+          },
+          "stops_on": {
+            "activity_note": "missing"
+          }
+        },
+        {
+          "screen": "kickoff",
+          "values": {
+            "kickoff_date": "2030-04-15",
+            "follow_up_email": "send",
+            "projected_go_live": "2030-06-03",
+            "description": "First store.",
+            "activity_note": "Kickoff done."
+          },
+          "stops_on": {
+            "kickoff_date": "Kickoff date must be within the last 4 days"
+          }
+        },
+        {
+          "screen": "kickoff",
+          "values": {
+            "kickoff_date": "2030-04-25",
+            "follow_up_email": "send",
+            "projected_go_live": "2030-04-20",
+            "description": "First store.",
+            "activity_note": "Kickoff done."
+          },
+          "stops_on": {
+            "projected_go_live": "Projected go live date must be in the future"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "happy_path",
+        "missing_required_field",
+        "date_check",
+        "send_the_email"
+      ],
+      "result": {
+        "status": "Kickoff",
+        "kickoff_date": "2030-04-25",
+        "probability": "30%",
+        "last_activity_note": "Kickoff done. Two managers, one shared calendar."
+      }
+    },
+    "P02": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "happy_path",
+        "edit_the_email",
+        "earlier_date_needs_no_reason"
+      ],
+      "result": {
+        "status": "Implementation",
+        "delivery_date": "2030-05-06",
+        "projected_go_live": "2030-05-28",
+        "probability": "60%"
+      }
+    },
+    "P03": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "happy_path",
+        "going_live"
+      ],
+      "result": {
+        "status": "Live",
+        "actual_go_live": "2030-05-28",
+        "probability": "100%"
+      }
+    },
+    "P04": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "happy_path",
+        "good_launch"
+      ],
+      "result": {
+        "status": "Closed"
+      }
+    },
+    "P05": {
+      "tool": "implementation",
+      "ends_on": "end",
+      "shows": [
+        "store_request"
+      ],
+      "result": {
+        "request_status": "Requested"
+      }
+    },
+    "P06": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "recorded_call"
+      ],
+      "result": {
+        "last_activity": "2030-04-26",
+        "last_activity_note": "The hardware shipped. The owner asked about training times.\nSend the training calendar by Tuesday."
+      }
+    },
+    "P07": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "project_tool"
+      ],
+      "result": {
+        "sent_to_project_tool": true
+      }
+    },
+    "P08": {
+      "tool": "implementation",
+      "try_first": [
+        {
+          "screen": "projected_date",
+          "values": {
+            "date": "2030-05-21",
+            "probability": "60%",
+            "activity_note": "Recounting the back room first.",
+            "description": "Moving from another system."
+          },
+          "stops_on": {
+            "delay_reason": "missing"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "later_date_needs_a_reason"
+      ],
+      "result": {
+        "projected_go_live": "2030-05-21",
+        "delay_reason": "Inventory Import Issues"
+      }
+    },
+    "P09": {
+      "tool": "implementation",
+      "try_first": [
+        {
+          "screen": "reminder",
+          "values": {
+            "date": "2030-04-20",
+            "note": "Ask for the new stock count"
+          },
+          "stops_on": {
+            "date": "Must be in the future"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "reminder",
+        "date_check"
+      ],
+      "result": {
+        "reminder": "2030-04-30"
+      }
+    },
+    "P10": {
+      "tool": "implementation",
+      "try_first": [
+        {
+          "screen": "live",
+          "values": {
+            "actual_date": "2030-04-24",
+            "congrats_email": "skip",
+            "deployment_type": "Remote",
+            "business_type": "Dispensary / Retailer",
+            "description": "Single store.",
+            "activity_note": "Open since Wednesday."
+          },
+          "stops_on": {
+            "late_reason": "missing"
+          }
+        },
+        {
+          "screen": "live",
+          "values": {
+            "actual_date": "2030-04-22",
+            "congrats_email": "skip",
+            "deployment_type": "Remote",
+            "business_type": "Dispensary / Retailer",
+            "description": "Single store.",
+            "activity_note": "Open."
+          },
+          "stops_on": {
+            "actual_date": "Actual Go Live Date must be within the last 3 days for SellTreez cases"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "late_launch",
+        "going_live",
+        "skip_the_email",
+        "date_check"
+      ],
+      "result": {
+        "status": "Live",
+        "actual_go_live": "2030-04-24",
+        "late_reason": "The state inspector came two days late."
+      }
+    },
+    "P11": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "connected_tools"
+      ],
+      "result": {
+        "integrations": []
+      }
+    },
+    "P12": {
+      "tool": "implementation",
+      "try_first": [
+        {
+          "screen": "churn_risk",
+          "values": {
+            "risk": "2 - Med Risk"
+          },
+          "stops_on": {
+            "risk_notes": "missing"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "bad_launch",
+        "risk_alert",
+        "missing_required_field"
+      ],
+      "result": {
+        "status": "Closed",
+        "churn_risk": "2 - Med Risk"
+      }
+    },
+    "P13": {
+      "tool": "implementation",
+      "ends_on": "end",
+      "shows": [
+        "account_menu"
+      ],
+      "result": {}
+    },
+    "P14": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "hold_blocked"
+      ],
+      "result": {
+        "status": "Implementation"
+      }
+    },
+    "P15": {
+      "tool": "implementation",
+      "ends_on": "end",
+      "shows": [
+        "store_request"
+      ],
+      "result": {
+        "request_status": "Pause Requested"
+      }
+    },
+    "P16": {
+      "tool": "implementation",
+      "try_first": [
+        {
+          "screen": "update_status",
+          "values": {
+            "new_status": "on_hold",
+            "store_paused": "paused",
+            "notes": "Back after the summer season.",
+            "activity_note": "Paused until September."
+          },
+          "stops_on": {
+            "reason": "missing"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "on_hold",
+        "missing_required_field"
+      ],
+      "result": {
+        "status": "On Hold",
+        "prior_status": "Implementation",
+        "on_hold_reason": "Scheduled Future Date"
+      }
+    },
+    "P17": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "back_from_hold"
+      ],
+      "result": {
+        "status": "Kickoff",
+        "projected_go_live": "2030-06-17"
+      }
+    },
+    "P18": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "related_cases"
+      ],
+      "result": {
+        "status": "On Hold",
+        "related_updated": [
+          "WD-07-B",
+          "WD-07-C"
+        ]
+      }
+    },
+    "P19": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "escalation"
+      ],
+      "result": {
+        "status": "On Hold",
+        "on_hold_reason": "MIA - Need AE",
+        "sales_alerted": true
+      }
+    },
+    "P20": {
+      "tool": "implementation",
+      "ends_on": "end",
+      "shows": [
+        "back_from_hold",
+        "edit_the_email"
+      ],
+      "result": {
+        "status": "Assigned"
+      }
+    },
+    "P21": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "failed_to_deploy"
+      ],
+      "result": {
+        "status": "Failed to Deploy"
+      }
+    },
+    "P22": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "payments"
+      ],
+      "result": {
+        "status": "Implementation",
+        "pay_product": "Debit"
+      }
+    },
+    "P23": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "payments"
+      ],
+      "result": {
+        "status": "Live",
+        "actual_go_live": "2030-05-06"
+      }
+    },
+    "P24": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "payments",
+        "on_hold"
+      ],
+      "result": {
+        "status": "On Hold",
+        "prior_status": "Assigned"
+      }
+    },
+    "P25": {
+      "tool": "implementation",
+      "ends_on": "end",
+      "shows": [
+        "new_case_redirect"
+      ],
+      "result": {
+        "status": "New"
+      }
+    },
+    "P26": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "assignment"
+      ],
+      "result": {
+        "status": "Assigned",
+        "owner": "Sam Okoro"
+      }
+    },
+    "P27": {
+      "tool": "implementation",
+      "ends_on": "end",
+      "shows": [
+        "store_request",
+        "missing_subscription"
+      ],
+      "result": {
+        "request_status": "Requested"
+      }
+    },
+    "P28": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "reassign"
+      ],
+      "result": {
+        "owner": "June Abara"
+      }
+    },
+    "P29": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "send_an_email"
+      ],
+      "result": {
+        "last_activity_note": "Sleepy Anvil Dispensary - Weedy Custom Email"
+      }
+    },
+    "P30": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "activity_list"
+      ],
+      "result": {
+        "status": "Live"
+      }
+    },
+    "P33": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "edit_the_email"
+      ],
+      "result": {
+        "status": "Kickoff",
+        "kickoff_date": "2030-04-26"
+      }
+    },
+    "P34": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "late_launch",
+        "going_live",
+        "edit_the_email"
+      ],
+      "result": {
+        "status": "Live"
+      }
+    },
+    "P31": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "assignment",
+        "payments"
+      ],
+      "result": {}
+    },
+    "P32": {
+      "tool": "implementation",
+      "ends_on": "home",
+      "shows": [
+        "refresh"
+      ],
+      "result": {}
+    },
+    "CS1": {
+      "tool": "success",
+      "try_first": [
+        {
+          "screen": "home",
+          "values": {
+            "option": "log_activity"
+          },
+          "stops_on": {
+            "account": "missing"
+          }
+        },
+        {
+          "screen": "log_activity",
+          "values": {
+            "date": "2030-06-13",
+            "type": "Meeting",
+            "create_contact": false,
+            "link_call": "no",
+            "upload": "yes"
+          },
+          "stops_on": {
+            "subtype_meeting": "missing",
+            "related_contact": "missing"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "on_site_visit",
+        "files",
+        "missing_required_field"
+      ],
+      "result": {
+        "last_check_in": "2030-06-13",
+        "last_on_site_visit": "2030-06-13",
+        "activity_title": "Log Activity - On-site Visit"
+      }
+    },
+    "CS2": {
+      "tool": "success",
+      "try_first": [
+        {
+          "screen": "create_contact",
+          "values": {
+            "first_name": "Noor",
+            "last_name": "Haddad",
+            "email": "noor@velvet-teapot.example"
+          },
+          "stops_on": {
+            "account": "missing",
+            "job_title": "missing"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "recorded_call",
+        "new_contact",
+        "call",
+        "missing_required_field"
+      ],
+      "result": {
+        "last_check_in": "2030-06-14",
+        "last_on_site_visit": null,
+        "new_contact": "Noor Haddad",
+        "activity_title": "Log Activity - Outbound Phone Call"
+      }
+    },
+    "CS3": {
+      "tool": "success",
+      "ends_on": "home",
+      "shows": [
+        "lead_found",
+        "contact_found",
+        "email"
+      ],
+      "result": {
+        "last_check_in": "2030-05-28",
+        "last_on_site_visit": null,
+        "moved_contact": "Noor Haddad",
+        "activity_title": "Log Activity - Inbound Email"
+      }
+    },
+    "CS4": {
+      "tool": "success",
+      "try_first": [
+        {
+          "screen": "home",
+          "values": {
+            "option": "handoff_survey"
+          },
+          "stops_on": {
+            "survey_case": "missing"
+          }
+        },
+        {
+          "screen": "handoff_survey",
+          "values": {
+            "rating": "5",
+            "did_well": "Told me about the printer before I had to ask."
+          },
+          "stops_on": {
+            "could_improve": "missing"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "handoff_survey",
+        "missing_required_field"
+      ],
+      "result": {
+        "survey_status": "Both Complete"
+      }
+    },
+    "CS5": {
+      "tool": "success",
+      "try_first": [
+        {
+          "screen": "store_request",
+          "values": {},
+          "stops_on": {
+            "request": "missing"
+          }
+        },
+        {
+          "screen": "reminder",
+          "values": {
+            "date": "2030-06-10",
+            "note": "Quiet Harbor reopens Monday."
+          },
+          "stops_on": {
+            "date": "Must be in the future"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "refresh",
+        "store_request",
+        "reminder",
+        "date_check",
+        "missing_required_field"
+      ],
+      "result": {
+        "store_request": "Pause instance - quiet-harbor",
+        "reminder_on": "2030-06-28"
+      }
+    },
+    "CS6": {
+      "tool": "success",
+      "try_first": [
+        {
+          "screen": "projected_churn",
+          "values": {
+            "risk": "3 - High Risk",
+            "churned_to": "Another system",
+            "reason": "Product Shortfall",
+            "choose_stores": "no"
+          },
+          "stops_on": {
+            "date_required": "missing",
+            "notes": "missing"
+          }
+        }
+      ],
+      "ends_on": "end",
+      "shows": [
+        "account_menu",
+        "risk_needs_a_date",
+        "missing_required_field"
+      ],
+      "result": {
+        "churn_risk": "3 - High Risk",
+        "projected_churn_date": "2030-08-31"
+      }
+    },
+    "CS7": {
+      "tool": "success",
+      "try_first": [
+        {
+          "screen": "churn_notes",
+          "values": {
+            "note": ""
+          },
+          "stops_on": {
+            "note": "missing"
+          }
+        }
+      ],
+      "ends_on": "home",
+      "shows": [
+        "retired_option",
+        "missing_required_field"
+      ],
+      "result": {
+        "churn_note": "Labels fixed on Tuesday. The owner thanked us.",
+        "churn_note_date": "2030-06-14"
+      }
+    }
+  },
+  "branches": {
+    "implementation": [
+      {
+        "id": "happy_path",
+        "what_it_shows": "A store goes from Assigned to Closed",
+        "paths": [
+          "P01",
+          "P02",
+          "P03",
+          "P04"
+        ]
+      },
+      {
+        "id": "missing_required_field",
+        "what_it_shows": "Next stops on an empty required field",
+        "paths": [
+          "P01",
+          "P12",
+          "P16"
+        ]
+      },
+      {
+        "id": "date_check",
+        "what_it_shows": "Next stops on a date that makes no sense",
+        "paths": [
+          "P01",
+          "P09",
+          "P10"
+        ]
+      },
+      {
+        "id": "send_the_email",
+        "what_it_shows": "The email goes out as written",
+        "paths": [
+          "P01"
+        ]
+      },
+      {
+        "id": "edit_the_email",
+        "what_it_shows": "The email opens for changes first",
+        "paths": [
+          "P02",
+          "P20",
+          "P33",
+          "P34"
+        ]
+      },
+      {
+        "id": "skip_the_email",
+        "what_it_shows": "No email",
+        "paths": [
+          "P10"
+        ]
+      },
+      {
+        "id": "earlier_date_needs_no_reason",
+        "what_it_shows": "Moving the launch earlier asks for nothing extra",
+        "paths": [
+          "P02"
+        ]
+      },
+      {
+        "id": "later_date_needs_a_reason",
+        "what_it_shows": "Moving the launch later asks why",
+        "paths": [
+          "P08"
+        ]
+      },
+      {
+        "id": "late_launch",
+        "what_it_shows": "A store that opened late asks for the reason",
+        "paths": [
+          "P10",
+          "P34"
+        ]
+      },
+      {
+        "id": "going_live",
+        "what_it_shows": "Address, license, and connected tools before the case turns Live",
+        "paths": [
+          "P03",
+          "P10",
+          "P34"
+        ]
+      },
+      {
+        "id": "good_launch",
+        "what_it_shows": "A rating of 4 or 5 asks for the story",
+        "paths": [
+          "P04"
+        ]
+      },
+      {
+        "id": "bad_launch",
+        "what_it_shows": "A rating of 1 to 3 asks what went wrong",
+        "paths": [
+          "P12"
+        ]
+      },
+      {
+        "id": "risk_alert",
+        "what_it_shows": "A risk above zero messages the customer success manager",
+        "paths": [
+          "P12"
+        ]
+      },
+      {
+        "id": "on_hold",
+        "what_it_shows": "A case stops, and remembers its status",
+        "paths": [
+          "P16",
+          "P24"
+        ]
+      },
+      {
+        "id": "hold_blocked",
+        "what_it_shows": "A running store system can't go on hold",
+        "paths": [
+          "P14"
+        ]
+      },
+      {
+        "id": "back_from_hold",
+        "what_it_shows": "The case returns to the status it had",
+        "paths": [
+          "P17",
+          "P20"
+        ]
+      },
+      {
+        "id": "related_cases",
+        "what_it_shows": "One update for several stores in a group",
+        "paths": [
+          "P18"
+        ]
+      },
+      {
+        "id": "escalation",
+        "what_it_shows": "A customer who went quiet is passed to sales",
+        "paths": [
+          "P19"
+        ]
+      },
+      {
+        "id": "failed_to_deploy",
+        "what_it_shows": "A store that never opened",
+        "paths": [
+          "P21"
+        ]
+      },
+      {
+        "id": "payments",
+        "what_it_shows": "Payments cases skip Kickoff",
+        "paths": [
+          "P22",
+          "P23",
+          "P24",
+          "P31"
+        ]
+      },
+      {
+        "id": "new_case_redirect",
+        "what_it_shows": "A new case points to the right option",
+        "paths": [
+          "P25"
+        ]
+      },
+      {
+        "id": "assignment",
+        "what_it_shows": "New cases get an owner",
+        "paths": [
+          "P26",
+          "P31"
+        ]
+      },
+      {
+        "id": "reassign",
+        "what_it_shows": "A case changes hands",
+        "paths": [
+          "P28"
+        ]
+      },
+      {
+        "id": "store_request",
+        "what_it_shows": "DevOps gets a request",
+        "paths": [
+          "P05",
+          "P15",
+          "P27"
+        ]
+      },
+      {
+        "id": "missing_subscription",
+        "what_it_shows": "The case has to be linked to a store first",
+        "paths": [
+          "P27"
+        ]
+      },
+      {
+        "id": "recorded_call",
+        "what_it_shows": "The call notes fill themselves in",
+        "paths": [
+          "P06"
+        ]
+      },
+      {
+        "id": "send_an_email",
+        "what_it_shows": "Email from the panel",
+        "paths": [
+          "P29"
+        ]
+      },
+      {
+        "id": "activity_list",
+        "what_it_shows": "The history of the case",
+        "paths": [
+          "P30"
+        ]
+      },
+      {
+        "id": "reminder",
+        "what_it_shows": "A nudge on a date",
+        "paths": [
+          "P09"
+        ]
+      },
+      {
+        "id": "connected_tools",
+        "what_it_shows": "Tools added or removed",
+        "paths": [
+          "P11"
+        ]
+      },
+      {
+        "id": "project_tool",
+        "what_it_shows": "The case moves to the project tool",
+        "paths": [
+          "P07"
+        ]
+      },
+      {
+        "id": "account_menu",
+        "what_it_shows": "The shared account tool opens",
+        "paths": [
+          "P13"
+        ]
+      },
+      {
+        "id": "refresh",
+        "what_it_shows": "Back to the start",
+        "paths": [
+          "P32"
+        ]
+      }
+    ],
+    "success": [
+      {
+        "id": "on_site_visit",
+        "what_it_shows": "A visit moves two dates on the account",
+        "paths": [
+          "CS1"
+        ]
+      },
+      {
+        "id": "call",
+        "what_it_shows": "A call moves one date",
+        "paths": [
+          "CS2"
+        ]
+      },
+      {
+        "id": "email",
+        "what_it_shows": "An email moves no date",
+        "paths": [
+          "CS3"
+        ]
+      },
+      {
+        "id": "files",
+        "what_it_shows": "Photos and files go on the entry",
+        "paths": [
+          "CS1"
+        ]
+      },
+      {
+        "id": "recorded_call",
+        "what_it_shows": "The call recorder writes the summary",
+        "paths": [
+          "CS2"
+        ]
+      },
+      {
+        "id": "new_contact",
+        "what_it_shows": "A new person is added on the way",
+        "paths": [
+          "CS2"
+        ]
+      },
+      {
+        "id": "contact_found",
+        "what_it_shows": "The email is already on a contact, so Weedy offers an update",
+        "paths": [
+          "CS3"
+        ]
+      },
+      {
+        "id": "lead_found",
+        "what_it_shows": "The email is on a lead, so the only way is back",
+        "paths": [
+          "CS3"
+        ]
+      },
+      {
+        "id": "handoff_survey",
+        "what_it_shows": "The other half of the implementation version’s survey",
+        "paths": [
+          "CS4"
+        ]
+      },
+      {
+        "id": "reminder",
+        "what_it_shows": "A nudge on a later day",
+        "paths": [
+          "CS5"
+        ]
+      },
+      {
+        "id": "date_check",
+        "what_it_shows": "A date in the past stops Next",
+        "paths": [
+          "CS5"
+        ]
+      },
+      {
+        "id": "store_request",
+        "what_it_shows": "DevOps gets a request",
+        "paths": [
+          "CS5"
+        ]
+      },
+      {
+        "id": "refresh",
+        "what_it_shows": "The option that is already picked just starts over",
+        "paths": [
+          "CS5"
+        ]
+      },
+      {
+        "id": "account_menu",
+        "what_it_shows": "A bigger menu for the same customer",
+        "paths": [
+          "CS6"
+        ]
+      },
+      {
+        "id": "risk_needs_a_date",
+        "what_it_shows": "High risk makes the date required",
+        "paths": [
+          "CS6"
+        ]
+      },
+      {
+        "id": "missing_required_field",
+        "what_it_shows": "Next stops on an empty required field",
+        "paths": [
+          "CS1",
+          "CS2",
+          "CS4",
+          "CS5",
+          "CS6",
+          "CS7"
+        ]
+      },
+      {
+        "id": "retired_option",
+        "what_it_shows": "The one reaction that version 7 could no longer reach",
+        "paths": [
+          "CS7"
+        ]
+      }
+    ]
+  }
+}

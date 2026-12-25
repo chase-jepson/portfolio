@@ -1,0 +1,207 @@
+---
+import HighlightsStrip from '../../components/HighlightsStrip.astro';
+import JostBold from '../../components/JostBold.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import ArchDiagram from '../../components/project/ArchDiagram.astro';
+import DemoPanel from '../../components/project/DemoPanel.astro';
+import LeadLine from '../../components/project/LeadLine.astro';
+import MetaRow from '../../components/project/MetaRow.astro';
+import PrevNext from '../../components/project/PrevNext.astro';
+import { projectSections } from '../../components/project/sections';
+import { servicesFor } from '../../data/consulting';
+import { SHOW_CONSULTING } from '../../data/consulting-switch';
+import { site } from '../../data/site';
+import { GROUP_NAMES } from '../../data/work-groups';
+import { resolveDemo } from '../../demos/registry';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  displayNumber,
+  getOrdered,
+  neighbors,
+  splitSections,
+  type ProjectEntry,
+} from '../../lib/projects';
+import { absoluteUrl, creativeWork } from '../../lib/structured-data';
+
+interface Props {
+  project: ProjectEntry;
+  number: string;
+  prev: { slug: string; number: string; title: string };
+  next: { slug: string; number: string; title: string };
+}
+
+export async function getStaticPaths() {
+  const lists = await Promise.all([getOrdered('project'), getOrdered('work')]);
+  return lists.flatMap((projects) => {
+    const links = projects.map(({ id, data }, index) => ({
+      slug: id,
+      number: displayNumber(index),
+      title: data.title,
+    }));
+    return projects.map((project, index) => ({
+      params: { slug: project.id },
+      props: { project, number: displayNumber(index), ...neighbors(links, index) },
+    }));
+  });
+}
+
+const { project, number, prev, next } = Astro.props;
+const { data } = project;
+const label = `${number} · ${data.title}`;
+const index = data.kind === 'work' ? { href: '/work/', name: 'All work' } : { href: '/projects/', name: 'Apps' };
+const demo = resolveDemo(data.demo, project.id);
+const ExtraSection = projectSections[project.id];
+const html = project.rendered?.html ?? '';
+const { why, how } = splitSections(html);
+const LEAD_WORDS = 60;
+const isLead = why.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length <= LEAD_WORDS;
+const hasBold = html.includes('<strong>');
+const topic = data.group ? GROUP_NAMES[data.group] : 'Personal project';
+const schema = creativeWork({
+  url: absoluteUrl(`/work/${project.id}/`),
+  name: data.title,
+  description: data.summary,
+  keywords: data.stack,
+  isAtEmployer: data.kind === 'work',
+});
+const services = SHOW_CONSULTING ? servicesFor(project.id) : [];
+---
+
+<BaseLayout title={`${data.searchTitle ?? data.title} · ${topic} · ${site.name}`} description={data.summary} schema={schema} crumbs={[{ name: index.name, path: index.href }, { name: data.title, path: `/work/${project.id}/` }]}>
+  {hasBold && <JostBold slot="head" />}
+  <p class="breadcrumb"><a class="tap" href={index.href}>← {index.name}</a> / {number} · {data.org}</p>
+  <div class="title">
+    <h1 class="page-title">{data.heading ?? data.title}</h1>
+    {data.status && <StatusBadge status={data.status} />}
+  </div>
+  <p class="summary page-intro">{data.summary}</p>
+  <div class="lead-row">
+    <LeadLine role={data.role} roleShort={data.roleShort} highlights={data.highlights} />
+    <MetaRow role={data.role} stack={data.stack} years={data.years} links={data.links} />
+  </div>
+
+  <DemoPanel
+    size={data.demoSize}
+    caption={data.demoCaption}
+    summary={data.demoSummary}
+    label={label}
+    {...demo}
+  />
+  <MetaRow role={data.role} stack={data.stack} years={data.years} links={data.links} isBelowDemo />
+
+  <div class="strip"><HighlightsStrip label={label} highlights={data.highlights} /></div>
+
+  <div class="columns">
+    <section class:list={{ lead: isLead }} aria-labelledby="why">
+      <h2 id="why">Why it matters</h2>
+      <Fragment set:html={why} />
+    </section>
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <Fragment set:html={how} />
+    </section>
+  </div>
+  <div class="steps"><ArchDiagram boxes={data.arch} /></div>
+
+  {
+    services.length > 0 && (
+      <p class="consulting-link">
+        <span class="label">Consulting</span>
+        I help other teams with work like this:{' '}
+        {services.map(({ slug, name }, index) => [index > 0 && ' and ', <a href={`/consulting/${slug}/`}>{name}</a>])}.
+      </p>
+    )
+  }
+
+  {ExtraSection && <ExtraSection />}
+
+  <PrevNext prev={prev} next={next} />
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    margin: 0;
+    color: var(--muted);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .breadcrumb a {
+    text-decoration: none;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-top: 14px;
+  }
+  .lead-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 28px;
+    margin: 12px 0 -10px;
+  }
+  .strip {
+    margin-top: 32px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 56px;
+    margin-top: 40px;
+  }
+  .columns h2 {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--accent);
+    font: 11px var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .columns :global(p) {
+    margin: 0 0 12px;
+    line-height: 1.7;
+  }
+  .columns .lead :global(p) {
+    font-family: var(--title);
+    font-size: clamp(20px, 2vw, 23px);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .steps {
+    margin-top: 28px;
+  }
+  .columns :global(code) {
+    display: inline-block;
+    max-width: 100%;
+    font: 0.85em var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .consulting-link {
+    max-width: 56ch;
+    margin: 40px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    line-height: 1.7;
+  }
+  .label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--accent);
+    font: 11px var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 760px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

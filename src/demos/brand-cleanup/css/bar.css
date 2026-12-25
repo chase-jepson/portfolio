@@ -1,0 +1,37 @@
+.s-bar { display: flex; align-items: center; gap: 16px; flex: none; height: 52px; padding: 0 12px 0 0; border-bottom: 1px solid var(--s-ink); background: var(--s-paper-2); }
+.s-parts { display: flex; flex: none; align-self: stretch; }
+.s-parts button { padding: 0 16px; border: 0; border-right: 1px solid var(--s-rule); background: transparent; color: var(--s-muted); font: 500 13px/18px var(--s-text); cursor: pointer; }
+.s-parts i { margin-right: 6px; font: 400 12px/18px var(--s-mono); }
+.s-parts button:hover { color: var(--s-ink); }
+.s-parts button[aria-current] { background: var(--s-ink); color: #fff; }
+.s-parts button:focus-visible { outline-offset: -4px; }
+.s-parts button[aria-current]:focus-visible { outline-color: #fff; }
+.s-hint { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 19px; }
+.s-bar__end { display: flex; align-items: center; gap: 8px; flex: none; }
+.s-reset { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.s-reset:hover { background: #e9e1d2; }
+.s-reset:disabled { visibility: hidden; }
+
+@media (max-width: 860px) {
+  .s-parts button { padding: 0 12px; }
+  .s-bar { gap: 12px; }
+  .s-hint { font-size: 13px; line-height: 16px; }
+  .s-wide { display: none; }
+  .s-bar__end:has(.s-btn--main) .s-btn:not(.s-btn--main) { display: none; }
+}
+@media (max-width: 640px) {
+  .s-bar { display: grid; grid-template: 44px 60px / minmax(0, 1fr) auto; gap: 0 10px; height: 105px; padding: 0; }
+  .s-parts { grid-area: 1 / 1 / 2 / 3; border-bottom: 1px solid var(--s-rule); }
+  .s-parts button { flex: 1 1 auto; padding: 0 6px; font-size: 14px; }
+  .s-hint { padding-left: 14px; font-size: 13px; line-height: 15px; }
+  .s-bar__end { padding-right: 12px; gap: 2px; }
+  .s-bar__end:not(:has(.s-btn)):has(.s-reset:disabled) { display: none; }
+  .s-reset { width: 44px; height: 44px; }
+  .s-reset:disabled { display: none; }
+}
+@media (max-width: 330px) {
+  .s-parts i { margin-right: 4px; }
+  .s-hint { padding-left: 10px; font-size: 12px; line-height: 15px; }
+  .s-bar__end:has(.s-btn) .s-reset { display: none; }
+  .s-btn { padding: 8px 10px; }
+}

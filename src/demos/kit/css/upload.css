@@ -1,0 +1,13 @@
+@layer kit {
+.k-upload { display: flex; align-items: center; width: 100%; max-width: 472px; min-height: 64px; padding: 15px 16px; border: 1px solid var(--k-line-control); border-radius: 16px; background: var(--k-search); text-align: left; cursor: pointer; }
+.k-upload:hover { background: var(--k-field); }
+.k-upload__dot { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--k-green); }
+.k-upload__dot .k-icon { font-size: 18px; color: var(--k-ink); }
+.k-upload__name { flex: none; margin-left: 8px; font: 500 14px/20px var(--k-font); letter-spacing: var(--k-track-tab); color: var(--k-ink); }
+.k-upload__note { margin-left: 16px; font: 400 12px/16px var(--k-font); letter-spacing: var(--k-track-tab); color: var(--k-text-note); }
+
+@media (max-width: 760px) {
+  .k-upload { flex-wrap: wrap; row-gap: 8px; }
+  .k-upload__note { margin-left: 36px; }
+}
+}

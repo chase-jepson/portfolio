@@ -1,0 +1,222 @@
+[
+  {
+    "id": "b1a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b49",
+    "es": "¿Qué transa?",
+    "en": "What's up? (very casual)",
+    "blank": "¡Ey! ¿___, güey? ¿Cómo has andado?",
+    "answer": "Qué transa",
+    "note": "Super casual CDMX greeting. More slangy than '¿Qué onda?' Only use with close friends or peers. Can sound rough in formal contexts.",
+    "phonetic": "KEH TRAN-sa",
+    "register": "casual"
+  },
+  {
+    "id": "c1a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b4a",
+    "es": "¿Qué plan hay?",
+    "en": "What's the plan? / What are we doing?",
+    "blank": "Oye, es viernes. ¿___ para hoy en la noche?",
+    "answer": "Qué plan hay",
+    "note": "Standard way to ask about plans. Used for same-day or near-future plans. '¿Qué plan?' is even shorter. Implies you're open to whatever.",
+    "phonetic": "KEH PLAN AI",
+    "register": "casual"
+  },
+  {
+    "id": "d1a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b4b",
+    "es": "Neta",
+    "en": "For real / The truth / Seriously",
+    "blank": "¿___ te vas a vivir a la CDMX? ¡Qué chido!",
+    "answer": "Neta",
+    "note": "One of the most essential CDMX slang words. '¿Neta?' = 'Really?' 'La neta' = 'the truth.' 'Neta que sí' = 'I swear it's true.' Used constantly in casual conversation.",
+    "phonetic": "NEH-tah",
+    "register": "casual"
+  },
+  {
+    "id": "e1a1b2c3-d4e5-4f6a-7b8c-9d0e1f2a3b4c",
+    "es": "Me cae bien",
+    "en": "I like them (as a person)",
+    "blank": "Tu roomie ___, es buena onda.",
+    "answer": "me cae bien",
+    "note": "'Caer bien' = to like someone (personality). 'Caer mal' = to dislike someone. Different from 'gustar' which is more about attraction. 'Me cae gordo' = 'I find them annoying.'",
+    "phonetic": "ME KA-e BIEN",
+    "register": "casual"
+  },
+  {
+    "id": "46d6db99-9c8c-5e3c-9d5a-27b5c00b3506",
+    "es": "Andar con alguien",
+    "en": "To be dating someone",
+    "blank": "No es fácil ___ cuando trabajas todo el día.",
+    "answer": "andar con alguien",
+    "note": "'Andar' = to walk, but here = to be with.",
+    "phonetic": "an-DAR KON AL-guien",
+    "register": "casual"
+  },
+  {
+    "id": "5a1272a1-d41d-5db4-97fe-28bab574e7c4",
+    "es": "Estás en tu casa",
+    "en": "Make yourself at home",
+    "blank": "Pásale, ___. ¿Quieres algo de tomar?",
+    "answer": "estás en tu casa",
+    "note": "Classic Mexican hospitality phrase. They really mean it — Mexicans are incredibly welcoming hosts.",
+    "phonetic": "es-TAS EN TU KA-sa",
+    "register": "both"
+  },
+  {
+    "id": "f1958dc7-d737-5c1a-873d-75484bbfef73",
+    "es": "El chisme",
+    "en": "Gossip",
+    "blank": "¿Ya supiste ___? Andrea y Paco terminaron.",
+    "answer": "el chisme",
+    "note": "Mexican culture loves chisme. 'Chismear' = to gossip. 'Chismoso/a' = gossipy person.",
+    "phonetic": "EL CHIS-me",
+    "register": "casual"
+  },
+  {
+    "id": "A2040000-0000-0000-0000-000000000001",
+    "es": "La pulquería",
+    "en": "Pulque bar",
+    "blank": "¿Vamos a una ___ en el Centro? Conozco una buenísima.",
+    "answer": "pulquería",
+    "note": null,
+    "phonetic": "LA pul-ke-RI-a",
+    "register": "both"
+  },
+  {
+    "id": "b3b3c4d5-e6f7-4a8b-9c0d-1e2f3a4b5c6c",
+    "es": "¿Cómo andas?",
+    "en": "How've you been? / How are things?",
+    "blank": "Oye, ___ Tengo rato que no te veo.",
+    "answer": "¿cómo andas?",
+    "note": "Casual alternative to '¿Cómo estás?' Implies you haven't seen the person in a while. 'Ando bien' (I'm doing well) is the standard reply.",
+    "phonetic": "KO-mo AN-das",
+    "register": "casual"
+  },
+  {
+    "id": "c2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "es": "¿Te late?",
+    "en": "Are you down? / Does that work for you?",
+    "blank": "Hay un concierto en el Zócalo mañana. ___",
+    "answer": "¿Te late?",
+    "note": "Very CDMX way to ask if someone is interested. 'Me late' = 'I'm into it.' 'No me late' = 'Nah, not feeling it.'",
+    "phonetic": "TE LA-te",
+    "register": "casual"
+  },
+  {
+    "id": "d2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5e",
+    "es": "Chido",
+    "en": "Cool / Awesome / Nice",
+    "blank": "Tu depa está bien ___, me encanta la vista.",
+    "answer": "chido",
+    "note": "THE Mexican word for 'cool.' 'Está chido' (it's cool), 'Qué chido' (how cool). Very common, very CDMX. Slightly more informal than 'padre' which means the same thing.",
+    "phonetic": "CHEE-doh",
+    "register": "casual"
+  },
+  {
+    "id": "e2b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5f",
+    "es": "Buena onda",
+    "en": "Cool / Good vibes / Nice (person)",
+    "blank": "El vecino nuevo es muy ___, nos invitó a su fiesta.",
+    "answer": "buena onda",
+    "note": "Describes a person's good energy. 'Es buena onda' = 'they're really cool/nice.' 'Mala onda' = bad vibes, not cool. '¡Qué mala onda!' = 'That sucks!' / 'How uncool!'",
+    "phonetic": "BWEH-nah ON-dah",
+    "register": "casual"
+  },
+  {
+    "id": "8794c1ba-8649-5f2a-b197-b3df5aa9489a",
+    "es": "El antro",
+    "en": "The club / nightclub",
+    "blank": "¿Vamos al ___ en la Condesa? Hoy no cobran cover.",
+    "answer": "antro",
+    "note": "Mexican Spanish for nightclub. 'Cover' = cover charge.",
+    "phonetic": "EL AN-tro",
+    "register": "casual"
+  },
+  {
+    "id": "f6252111-d298-52f0-b078-715ff9f5af25",
+    "es": "Ligar",
+    "en": "To flirt / pick up",
+    "blank": "Ese güey nada más quiere ___ con todas en la fiesta.",
+    "answer": "ligar",
+    "note": "Casual term for flirting with romantic intent.",
+    "phonetic": "li-GAR",
+    "register": "casual"
+  },
+  {
+    "id": "1a4da082-7f46-51ae-a933-e7b20f91ae46",
+    "es": "Traer algo",
+    "en": "To bring something",
+    "blank": "¿Hay que ___ a la fiesta? ¿Chelas o algo de comer?",
+    "answer": "traer algo",
+    "note": "Always offer to bring something when invited. It's polite and expected.",
+    "phonetic": "tra-ER AL-go",
+    "register": "both"
+  },
+  {
+    "id": "6919a328-398c-58c2-b274-0c82e136c0de",
+    "es": "No manches",
+    "en": "No way! / You're kidding!",
+    "blank": "¡___! ¿En serio te corrieron del trabajo?",
+    "answer": "No manches",
+    "note": null,
+    "phonetic": "noh MAN-chehs",
+    "register": "casual"
+  },
+  {
+    "id": "A2040000-0000-0000-0000-000000000002",
+    "es": "El pulque",
+    "en": "Pulque (fermented maguey drink)",
+    "blank": "___ es una bebida prehispánica, tiene miles de años.",
+    "answer": "El pulque",
+    "note": "Pre-Hispanic fermented drink from the maguey (agave) plant. Milky, slightly thick, slightly sour. Low alcohol (~5%). An acquired taste — your first sip will be weird, your fifth will be great.",
+    "phonetic": "EL PUL-ke",
+    "register": "both"
+  },
+  {
+    "id": "b4b4c5d6-e7f8-4a9b-0c1d-2e3f4a5b6c7e",
+    "es": "Quiúbole",
+    "en": "Hey! / What's going on?",
+    "blank": "¡___, carnal! ¿Qué ha sido de tu vida?",
+    "answer": "Quiúbole",
+    "note": "Contraction of '¿Qué hubo?' Very Mexican greeting. Warm and energetic. Written informally as 'quiúbole' or 'quiúbo.' Used between friends and acquaintances.",
+    "phonetic": "KYU-bo-le",
+    "register": "casual"
+  },
+  {
+    "id": "c3c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d69",
+    "es": "Vamos a echar unas chelas",
+    "en": "Let's go grab some beers",
+    "blank": "¿Qué dices, ___ después de la chamba?",
+    "answer": "vamos a echar unas chelas",
+    "note": "'Chelas' = beers (slang). 'Echar chelas' = to drink beers. Classic plan-making phrase. 'Después de la chamba' (after work) is the typical timing. Very common Friday invite.",
+    "phonetic": "BA-mos A e-CHAR U-nas CHE-las",
+    "register": "casual"
+  },
+  {
+    "id": "d3c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6a",
+    "es": "Padre",
+    "en": "Cool / Great",
+    "blank": "¡Qué ___ que ya hablas español! Vas muy bien.",
+    "answer": "padre",
+    "note": "Literally 'father' but means 'cool' in Mexican slang. 'Qué padre' = 'how cool.' 'Está padrísimo' = 'it's amazing.' Slightly less slangy than 'chido,' can be used in more contexts.",
+    "phonetic": "PAH-dreh",
+    "register": "casual"
+  },
+  {
+    "id": "680e4976-5a6a-56cd-9e43-b78140c04e42",
+    "es": "Echar relajo",
+    "en": "To hang out / have fun",
+    "blank": "No hay plan fijo, nada más vamos a ___.",
+    "answer": "echar relajo",
+    "note": "Casual hanging out without a specific plan. Very common among friends.",
+    "phonetic": "e-CHAR rre-LA-ho",
+    "register": "casual"
+  },
+  {
+    "id": "c8de02cd-ac3d-50b4-ac4c-5c1fd90fe6fc",
+    "es": "Me caes bien",
+    "en": "I like you (as a person)",
+    "blank": "Oye, ___, eres buena onda. Hay que salir más seguido.",
+    "answer": "me caes bien",
+    "note": "NOT romantic — this is for friendship/liking someone's vibe. 'Me gustas' = I'm attracted to you.",
+    "phonetic": "ME KA-es BIEN",
+    "register": "casual"
+  }
+]

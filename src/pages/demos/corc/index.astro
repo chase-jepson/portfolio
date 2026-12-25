@@ -1,0 +1,37 @@
+---
+import '../../../demos/corc/corc.css';
+import '../../../demos/corc/bubble.css';
+import '../../../demos/corc/desktop.css';
+import { isAvatarApproved } from '../../../demos/corc/avatar-gate';
+import { inlineScript } from '../../../demos/corc/script';
+import scriptJson from '../../../demos/corc/script.json';
+
+const data = inlineScript(scriptJson);
+const avatar = isAvatarApproved(import.meta.env) ? 'on' : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Corc the Cyborg: scripted agent grid</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="corc" class="corc" data-avatar={avatar}></main>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. It shows two Claude panes and two Codex panes side by side, each
+        with a usage meter. One Claude pane nears its context limit, asks first, then rotates to a
+        fresh session with a handoff. The two Claude sessions also message each other.
+      </p>
+    </noscript>
+    <script type="application/json" id="corc-script" is:inline set:html={data} />
+    <script>
+      import { startDemo } from '../../../demos/corc/start';
+      startDemo();
+    </script>
+  </body>
+</html>

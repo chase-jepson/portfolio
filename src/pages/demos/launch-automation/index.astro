@@ -1,0 +1,45 @@
+---
+import '../../../demos/salesforce/salesforce.css';
+import '../../../demos/weedy/weedy.css';
+import '../../../demos/launch-automation/css/launch.css';
+import '../../../demos/launch-automation/css/tools.css';
+import '../../../demos/launch-automation/css/zap-editor.css';
+import '../../../demos/launch-automation/css/call.css';
+import { logicOf, openForm } from '../../../demos/launch-automation/request/form';
+import { pickTool } from '../../../demos/launch-automation/request/tool';
+import { shell } from '../../../demos/launch-automation/ui/shell';
+import { startState } from '../../../demos/launch-automation/ui/state';
+import weedy from '../../../demos/weedy/data/implementation.json';
+import type { Tool } from '../../../demos/weedy/engine/types';
+
+const tool = pickTool(weedy as unknown as Tool);
+const logic = logicOf(tool);
+const markup = shell(startState(openForm(logic)), logic).markup;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>One store launch through six tools (invented data)</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <noscript>
+      <p class="no-script">
+        This demo needs JavaScript. One request form in Salesforce becomes a ticket for the engineers and a post in Slack, and
+        the answer comes back by itself. Then one date moves in four tools. Then one missing word stops it all, and no screen
+        shows an error.
+      </p>
+    </noscript>
+    <main id="launch" class="launch" set:html={markup} />
+    <script is:inline type="application/json" id="request-tool" set:html={JSON.stringify(tool).replaceAll('<', '\\u003c')} />
+    <script>
+      import { startDemo } from '../../../demos/launch-automation/ui/demo';
+      const tool = JSON.parse(document.getElementById('request-tool')!.textContent!);
+      startDemo(document.getElementById('launch')!, tool);
+    </script>
+  </body>
+</html>

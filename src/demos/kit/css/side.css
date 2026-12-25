@@ -1,0 +1,15 @@
+@layer kit {
+dialog.k-side { position: fixed; inset: 0 0 0 auto; z-index: 10; height: 100%; max-height: 100%; margin: 0; border-top: 0; border-right: 0; border-bottom: 0; color: var(--k-ink); }
+.k-side:not([open]) { display: none; }
+.k-side::backdrop { background: rgba(0, 0, 0, 0.5); }
+.k-side--clear::backdrop { background: transparent; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .k-side[open] { animation: k-side-in 0.225s cubic-bezier(0, 0, 0.2, 1); }
+}
+@keyframes k-side-in { from { transform: translateX(100%); } }
+
+@media (max-width: 640px) {
+  dialog.k-side { width: 100%; border-left: 0; border-radius: 0; }
+}
+}

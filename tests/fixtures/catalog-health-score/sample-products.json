@@ -1,0 +1,614 @@
+{
+  "note": "Every product, brand, and description here is invented. The expected scores follow rubric.json exactly.",
+  "how_to_read": {
+    "sections": "Section scores run from 0 to 100, before the section weight is applied.",
+    "checks": "'pass' or 'fail'. When a product has several sizes that count, a mixed result says how many passed.",
+    "sizes": "Description and photo belong to each size. Everything else belongs to the product."
+  },
+  "products": [
+    {
+      "id": "sample-01",
+      "teaches": "A complete listing scores 100.",
+      "name": "Cloud Ladder",
+      "brand": "Tin Canoe",
+      "category": "Flower",
+      "subcategory": "Prepacked Flower",
+      "classification": "Hybrid",
+      "effects": [
+        "Relaxed",
+        "Happy"
+      ],
+      "flavors": [
+        "Citrus",
+        "Pine"
+      ],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-01-size-1",
+          "label": "3.5g jar",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": "Cloud Ladder is a hybrid flower from Tin Canoe with bright citrus and pine notes. Shoppers often pick it for a relaxed evening at home."
+        }
+      ],
+      "expected": {
+        "score": 100,
+        "band": "Strong",
+        "sections": {
+          "image": 100,
+          "description": 100,
+          "productDetails": 100,
+          "attributes": 100
+        },
+        "checks": {
+          "imageExists": "pass",
+          "lengthOver100": "pass",
+          "containsClassification": "pass",
+          "containsEffectAttribute": "pass",
+          "containsBrand": "pass",
+          "containsCategory": "pass",
+          "containsProductName": "pass",
+          "containsFlavorAttribute": "pass",
+          "classificationPresent": "pass",
+          "specificSubcategory": "pass",
+          "effectAttributePresent": "pass",
+          "flavorAttributePresent": "pass"
+        }
+      }
+    },
+    {
+      "id": "sample-02",
+      "teaches": "The hero of the demo. It starts empty and the visitor fixes it. The steps are in demo-script.json.",
+      "name": "Sunday Static",
+      "brand": "Night Orchard",
+      "category": "Preroll",
+      "subcategory": "General Preroll",
+      "classification": null,
+      "effects": [],
+      "flavors": [],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-02-size-1",
+          "label": "1g single",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": false,
+          "description": null
+        }
+      ],
+      "expected": {
+        "score": 0,
+        "band": "Needs Work",
+        "sections": {
+          "image": 0,
+          "description": 0,
+          "productDetails": 0,
+          "attributes": 0
+        },
+        "checks": {
+          "imageExists": "fail",
+          "lengthOver100": "fail",
+          "containsClassification": "fail",
+          "containsEffectAttribute": "fail",
+          "containsBrand": "fail",
+          "containsCategory": "fail",
+          "containsProductName": "fail",
+          "containsFlavorAttribute": "fail",
+          "classificationPresent": "fail",
+          "specificSubcategory": "fail",
+          "effectAttributePresent": "fail",
+          "flavorAttributePresent": "fail"
+        }
+      }
+    },
+    {
+      "id": "sample-03",
+      "teaches": "Everything is right except the photo. Good writing can't make up for it.",
+      "name": "Apricot Postcard",
+      "brand": "Pocket Meadow",
+      "category": "Edible",
+      "subcategory": "Gummies",
+      "classification": "Indica",
+      "effects": [
+        "Sleepy"
+      ],
+      "flavors": [
+        "Apricot"
+      ],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-03-size-1",
+          "label": "10 pack",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": false,
+          "description": "Apricot Postcard is an indica edible from Pocket Meadow. Each soft gummy tastes like ripe apricot, and many shoppers save it for sleepy Sunday nights."
+        }
+      ],
+      "expected": {
+        "score": 56,
+        "band": "Needs Work",
+        "sections": {
+          "image": 0,
+          "description": 100,
+          "productDetails": 100,
+          "attributes": 100
+        },
+        "checks": {
+          "imageExists": "fail",
+          "lengthOver100": "pass",
+          "containsClassification": "pass",
+          "containsEffectAttribute": "pass",
+          "containsBrand": "pass",
+          "containsCategory": "pass",
+          "containsProductName": "pass",
+          "containsFlavorAttribute": "pass",
+          "classificationPresent": "pass",
+          "specificSubcategory": "pass",
+          "effectAttributePresent": "pass",
+          "flavorAttributePresent": "pass"
+        }
+      }
+    },
+    {
+      "id": "sample-04",
+      "teaches": "A photo and the basics, with no words. Only Fair.",
+      "name": "Lemon Radio",
+      "brand": "Quiet Comet",
+      "category": "Cartridge",
+      "subcategory": "510 Cartridge",
+      "classification": "Sativa",
+      "effects": [],
+      "flavors": [],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-04-size-1",
+          "label": "1g cartridge",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": null
+        }
+      ],
+      "expected": {
+        "score": 65,
+        "band": "Fair",
+        "sections": {
+          "image": 100,
+          "description": 0,
+          "productDetails": 100,
+          "attributes": 0
+        },
+        "checks": {
+          "imageExists": "pass",
+          "lengthOver100": "fail",
+          "containsClassification": "fail",
+          "containsEffectAttribute": "fail",
+          "containsBrand": "fail",
+          "containsCategory": "fail",
+          "containsProductName": "fail",
+          "containsFlavorAttribute": "fail",
+          "classificationPresent": "pass",
+          "specificSubcategory": "pass",
+          "effectAttributePresent": "fail",
+          "flavorAttributePresent": "fail"
+        }
+      }
+    },
+    {
+      "id": "sample-05",
+      "teaches": "The description is long but could be about anything. Length earns 9 points and the words earn none.",
+      "name": "Blue Accordion",
+      "brand": "Lantern Row",
+      "category": "Flower",
+      "subcategory": "Prepacked Flower",
+      "classification": "Indica",
+      "effects": [],
+      "flavors": [],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-05-size-1",
+          "label": "3.5g jar",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": "Slow cured and hand trimmed, then packed in a glass jar with a humidity pack. A steady favorite with regulars who like a classic smoke."
+        }
+      ],
+      "expected": {
+        "score": 74,
+        "band": "Fair",
+        "sections": {
+          "image": 100,
+          "description": 40,
+          "productDetails": 100,
+          "attributes": 0
+        },
+        "checks": {
+          "imageExists": "pass",
+          "lengthOver100": "pass",
+          "containsClassification": "fail",
+          "containsEffectAttribute": "fail",
+          "containsBrand": "fail",
+          "containsCategory": "fail",
+          "containsProductName": "fail",
+          "containsFlavorAttribute": "fail",
+          "classificationPresent": "pass",
+          "specificSubcategory": "pass",
+          "effectAttributePresent": "fail",
+          "flavorAttributePresent": "fail"
+        }
+      }
+    },
+    {
+      "id": "sample-06",
+      "teaches": "Two sizes, and one is missing its photo. The product gets the average. The sample, the retired size, and the child size don't count.",
+      "name": "Ginger Telescope",
+      "brand": "Slow Tide",
+      "category": "Beverage",
+      "subcategory": "Sparkling Drinks",
+      "classification": "Hybrid",
+      "effects": [
+        "Uplifted"
+      ],
+      "flavors": [
+        "Ginger"
+      ],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-06-size-1",
+          "label": "Single can",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": "Ginger Telescope is a sparkling hybrid beverage from Slow Tide with a crisp ginger bite. Shoppers often pick it for an uplifted afternoon with friends."
+        },
+        {
+          "id": "sample-06-size-2",
+          "label": "4 pack",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": false,
+          "description": "Four cans in a recyclable carrier, chilled and ready to share. Keep them cold, pour them over ice, and store any extras in the fridge."
+        },
+        {
+          "id": "sample-06-size-3",
+          "label": "Staff sample",
+          "status": "active",
+          "is_sample": true,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": false,
+          "description": null
+        },
+        {
+          "id": "sample-06-size-4",
+          "label": "12 pack, retired",
+          "status": "inactive",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": false,
+          "description": null
+        },
+        {
+          "id": "sample-06-size-5",
+          "label": "Loose can from a 4 pack",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": true,
+          "has_photo": false,
+          "description": null
+        }
+      ],
+      "expected": {
+        "score": 71,
+        "band": "Fair",
+        "sections": {
+          "image": 50,
+          "description": 70,
+          "productDetails": 100,
+          "attributes": 100
+        },
+        "checks": {
+          "imageExists": "1 of 2 sizes",
+          "lengthOver100": "pass",
+          "containsClassification": "1 of 2 sizes",
+          "containsEffectAttribute": "1 of 2 sizes",
+          "containsBrand": "1 of 2 sizes",
+          "containsCategory": "1 of 2 sizes",
+          "containsProductName": "1 of 2 sizes",
+          "containsFlavorAttribute": "1 of 2 sizes",
+          "classificationPresent": "pass",
+          "specificSubcategory": "pass",
+          "effectAttributePresent": "pass",
+          "flavorAttributePresent": "pass"
+        }
+      }
+    },
+    {
+      "id": "sample-07",
+      "teaches": "A short description that says the right things. It fails the length check, and still beats a long one that says nothing.",
+      "name": "Lazy Lighthouse",
+      "brand": "Marble Fox",
+      "category": "Tincture",
+      "subcategory": "Dropper Bottle",
+      "classification": "CBD",
+      "effects": [
+        "Calm"
+      ],
+      "flavors": [],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-07-size-1",
+          "label": "30ml bottle",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": "Lazy Lighthouse by Marble Fox is a calm CBD tincture with a mellow finish."
+        }
+      ],
+      "expected": {
+        "score": 86,
+        "band": "Fair",
+        "sections": {
+          "image": 100,
+          "description": 55,
+          "productDetails": 100,
+          "attributes": 67
+        },
+        "checks": {
+          "imageExists": "pass",
+          "lengthOver100": "fail",
+          "containsClassification": "pass",
+          "containsEffectAttribute": "pass",
+          "containsBrand": "pass",
+          "containsCategory": "pass",
+          "containsProductName": "pass",
+          "containsFlavorAttribute": "fail",
+          "classificationPresent": "pass",
+          "specificSubcategory": "pass",
+          "effectAttributePresent": "pass",
+          "flavorAttributePresent": "fail"
+        }
+      }
+    },
+    {
+      "id": "sample-08",
+      "teaches": "One blank field costs points twice. The description says hybrid, but there's no classification to match it to.",
+      "name": "Peach Telegraph",
+      "brand": "Copper Kettle",
+      "category": "Extract",
+      "subcategory": "Live Resin",
+      "classification": null,
+      "effects": [
+        "Creative"
+      ],
+      "flavors": [
+        "Peach"
+      ],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-08-size-1",
+          "label": "1g jar",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": "Peach Telegraph is a hybrid extract from Copper Kettle with a soft peach aroma. Shoppers describe a creative, easygoing mood and a smooth finish."
+        }
+      ],
+      "expected": {
+        "score": 80,
+        "band": "Fair",
+        "sections": {
+          "image": 100,
+          "description": 80,
+          "productDetails": 25,
+          "attributes": 100
+        },
+        "checks": {
+          "imageExists": "pass",
+          "lengthOver100": "pass",
+          "containsClassification": "fail",
+          "containsEffectAttribute": "pass",
+          "containsBrand": "pass",
+          "containsCategory": "pass",
+          "containsProductName": "pass",
+          "containsFlavorAttribute": "pass",
+          "classificationPresent": "fail",
+          "specificSubcategory": "pass",
+          "effectAttributePresent": "pass",
+          "flavorAttributePresent": "pass"
+        }
+      }
+    },
+    {
+      "id": "sample-09",
+      "teaches": "Word forms count. Soothing matches Soothed, and hybrids matches Hybrid.",
+      "name": "Velvet Compass",
+      "brand": "Paper Kite",
+      "category": "Topical",
+      "subcategory": "Other Topicals",
+      "classification": "Hybrid",
+      "effects": [
+        "Soothed"
+      ],
+      "flavors": [],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-09-size-1",
+          "label": "2oz jar",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": "Velvet Compass from Paper Kite is a cool, soothing cream made with sun-grown hybrids. One of the best loved topicals on the shelf, with a light, clean finish."
+        }
+      ],
+      "expected": {
+        "score": 90,
+        "band": "Strong",
+        "sections": {
+          "image": 100,
+          "description": 95,
+          "productDetails": 75,
+          "attributes": 67
+        },
+        "checks": {
+          "imageExists": "pass",
+          "lengthOver100": "pass",
+          "containsClassification": "pass",
+          "containsEffectAttribute": "pass",
+          "containsBrand": "pass",
+          "containsCategory": "pass",
+          "containsProductName": "pass",
+          "containsFlavorAttribute": "fail",
+          "classificationPresent": "pass",
+          "specificSubcategory": "fail",
+          "effectAttributePresent": "pass",
+          "flavorAttributePresent": "fail"
+        }
+      }
+    },
+    {
+      "id": "sample-10",
+      "teaches": "A blind spot. Merch has no classification, effect, or flavor to fill in, so a perfect merch listing stops at 63.",
+      "name": "Paper Moth Rolling Tray",
+      "brand": "Night Orchard",
+      "category": "Merch",
+      "subcategory": "Rolling Trays",
+      "classification": null,
+      "effects": [],
+      "flavors": [],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-10-size-1",
+          "label": "One size",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": "The Paper Moth Rolling Tray from Night Orchard is printed metal with a raised edge that keeps everything in place. Fun merch for a coffee table."
+        }
+      ],
+      "expected": {
+        "score": 63,
+        "band": "Fair",
+        "sections": {
+          "image": 100,
+          "description": 60,
+          "productDetails": 25,
+          "attributes": 0
+        },
+        "checks": {
+          "imageExists": "pass",
+          "lengthOver100": "pass",
+          "containsClassification": "fail",
+          "containsEffectAttribute": "fail",
+          "containsBrand": "pass",
+          "containsCategory": "pass",
+          "containsProductName": "pass",
+          "containsFlavorAttribute": "fail",
+          "classificationPresent": "fail",
+          "specificSubcategory": "pass",
+          "effectAttributePresent": "fail",
+          "flavorAttributePresent": "fail"
+        }
+      }
+    }
+  ],
+  "not_scored_examples": [
+    {
+      "id": "sample-11",
+      "teaches": "Inactive products don't get a score.",
+      "name": "Pear Lagoon",
+      "brand": "Slow Tide",
+      "category": "Beverage",
+      "subcategory": "Sparkling Drinks",
+      "classification": "Hybrid",
+      "effects": [
+        "Happy"
+      ],
+      "flavors": [
+        "Pear"
+      ],
+      "status": "inactive",
+      "sizes": [
+        {
+          "id": "sample-11-size-1",
+          "label": "Single can",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": true,
+          "description": "Pear Lagoon is a sparkling hybrid beverage from Slow Tide."
+        }
+      ],
+      "expected": {
+        "scored": false,
+        "reason": "inactive"
+      }
+    },
+    {
+      "id": "sample-12",
+      "teaches": "Store supplies don't get a score.",
+      "name": "Paper Exit Bag",
+      "brand": "Paper Kite",
+      "category": "Non-Inv",
+      "subcategory": "Bags",
+      "classification": null,
+      "effects": [],
+      "flavors": [],
+      "status": "active",
+      "sizes": [
+        {
+          "id": "sample-12-size-1",
+          "label": "One size",
+          "status": "active",
+          "is_sample": false,
+          "is_promo": false,
+          "is_child": false,
+          "has_photo": false,
+          "description": null
+        }
+      ],
+      "expected": {
+        "scored": false,
+        "reason": "not inventory"
+      }
+    }
+  ]
+}

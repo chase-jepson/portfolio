@@ -1,0 +1,26 @@
+---
+import '../../styles/tokens.css';
+import '../../styles/fonts.css';
+import '../../styles/global.css';
+import Scene from './Scene.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Preview</title>
+  </head>
+  <body>
+    <Scene isStill><slot /></Scene>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    background: none;
+    overflow: hidden;
+  }
+</style>

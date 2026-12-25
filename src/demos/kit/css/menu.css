@@ -1,0 +1,15 @@
+@layer kit {
+.k-pop { position: fixed; inset: auto; margin: 0; padding: 0; border: 1px solid var(--k-line); border-radius: 8px; overflow: auto; overscroll-behavior: contain; background: var(--k-white); box-shadow: var(--k-shadow-menu); color: var(--k-ink); font: 400 16px/24px var(--k-font); letter-spacing: 0.15008px; }
+.k-menu { min-width: 162px; max-width: calc(100vw - 16px); max-height: 320px; margin: 0; padding: 8px 0; list-style: none; }
+.k-menu > * { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 40px; margin: 0; padding: 8px 16px; border: 0; background: transparent; color: var(--k-ink-icon); font: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.k-menu > :hover, .k-menu > :focus-visible, .k-menu > .is-active { background: var(--k-band); outline-offset: -2px; }
+.k-menu > [aria-selected="true"] { background: var(--k-green-wash); }
+.k-menu > [aria-disabled="true"] { color: rgba(0, 0, 0, 0.38); cursor: default; }
+.k-menu > .is-active { outline: 2px solid var(--k-green-dark); }
+.k-menu > .k-menu__empty { color: var(--k-text); cursor: default; }
+.k-menu .k-box { pointer-events: none; }
+
+@media (max-width: 640px) {
+  .k-menu > * { min-height: 44px; }
+}
+}

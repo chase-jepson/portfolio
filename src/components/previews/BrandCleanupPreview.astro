@@ -1,0 +1,366 @@
+---
+import { BELONGS_TO, CURATED, START_BRANDS } from '../../demos/brand-cleanup/data/brands';
+
+const brand = START_BRANDS[0]!;
+const others = START_BRANDS.filter(({ id }) => BELONGS_TO[id] === brand.id);
+const records = [brand, ...others];
+const { description } = CURATED.find(({ name }) => name === brand.name)!;
+const totals = records.map((_, at) => records.slice(0, at + 1).reduce((sum, { products }) => sum + products, 0));
+const steps = totals.map((total, at) => `--sum-${at}:${total}`).join(';');
+---
+
+<div class="cleanup" style={steps}>
+  <div class="logo">
+    <span class="none">No logo</span>
+    <div class="art">
+      <i class="glow"></i>
+      <svg viewBox="8 6 32 36">
+        <path fill="none" stroke="#f2c14e" stroke-width="2" d="M16 17a8 8 0 0 1 16 0"></path>
+        <path fill="#f2c14e" d="M24 14c1 4 11 8 11 17a11 9 0 0 1-22 0c0-9 10-13 11-17z"></path>
+        <path fill="#3b2350" d="M24 24c3 4 4 5 4 8a4 4 0 0 1-8 0c0-3 1-4 4-8z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="record">
+    <p class="name">{brand.name}</p>
+    <p class="facts"><span>{totals.at(-1)} products</span> <span class="verified"><svg viewBox="0 0 12 12"><path d="m2 6.5 2.7 2.7L10 3.4"></path></svg>Verified</span></p>
+    <p class="about">{description}</p>
+    <p class="gone">{others.map(({ name }) => <s>{name}</s>)}</p>
+  </div>
+
+  <div class="list">
+    {
+      records.map(({ name, products }, at) => (
+        <p class:list={['row', { keeps: at === 0 }]} style={`--row:${at}`}>
+          <span>{name}</span>
+          {at === 0 ? <b class="sum" /> : <b>{products}</b>}
+        </p>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  @property --brand-sum {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .cleanup {
+    --k-green-mist: #f3fae6;
+    --k-green-soft: #dbf5b3;
+    --k-green-link: #3e7a18;
+    --k-ink: #0f1709;
+    --k-text: #595959;
+    --k-band: #f5f5f5;
+    --k-line: #e6e6e6;
+    --k-line-control: #bfbfbf;
+    --side: 38%;
+
+    position: relative;
+    height: 100%;
+    background: #fff;
+    color: var(--k-ink);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  p {
+    margin: 0;
+  }
+  .logo,
+  .record,
+  .list {
+    position: absolute;
+    inset: 0;
+  }
+
+  .logo {
+    right: calc(100% - var(--side));
+    background: var(--k-band);
+    overflow: hidden;
+  }
+  .none {
+    position: absolute;
+    inset: 14px;
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--k-line-control);
+    border-radius: 8px;
+    color: var(--k-text);
+    font-size: 12px;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #3b2350;
+    transform: var(--pose);
+  }
+  .art svg {
+    position: relative;
+    width: min(74%, 136px);
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side circle at 50% 56%, #f2c14e6b, #f2c14e24 62%, #f2c14e00 118%);
+    opacity: var(--fade);
+  }
+
+  .record {
+    left: var(--side);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 24px;
+  }
+  .name {
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin-top: 6px;
+  }
+  .verified {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px 2px 6px;
+    border-radius: 10px;
+    background: var(--k-green-soft);
+    color: var(--k-ink);
+    font-size: 12px;
+  }
+  .verified svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: var(--k-green-link);
+    stroke-width: 2;
+  }
+  .facts,
+  .about,
+  .gone {
+    opacity: var(--fade);
+    transform: var(--pose);
+  }
+  .about {
+    margin-top: 9px;
+    color: var(--k-text);
+    text-wrap: pretty;
+  }
+  .gone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px 10px;
+    margin-top: 11px;
+    padding-top: 9px;
+    border-top: 1px solid var(--k-line);
+    color: var(--k-text);
+    font-size: 11px;
+  }
+  .gone s {
+    text-decoration-color: #da5050;
+  }
+
+  .list {
+    left: var(--side);
+    background: #fff;
+    visibility: hidden;
+  }
+  .row {
+    position: absolute;
+    inset: calc(var(--row) * 36px) 0 auto;
+    z-index: calc(6 - var(--row));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 36px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--k-line);
+    background: #fff;
+    white-space: nowrap;
+  }
+  .row b {
+    font-weight: 400;
+  }
+  .row:not(.keeps) {
+    --pose: translateY(calc(var(--row) * -36px));
+
+    transform: var(--pose);
+  }
+  .keeps {
+    background: var(--k-green-mist);
+    font-weight: 500;
+  }
+  .sum {
+    --brand-sum: var(--sum-5);
+    counter-reset: sum var(--brand-sum);
+  }
+  .sum::before {
+    content: counter(sum);
+  }
+
+  @container (max-width: 459.98px) {
+    .record,
+    .row {
+      padding-inline: 16px;
+    }
+    .name {
+      font-size: 24px;
+    }
+    .about,
+    .row {
+      font-size: 13px;
+    }
+  }
+  @container (max-width: 339.98px) {
+    .cleanup {
+      --side: 32%;
+    }
+    .record,
+    .row {
+      padding-inline: 12px;
+    }
+    .facts {
+      font-size: 13px;
+      column-gap: 7px;
+    }
+    .verified {
+      font-size: 11px;
+    }
+    .none {
+      inset: 9px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .list {
+      animation: brand-list var(--loop) step-end var(--loops);
+    }
+    .row:not(.keeps) {
+      animation: brand-fold var(--loop) ease-in calc((var(--row) - 1) * 0.2s) var(--loops) backwards;
+    }
+    .keeps {
+      animation: brand-keeps var(--loop) var(--loops);
+    }
+    .sum {
+      animation: brand-sum var(--loop) step-end var(--loops);
+    }
+    .art {
+      animation: brand-art var(--loop) var(--loops);
+    }
+    .glow {
+      animation: brand-glow var(--loop) var(--loops);
+    }
+    .facts,
+    .about,
+    .gone {
+      animation: brand-words var(--loop) var(--loops) backwards;
+    }
+    .about {
+      animation-delay: 0.16s;
+    }
+    .gone {
+      animation-delay: 0.6s;
+    }
+  }
+  @keyframes brand-list {
+    0% {
+      visibility: visible;
+    }
+    25%,
+    100% {
+      visibility: hidden;
+    }
+  }
+  @keyframes brand-fold {
+    0%,
+    9% {
+      --pose: translateY(0);
+    }
+    13%,
+    100% {
+      --pose: translateY(calc(var(--row) * -36px));
+    }
+  }
+  @keyframes brand-keeps {
+    0%,
+    11% {
+      background: #fff;
+    }
+    13%,
+    100% {
+      background: var(--k-green-mist);
+    }
+  }
+  @keyframes brand-sum {
+    0% {
+      --brand-sum: var(--sum-0);
+    }
+    13% {
+      --brand-sum: var(--sum-1);
+    }
+    15.5% {
+      --brand-sum: var(--sum-2);
+    }
+    18% {
+      --brand-sum: var(--sum-3);
+    }
+    20.5% {
+      --brand-sum: var(--sum-4);
+    }
+    23%,
+    100% {
+      --brand-sum: var(--sum-5);
+    }
+  }
+  @keyframes brand-art {
+    0%,
+    22% {
+      --pose: translateY(100%);
+    }
+    29%,
+    100% {
+      --pose: translateY(0);
+    }
+  }
+  @keyframes brand-glow {
+    0%,
+    31% {
+      --fade: 0;
+    }
+    33% {
+      --fade: 0.7;
+    }
+    35% {
+      --fade: 0.25;
+    }
+    41%,
+    100% {
+      --fade: 1;
+    }
+  }
+  @keyframes brand-words {
+    0%,
+    26% {
+      --fade: 0;
+      --pose: translateY(10px);
+    }
+    31%,
+    100% {
+      --fade: 1;
+      --pose: translateY(0);
+    }
+  }
+</style>

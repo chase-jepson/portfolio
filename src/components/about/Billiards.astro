@@ -1,0 +1,125 @@
+---
+import { story } from './story';
+
+const { line } = story.billiards;
+---
+
+<section class="part light-20" id="billiards" aria-labelledby="billiards-title">
+  <div class="part-in">
+    <span class="eyebrow">20:00 · About once a week, billiards</span>
+    <h2 id="billiards-title">One shot</h2>
+    <p class="how">
+      <span class="needs-js">Pull back from the white ball, aim and let go.</span>
+      <span class="no-js">A pool table, with a white ball, a red ball and six pockets. The shot needs JavaScript.</span>
+    </p>
+    <div class="stage" data-billiards>
+      <canvas
+        class="table"
+        tabindex="0"
+        role="slider"
+        aria-label="Aim the white ball"
+        aria-valuemin="0"
+        aria-valuemax="359"
+        aria-valuenow="0"
+        aria-valuetext="Arrow keys aim, up and down set the power, Enter shoots."
+        aria-describedby="billiards-keys"></canvas>
+      <div class="grab" aria-hidden="true" data-grab></div>
+    </div>
+    <p class="shot" aria-live="polite" data-shot>Your shot.</p>
+    <p class="controls needs-js">
+      <button class="btn" type="button" data-again>Set it up again</button>
+      <button class="btn btn-strong" type="button" data-show hidden>Show me the shot</button>
+      <button class="btn btn-strong" type="button" data-next hidden>Next shot</button>
+    </p>
+    <p class="keys needs-js" id="billiards-keys">Left and right aim. Up and down set the power. Enter shoots.</p>
+    {
+      line.status === 'final' ? (
+        <p class="mine">{line.text}</p>
+      ) : (
+        <p class="mine to-come">My own line about billiards goes here.</p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .stage {
+    position: relative;
+    margin: 18px 0 0;
+  }
+  .table {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1088 / 588;
+    border-radius: 18px;
+    background: linear-gradient(#2f6b58, #2f6b58) center / 91.9% 85% no-repeat, #5a3a24;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .table:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .grab {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 88px;
+    height: 88px;
+    margin: -44px 0 0 -44px;
+    border-radius: 50%;
+    touch-action: none;
+    display: none;
+  }
+  @media (pointer: coarse) {
+    :global(html[data-ready]) .grab {
+      display: block;
+    }
+  }
+  .shot {
+    min-height: 1.6em;
+    margin: 14px 0 0;
+    font-size: 19px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 0;
+  }
+  .controls [hidden] {
+    display: none;
+  }
+  .stage:not(:has(.table:focus-visible)) ~ .keys {
+    visibility: hidden;
+  }
+  .keys {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .mine {
+    margin: 10px 0 0;
+  }
+  .no-js {
+    display: none;
+  }
+  :global(html:not([data-js])) .no-js,
+  :global([data-plain]) .no-js {
+    display: inline;
+  }
+  @media (max-width: 600px) {
+    .table {
+      aspect-ratio: 588 / 1088;
+      width: min(100%, 68svh * 588 / 1088);
+      background-size: 85% 91.9%, auto;
+      margin-inline: auto;
+    }
+    @supports not (height: 1svh) {
+      .table {
+        width: min(100%, 68vh * 588 / 1088);
+      }
+    }
+  }
+</style>

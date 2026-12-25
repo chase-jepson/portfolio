@@ -1,0 +1,21 @@
+.dm-export { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 12px; }
+.dm-export p { flex: 1; }
+
+.dm-drop { display: flex; align-items: center; gap: 12px; padding: 16px; border: 2px dashed var(--k-line-control); border-radius: 16px; background: var(--k-white); }
+.dm-drop.is-over { border-color: var(--k-green-link); background: #fcfff5; }
+.dm-drop__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 8px; background: var(--k-band); }
+.dm-drop__icon svg { width: 20px; height: 20px; fill: none; stroke: #737373; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dm-drop__line { display: flex; align-items: center; gap: 8px; font: 400 14px/20px var(--k-font); color: var(--k-text); }
+.wz .dm-drop p { margin-top: 4px; font: 400 12px/16px var(--k-font); color: var(--k-text-note); }
+
+.dm-file:has(> *) { display: grid; gap: 8px; margin-top: 12px; }
+.dm-file > p { font: 400 14px/20px var(--k-font); color: var(--k-text); }
+.dm-file b { font-weight: 500; color: var(--k-ink); }
+.dm-file .is-good { color: var(--k-ready); }
+.dm-file .k-alert p { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .dm-drop__line { flex-wrap: wrap; }
+  .dm-export { flex-direction: column; align-items: stretch; margin-top: 0; }
+  .dm-export p:empty { display: none; }
+}
